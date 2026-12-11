@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Toko Risaa — Langganan Aplikasi Premium</title>
+  <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='18' fill='%23868AD7' stroke='%23FF92B8' stroke-width='5'/%3E%3Ccircle cx='50' cy='15' r='5' fill='%23F8DC62'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFDF6' font-family='Comic Sans MS,cursive,sans-serif' font-weight='800' font-size='26'%3ETR%3C/text%3E%3C/svg%3E" />
+  <link id="app-apple-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='18' fill='%23868AD7' stroke='%23FF92B8' stroke-width='5'/%3E%3Ccircle cx='50' cy='15' r='5' fill='%23F8DC62'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFDF6' font-family='Comic Sans MS,cursive,sans-serif' font-weight='800' font-size='26'%3ETR%3C/text%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -159,7 +161,7 @@
         <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchCustomerTab('catalog')">
           <div id="header-brand-logo-wrap" class="w-9 h-9 rounded-xl bg-[#868AD7] text-white flex items-center justify-center font-extrabold text-sm shrink-0 overflow-hidden border border-[#E8E5F7]">
             <span id="header-brand-initials">TR</span>
-            <img id="header-brand-img" src="" alt="Logo Toko Risaa" onerror="handleHeaderLogoError()" class="hidden w-full h-full object-cover" />
+            <img id="header-brand-img" alt="Logo Toko Risaa" onerror="handleHeaderLogoError()" class="hidden w-full h-full object-cover" />
           </div>
           <div>
             <div class="font-extrabold text-base text-[#312B52] leading-tight">Toko Risaa</div>
@@ -714,8 +716,8 @@
             <h2 class="text-sm font-bold text-[#312B52]">Kontak Admin &amp; Keamanan</h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-bold text-[#312B52] mb-1">Nomor WhatsApp Admin</label>
-                <input id="set-admin-wa" type="text" placeholder="Contoh: 6281234567890" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/30" />
+                <label class="block text-xs font-bold text-[#312B52] mb-1">Nomor WhatsApp Admin (contoh: 081234567890)</label>
+                <input id="set-admin-wa" type="text" placeholder="0812..." class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/30" />
               </div>
               <div>
                 <label class="block text-xs font-bold text-[#312B52] mb-1">PIN Panel Admin</label>
@@ -732,8 +734,8 @@
                 <input id="set-hero-image" type="url" placeholder="https://..." class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/30" />
               </div>
               <div>
-                <label class="block text-xs font-bold text-[#312B52] mb-1">URL Foto Logo Pojok Kiri Atas (Opsional)</label>
-                <input id="set-logo-image" type="url" placeholder="https://... (kosongkan untuk logo TR)" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/30" />
+                <label class="block text-xs font-bold text-[#312B52] mb-1">URL Foto Logo Pojok Kiri Atas &amp; Favicon Tab (Opsional)</label>
+                <input id="set-logo-image" type="url" placeholder="https://... (kosongkan untuk logo TR bawaan)" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/30" />
               </div>
             </div>
             <div>
@@ -924,6 +926,7 @@
     const SYSTEM_TODAY_STR = `${_todayDateObj.getFullYear()}-${String(_todayDateObj.getMonth() + 1).padStart(2, '0')}-${String(_todayDateObj.getDate()).padStart(2, '0')}`;
     const ADMIN_AUTH_SESSION_KEY = 'tokorisaa_admin_unlocked_v2';
     const CART_STORAGE_KEY = 'tokorisaa_v2_cart';
+    const DEFAULT_FAVICON_URI = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='18' fill='%23868AD7' stroke='%23FF92B8' stroke-width='5'/%3E%3Ccircle cx='50' cy='15' r='5' fill='%23F8DC62'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFDF6' font-family='Comic Sans MS,cursive,sans-serif' font-weight='800' font-size='26'%3ETR%3C/text%3E%3C/svg%3E";
 
     const STORAGE_KEYS = {
       products: 'tokorisaa_v2_products',
@@ -1274,11 +1277,28 @@
       if (typeof fn === 'function') fn();
     }
 
+    function updateBrowserFavicon(customLogoUrl = '') {
+      const targetHref = String(customLogoUrl || '').trim() || DEFAULT_FAVICON_URI;
+      const fav = document.getElementById('app-favicon');
+      const appleFav = document.getElementById('app-apple-icon');
+      if (fav) {
+        fav.type = customLogoUrl ? 'image/png' : 'image/svg+xml';
+        fav.href = targetHref;
+      }
+      if (appleFav) {
+        appleFav.href = targetHref;
+      }
+    }
+
     function handleHeaderLogoError() {
       const imgEl = document.getElementById('header-brand-img');
       const initEl = document.getElementById('header-brand-initials');
-      if (imgEl) { imgEl.src = ''; imgEl.classList.add('hidden'); }
+      if (imgEl) {
+        imgEl.removeAttribute('src');
+        imgEl.classList.add('hidden');
+      }
       if (initEl) initEl.classList.remove('hidden');
+      updateBrowserFavicon('');
     }
 
     function renderStoreHeaderStatus() {
@@ -1287,15 +1307,16 @@
       const initEl = document.getElementById('header-brand-initials');
       if (imgEl && initEl) {
         if (logoUrl) {
-          imgEl.src = logoUrl;
+          if (imgEl.getAttribute('src') !== logoUrl) imgEl.setAttribute('src', logoUrl);
           imgEl.classList.remove('hidden');
           initEl.classList.add('hidden');
         } else {
-          imgEl.src = '';
+          imgEl.removeAttribute('src');
           imgEl.classList.add('hidden');
           initEl.classList.remove('hidden');
         }
       }
+      updateBrowserFavicon(logoUrl);
       const statusEl = document.getElementById('store-status-label');
       if (statusEl) statusEl.textContent = state.settings.isStoreClosed ? 'Tutup' : 'Open';
     }
@@ -1328,7 +1349,7 @@
           </div>
           ${
             qrisUrl
-              ? `<div class="rounded-xl overflow-hidden bg-white border border-[#E8E5F7] p-2 flex justify-center"><img src="${escapeHtml(qrisUrl)}" alt="Kode QRIS Toko Risaa" onerror="this.parentElement.classList.add('hidden')" class="max-h-48 object-contain rounded-lg" /></div>`
+              ? `<div class="rounded-xl overflow-hidden bg-white border border-[#E8E5F7] p-2 flex justify-center"><img src="${escapeHtml(qrisUrl)}" alt="Kode QRIS Toko Risaa" onerror="this.onerror=null;this.parentElement.classList.add('hidden')" class="max-h-48 object-contain rounded-lg" /></div>`
               : `<div class="rounded-xl bg-white border border-dashed border-[#868AD7]/40 p-3 text-center text-xs text-[#645E87]">Gambar QRIS belum diatur di Pengaturan Admin.</div>`
           }
           <p class="text-[11px] text-[#645E87] leading-relaxed">${escapeHtml(qrisNote)}</p>
@@ -1811,7 +1832,7 @@
         testiGrid.innerHTML = state.testimonials.length ? state.testimonials.map(t => `
           <div onclick="openTestimonialLightbox('${escapeHtml(t.id)}')" class="boutique-card rounded-2xl p-2 cursor-pointer space-y-2">
             <div class="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-[#FFFDF6] border border-[#E8E5F7]">
-              <img src="${escapeHtml(t.imageUrl)}" alt="${escapeHtml(t.caption || 'Testimoni')}" onerror="this.src='https://placehold.co/400x500/FFFDF6/312B52?text=Testimoni'" class="w-full h-full object-cover" />
+              <img src="${escapeHtml(t.imageUrl)}" alt="${escapeHtml(t.caption || 'Testimoni')}" onerror="this.onerror=null;this.src='https://placehold.co/400x500/FFFDF6/312B52?text=Testimoni'" class="w-full h-full object-cover" />
               ${renderTestimonialWatermarkBadge(t)}
             </div>
             <div class="px-1 pb-1">
@@ -1884,7 +1905,7 @@
         const imgH = Math.round(42 * scaleFactor);
         const txtSize = Math.round(10 * scaleFactor);
         const itemHtml = wmType === 'image'
-          ? `<img src="${escapeHtml(wmImg)}" alt="Watermark" onerror="this.style.display='none'" style="width:${imgW}px;max-height:${imgH}px;" class="object-contain select-none drop-shadow-xs" />`
+          ? `<img src="${escapeHtml(wmImg)}" alt="Watermark" onerror="this.onerror=null;this.style.display='none'" style="width:${imgW}px;max-height:${imgH}px;" class="object-contain select-none drop-shadow-xs" />`
           : `<span style="font-size:${txtSize}px;" class="px-2 py-0.5 rounded-full bg-[#312B52]/75 text-white font-extrabold tracking-wide border border-white/40 whitespace-nowrap select-none">${escapeHtml(wmText)}</span>`;
         const cells = Array.from({ length: 9 }, () => `<div class="flex items-center justify-center">${itemHtml}</div>`).join('');
         return `
@@ -1909,7 +1930,7 @@
         const imgWidthPct = Math.min(92, Math.max(20, Math.round(46 * scaleFactor)));
         return `
           <div class="pointer-events-none absolute inset-0 z-10 flex ${posClass}">
-            <img src="${escapeHtml(wmImg)}" alt="Watermark" onerror="this.style.display='none'" style="opacity:${opacityVal};${rotateStyle}width:${imgWidthPct}%;max-height:78%;" class="object-contain drop-shadow-md select-none rounded-lg" />
+            <img src="${escapeHtml(wmImg)}" alt="Watermark" onerror="this.onerror=null;this.style.display='none'" style="opacity:${opacityVal};${rotateStyle}width:${imgWidthPct}%;max-height:78%;" class="object-contain drop-shadow-md select-none rounded-lg" />
           </div>
         `;
       }
@@ -2086,15 +2107,17 @@
     async function updateTestimonialPreview() {
       const box = document.getElementById('testi-wm-preview');
       if (!box) return;
+      const placeholderUrl = 'https://placehold.co/400x300/FFFDF6/868AD7?text=Preview+Testimoni';
       const imgFile = document.getElementById('testi-img-file')?.files?.[0];
       let mainImg = String(document.getElementById('testi-img-url')?.value || '').trim();
       if (imgFile) {
         try { mainImg = await readImageFileToDataUrl(imgFile, 500, false); } catch (_) {}
       }
+      if (!mainImg) mainImg = placeholderUrl;
       const { wmType, wmPos, wmText, wmImg, wmOpacity, wmSize } = await getCurrentWatermarkFormValues();
 
       box.innerHTML = `
-        <img src="${escapeHtml(mainImg)}" alt="Preview" onerror="this.src='https://placehold.co/400x300/FFFDF6/868AD7?text=Preview+Testimoni'" class="w-full h-full object-cover" />
+        <img src="${escapeHtml(mainImg)}" alt="Preview" onerror="this.onerror=null;this.src='${placeholderUrl}'" class="w-full h-full object-cover" />
         ${renderTestimonialWatermarkBadge({ watermarkType: wmType, watermarkText: wmText, watermarkImage: wmImg, watermarkPos: wmPos, watermarkOpacity: wmOpacity, watermarkSize: wmSize })}
       `;
     }
@@ -2540,7 +2563,7 @@
         testiBox.innerHTML = state.testimonials.length ? state.testimonials.map(t => `
           <div class="aurora-glass rounded-2xl p-2.5 space-y-2">
             <div class="relative aspect-[4/5] rounded-xl overflow-hidden bg-[#FFFDF6] border border-[#E8E5F7]">
-              <img src="${escapeHtml(t.imageUrl)}" alt="${escapeHtml(t.caption || 'Testimoni')}" onerror="this.src='https://placehold.co/400x500/FFFDF6/312B52?text=Testimoni'" class="w-full h-full object-cover" />
+              <img src="${escapeHtml(t.imageUrl)}" alt="${escapeHtml(t.caption || 'Testimoni')}" onerror="this.onerror=null;this.src='https://placehold.co/400x500/FFFDF6/312B52?text=Testimoni'" class="w-full h-full object-cover" />
               ${renderTestimonialWatermarkBadge(t)}
             </div>
             <div class="px-1 space-y-1">
@@ -2777,6 +2800,75 @@
       showToast('Pengaturan berhasil disimpan!');
     }
 
+    function saveStoreDataBackup() {
+      const escCsv = val => `"${String(val ?? '').replace(/"/g, '""')}"`;
+      const rows = [
+        ['BAGIAN', 'KOLOM_1', 'KOLOM_2', 'KOLOM_3', 'KOLOM_4', 'KOLOM_5', 'KOLOM_6', 'KOLOM_7', 'KOLOM_8']
+      ];
+      state.orders.forEach(o => {
+        const sell = Number(o.sellPrice) || 0;
+        const cost = Number(o.costPrice) || 0;
+        rows.push(['PENJUALAN', o.orderDate || '', getCustomerDisplayName(o), o.productName || '', o.variantName || '', o.supplierName || '', sell, cost, sell - cost]);
+      });
+      state.products.forEach(p => {
+        getFlattenedProductOptions(p).forEach(opt => {
+          rows.push(['KATALOG', p.category || '', p.name || '', opt.planName || '', opt.duration || '', opt.price || 0, p.description || '', p.snk || '', '']);
+        });
+      });
+      state.suppliers.forEach(s => {
+        rows.push(['SUPPLIER', s.name || '', s.contact || '', s.note || '', '', '', '', '', '']);
+      });
+      state.reviews.forEach(r => {
+        rows.push(['ULASAN', r.date || '', r.displayName || '', r.productName || '', r.rating || 5, r.comment || '', '', '', '']);
+      });
+      state.testimonials.forEach(t => {
+        rows.push(['TESTIMONI_FOTO', t.date || '', t.appName || '', t.caption || '', t.imageUrl || '', '', '', '', '']);
+      });
+
+      const csvContent = '\uFEFF' + rows.map(r => r.map(escCsv).join(',')).join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `data-toko-risaa-${SYSTEM_TODAY_STR}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('File CSV spreadsheet berhasil diunduh!');
+    }
+
+    function triggerRestoreStoreData() {
+      const inp = document.getElementById('restore-data-file-input');
+      if (inp) {
+        inp.value = '';
+        inp.click();
+      }
+    }
+
+    function handleRestoreStoreDataFile(event) {
+      const file = event?.target?.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || '{}'));
+          const data = parsed.data || parsed;
+          if (Array.isArray(data.categories) && data.categories.length) state.categories = data.categories;
+          if (Array.isArray(data.products)) state.products = data.products;
+          if (Array.isArray(data.suppliers)) state.suppliers = data.suppliers;
+          if (Array.isArray(data.orders)) state.orders = data.orders;
+          if (Array.isArray(data.reviews)) state.reviews = data.reviews;
+          if (Array.isArray(data.testimonials)) state.testimonials = data.testimonials;
+          if (data.settings && typeof data.settings === 'object') state.settings = { ...DEFAULT_SETTINGS, ...data.settings };
+          saveState();
+          refreshAllViews();
+          showToast('Data cadangan berhasil dimuat!');
+        } catch (_) {
+          showToast('File tidak valid. Gunakan file cadangan .json.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
     function renderAdminDashboard() {
       const totalOmzet = state.orders.reduce((s, o) => s + (Number(o.sellPrice) || 0), 0);
       const totalCost = state.orders.reduce((s, o) => s + (Number(o.costPrice) || 0), 0);
@@ -2957,82 +3049,6 @@
         document.body.appendChild(span);
         setTimeout(() => span.remove(), 820);
       }
-    }
-
-    function saveStoreDataBackup() {
-      try {
-        const escCsv = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
-        const rows = [['Tipe', 'Tanggal', 'Judul / Customer', 'Detail / Paket', 'Kategori / Supplier', 'Harga Jual / Rating', 'Harga Modal', 'Profit', 'Status / Expired']];
-
-        (state.orders || []).forEach(o => {
-          const sell = Number(o.sellPrice) || 0;
-          const cost = Number(o.costPrice) || 0;
-          rows.push(['Penjualan', o.orderDate || '', getCustomerDisplayName(o), `${o.productName || ''} - ${o.variantName || ''}`, o.supplierName || '', sell, cost, sell - cost, o.expiryDate || '']);
-        });
-
-        (state.products || []).forEach(p => {
-          const plansText = getProductPlans(p).map(pl => `${pl.name}: ${(pl.durations || []).map(d => `${d.duration}=${d.price}`).join('; ')}`).join(' | ');
-          rows.push(['Katalog', SYSTEM_TODAY_STR, p.name || '', plansText, p.category || '', '', '', '', p.snk || '']);
-        });
-
-        (state.suppliers || []).forEach(s => {
-          rows.push(['Supplier', SYSTEM_TODAY_STR, s.name || '', s.contact || '', s.note || '', '', '', '', '']);
-        });
-
-        (state.reviews || []).forEach(r => {
-          rows.push(['Ulasan', r.date || '', r.displayName || '', r.comment || '', r.productName || '', r.rating || 5, '', '', '']);
-        });
-
-        (state.testimonials || []).forEach(t => {
-          rows.push(['Testimoni Foto', t.date || '', t.appName || '', t.caption || '', t.watermarkType || 'none', '', '', '', t.watermarkText || '']);
-        });
-
-        const csvContent = '\uFEFF' + rows.map(r => r.map(escCsv).join(',')).join('\n');
-        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `data-toko-risaa-${SYSTEM_TODAY_STR}.csv`;
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast('Data Toko Risaa (.csv) berhasil disimpan!');
-      } catch (err) {
-        console.error('Backup CSV error:', err);
-        showToast('Gagal menyimpan data CSV.');
-      }
-    }
-
-    function triggerRestoreStoreData() {
-      const inp = document.getElementById('restore-data-file-input');
-      if (inp) {
-        inp.value = '';
-        inp.click();
-      }
-    }
-
-    function handleRestoreStoreDataFile(event) {
-      const file = event?.target?.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(String(reader.result || '{}'));
-          if (Array.isArray(parsed.products)) state.products = parsed.products;
-          if (Array.isArray(parsed.categories) && parsed.categories.length) state.categories = parsed.categories;
-          if (Array.isArray(parsed.suppliers)) state.suppliers = parsed.suppliers;
-          if (Array.isArray(parsed.orders)) state.orders = parsed.orders;
-          if (parsed.settings && typeof parsed.settings === 'object') state.settings = { ...DEFAULT_SETTINGS, ...parsed.settings };
-          if (Array.isArray(parsed.reviews)) state.reviews = parsed.reviews;
-          if (Array.isArray(parsed.testimonials)) state.testimonials = parsed.testimonials;
-          saveState();
-          refreshAllViews();
-          showToast('Data cadangan berhasil dimuat!');
-        } catch (err) {
-          console.error('Restore error:', err);
-          showToast('File cadangan tidak valid (gunakan file .json).');
-        }
-      };
-      reader.readAsText(file);
     }
 
     document.addEventListener('DOMContentLoaded', () => {
