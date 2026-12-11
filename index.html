@@ -99,10 +99,12 @@
       100% { opacity: 0; transform: translate(-50%, -36px) scale(1.25); }
     }
 
-    .swing-tag {
-      transform-origin: top center;
-      animation: swingTag 3.4s ease-in-out infinite;
-    }
+    @media (max-width: 767px) {
+  .swing-tag {
+    animation: none !important;
+    transform: rotate(2deg) !important;
+  }
+}
 
     .sticky-note-card {
       background-color: #FFFDF6;
