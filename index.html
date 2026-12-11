@@ -419,7 +419,7 @@
             <div class="w-9 h-9 rounded-xl aurora-btn flex items-center justify-center font-extrabold text-sm">TR</div>
             <div>
               <div class="font-extrabold text-sm text-[#312B52]">Toko Risaa</div>
-              <div class="text-[11px] text-[#645E87]">Panel Admin</div>
+              <div id="sidebar-firebase-status" class="text-[11px] text-[#645E87]">Mode Lokal</div>
             </div>
           </div>
           <button onclick="toggleMobileSidebar(false)" class="md:hidden p-1.5 rounded-lg text-[#645E87] hover:bg-[#FFFDF6]">
@@ -461,6 +461,9 @@
       </div>
 
       <div class="p-3 border-t border-[#E8E5F7] space-y-2">
+        <button onclick="uploadLocalDataToFirebase()" class="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-[11px] font-bold bg-[#F8DC62]/60 hover:bg-[#F8DC62] text-[#312B52] border border-[#312B52]/15 transition">
+          <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i><span>Upload Data ke Firebase</span>
+        </button>
         <div class="grid grid-cols-2 gap-1.5">
           <button onclick="saveStoreDataBackup()" class="flex items-center justify-center gap-1 px-2 py-2 rounded-xl text-[11px] font-bold bg-[#79CFE4]/25 hover:bg-[#79CFE4]/40 text-[#1D3E4A] border border-[#79CFE4]/50">
             <i data-lucide="download" class="w-3.5 h-3.5"></i><span>Simpan CSV</span>
@@ -487,9 +490,14 @@
     <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl mx-auto w-full">
       <!-- 1. DASHBOARD -->
       <section id="admin-panel-dashboard" class="space-y-6">
-        <div>
-          <h1 class="text-xl sm:text-2xl font-extrabold text-[#312B52]">Ringkasan Toko Risaa</h1>
-          <p class="text-xs sm:text-sm text-[#645E87]">Tanggal hari ini: <strong id="today-display-label"></strong></p>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-[#312B52]">Ringkasan Toko Risaa</h1>
+            <p class="text-xs sm:text-sm text-[#645E87]">Tanggal hari ini: <strong id="today-display-label"></strong></p>
+          </div>
+          <div id="dashboard-firebase-pill" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white border border-[#E8E5F7] text-xs font-bold text-[#645E87] w-fit">
+            <span>Status Cloud: Mengecek...</span>
+          </div>
         </div>
 
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
@@ -711,6 +719,19 @@
           <p class="text-xs sm:text-sm text-[#645E87]">Atur kontak admin, sosmed, FAQ, status toko, QRIS, template pesan, dan PIN admin.</p>
         </div>
 
+        <div class="aurora-glass rounded-2xl p-5 space-y-3 border-l-4 border-l-[#79CFE4]">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-extrabold text-[#312B52]">Sinkronisasi Real-Time (Firebase)</h2>
+              <p id="settings-firebase-desc" class="text-xs text-[#645E87]">Mengecek koneksi database Firebase...</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="uploadLocalDataToFirebase()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#F8DC62] hover:bg-[#F3D146] text-[#312B52] transition">Upload Data Lokal ke Firebase</button>
+              <button type="button" onclick="syncFromFirebase(true)" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#79CFE4]/35 hover:bg-[#79CFE4]/55 text-[#1D3E4A] transition">Tarik Data dari Firebase</button>
+            </div>
+          </div>
+        </div>
+
         <form onsubmit="handleSaveSettings(event)" class="space-y-5">
           <div class="aurora-glass rounded-2xl p-5 space-y-4">
             <h2 class="text-sm font-bold text-[#312B52]">Kontak Admin &amp; Keamanan</h2>
@@ -826,20 +847,6 @@
                     <button type="button" onclick="copyTextToClipboard('{toko}', 'Kode {toko} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-bold text-[#312B52] hover:bg-[#F8DC62]/40 transition">{toko}</button>
                     <button type="button" onclick="copyTextToClipboard('{status_waktu}', 'Kode {status_waktu} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-bold text-[#312B52] hover:bg-[#F8DC62]/40 transition">{status_waktu}</button>
                   </div>
-                  <ul class="space-y-1 text-[11px] list-disc pl-4">
-                    <li><strong class="text-[#312B52]">{sapaan}</strong> → Nama / @username / No. WA customer.</li>
-                    <li><strong class="text-[#312B52]">{produk}</strong> → Nama aplikasi (contoh: Prime Video).</li>
-                    <li><strong class="text-[#312B52]">{variasi}</strong> → Detail plan &amp; durasi (contoh: Sharing 5U — 1 Bulan).</li>
-                    <li><strong class="text-[#312B52]">{email}</strong> → Otomatis menampilkan <em>(email@gmail.com)</em> jika diisi.</li>
-                    <li><strong class="text-[#312B52]">{toko}</strong> → Otomatis menjadi <strong>Toko Risaa</strong>.</li>
-                    <li><strong class="text-[#312B52]">{status_waktu}</strong> → Otomatis: <em>akan berakhir dalam X hari / berakhir hari ini / sudah berakhir X hari lalu</em>.</li>
-                  </ul>
-                  <div class="p-2.5 rounded-xl bg-white border border-[#E8E5F7] text-[11px] text-[#312B52] leading-relaxed">
-                    <div class="text-[10px] font-extrabold text-[#868AD7] uppercase mb-1">Contoh Hasil di WhatsApp:</div>
-                    Halo Nadia ✨<br/>
-                    Langganan <strong>Prime Video - Sharing 5U — 1 Bulan</strong> (nadia@gmail.com) kamu di <strong>Toko Risaa</strong> akan berakhir dalam 2 hari.<br/>
-                    Kalau mau perpanjang langsung balas pesan ini ya Kak! 💖
-                  </div>
                 </div>
               </details>
             </div>
@@ -862,27 +869,6 @@
                     <button type="button" onclick="copyTextToClipboard('{harga}', 'Kode {harga} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-bold text-[#312B52] hover:bg-[#F8DC62]/40 transition">{harga}</button>
                     <button type="button" onclick="copyTextToClipboard('{device}', 'Kode {device} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-bold text-[#312B52] hover:bg-[#F8DC62]/40 transition">{device}</button>
                     <button type="button" onclick="copyTextToClipboard('{domisili}', 'Kode {domisili} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-bold text-[#312B52] hover:bg-[#F8DC62]/40 transition">{domisili}</button>
-                  </div>
-                  <ul class="space-y-1 text-[11px] list-disc pl-4">
-                    <li><strong class="text-[#312B52]">{toko}</strong> → Otomatis menjadi <strong>Toko Risaa</strong>.</li>
-                    <li><strong class="text-[#312B52]">{produk}</strong> → Nama aplikasi yang dipilih customer.</li>
-                    <li><strong class="text-[#312B52]">{variasi}</strong> → Nama plan yang dipilih (contoh: Sharing 5U).</li>
-                    <li><strong class="text-[#312B52]">{durasi}</strong> → Durasi yang dipilih (contoh: 1 Bulan).</li>
-                    <li><strong class="text-[#312B52]">{harga}</strong> → Harga jual berformat Rupiah (contoh: Rp 20.000).</li>
-                    <li><strong class="text-[#312B52]">{device}</strong> → Device yang diisi customer di form order.</li>
-                    <li><strong class="text-[#312B52]">{domisili}</strong> → Domisili yang diisi customer di form order.</li>
-                  </ul>
-                  <div class="p-2.5 rounded-xl bg-white border border-[#E8E5F7] text-[11px] text-[#312B52] leading-relaxed">
-                    <div class="text-[10px] font-extrabold text-[#868AD7] uppercase mb-1">Contoh Hasil di WhatsApp:</div>
-                    Halo Admin <strong>Toko Risaa</strong> ✨<br/>
-                    Saya mau order aplikasi premium:<br/>
-                    • Aplikasi : <strong>Prime Video</strong><br/>
-                    • Paket : <strong>Sharing 5U (1 Bulan)</strong><br/>
-                    • Harga : <strong>Rp 20.000</strong><br/>
-                    • Device : <strong>iPhone</strong><br/>
-                    • Domisili : <strong>Madiun</strong><br/>
-                    Mohon info pembayarannya ya Kak! 💖<br/>
-                    • Pembayaran : <strong>QRIS</strong>
                   </div>
                 </div>
               </details>
@@ -921,6 +907,12 @@
   <div id="toast-container" class="fixed bottom-20 md:bottom-5 right-4 z-50 space-y-2 pointer-events-none"></div>
 
   <script>
+    // =========================================================================
+    // KONFIGURASI FIREBASE REALTIME DATABASE (TEMPEL URL DATABASE KAMU DI SINI)
+    // Contoh: const FIREBASE_DB_URL = 'https://toko-risaa-default-rtdb.asia-southeast1.firebasedatabase.app';
+    // =========================================================================
+    const FIREBASE_DB_URL = 'https://toko-risaa-default-rtdb.asia-southeast1.firebasedatabase.app/';
+
     const STORE_NAME = 'Toko Risaa';
     const _todayDateObj = new Date();
     const SYSTEM_TODAY_STR = `${_todayDateObj.getFullYear()}-${String(_todayDateObj.getMonth() + 1).padStart(2, '0')}-${String(_todayDateObj.getDate()).padStart(2, '0')}`;
@@ -997,6 +989,157 @@
     let topProductsChartInstance = null;
     let cart = [];
     let savedScrollY = 0;
+    let firebaseStatusState = 'local'; // 'local' | 'connected' | 'empty' | 'error'
+
+    function getCleanFirebaseBaseUrl() {
+      return String(FIREBASE_DB_URL || '').trim().replace(/\/+$/, '');
+    }
+
+    function updateFirebaseStatusUI(status, detailMsg = '') {
+      firebaseStatusState = status;
+      const sideEl = document.getElementById('sidebar-firebase-status');
+      const dashEl = document.getElementById('dashboard-firebase-pill');
+      const setDesc = document.getElementById('settings-firebase-desc');
+
+      let sideText = 'Mode Lokal';
+      let dashHtml = '<span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span><span>Mode Lokal (Firebase belum diisi)</span>';
+      let descText = 'URL Firebase belum dipasang di index.html. Ikuti panduan Firebase supaya data otomatis sinkron ke semua HP.';
+
+      if (status === 'connected') {
+        sideText = 'Cloud Firebase Aktif ✓';
+        dashHtml = '<span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span><span class="text-emerald-700">Firebase Online • Real-Time Aktif</span>';
+        descText = detailMsg || 'Website sudah tersambung ke Firebase. Setiap perubahan otomatis tampil di semua perangkat!';
+      } else if (status === 'empty') {
+        sideText = 'Firebase Siap Upload';
+        dashHtml = '<span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span><span class="text-sky-700">Firebase Kosong — Klik Upload Data</span>';
+        descText = 'Firebase sudah terhubung tapi masih kosong. Klik tombol "Upload Data Lokal ke Firebase" agar produk yang sudah kamu ketik langsung online!';
+      } else if (status === 'error') {
+        sideText = 'Gagal Konek Firebase';
+        dashHtml = '<span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span><span class="text-rose-600">Koneksi Firebase Gagal</span>';
+        descText = detailMsg || 'Gagal terhubung ke Firebase. Cek kembali URL Database & Rules Firebase kamu.';
+      }
+
+      if (sideEl) sideEl.textContent = sideText;
+      if (dashEl) dashEl.innerHTML = dashHtml;
+      if (setDesc) setDesc.textContent = descText;
+    }
+
+    function arrayToKeyedMap(arr) {
+      const map = {};
+      (Array.isArray(arr) ? arr : []).forEach((item, idx) => {
+        const key = String(item?.id || `item_${idx}`).replace(/[.#$\[\]\/]/g, '_');
+        map[key] = item;
+      });
+      return map;
+    }
+
+    function keyedMapOrArrayToArray(val) {
+      if (!val) return [];
+      if (Array.isArray(val)) return val.filter(Boolean);
+      if (typeof val === 'object') return Object.values(val).filter(Boolean);
+      return [];
+    }
+
+    async function syncFromFirebase(showNotice = false) {
+      const base = getCleanFirebaseBaseUrl();
+      if (!base) {
+        updateFirebaseStatusUI('local');
+        if (showNotice) showToast('URL Firebase belum diisi di file index.html.');
+        return;
+      }
+      try {
+        const res = await fetch(`${base}/tokorisaa.json`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const cloud = await res.json();
+        if (!cloud || typeof cloud !== 'object') {
+          updateFirebaseStatusUI('empty');
+          if (showNotice) showToast('Firebase masih kosong. Klik "Upload Data Lokal ke Firebase" untuk mengunggah datamu.');
+          return;
+        }
+
+        if (Array.isArray(cloud.categories) && cloud.categories.length) state.categories = cloud.categories;
+        if (cloud.products !== undefined) state.products = keyedMapOrArrayToArray(cloud.products);
+        if (cloud.suppliers !== undefined) state.suppliers = keyedMapOrArrayToArray(cloud.suppliers);
+        if (cloud.orders !== undefined) state.orders = keyedMapOrArrayToArray(cloud.orders);
+        if (cloud.testimonials !== undefined) state.testimonials = keyedMapOrArrayToArray(cloud.testimonials);
+        if (cloud.reviews !== undefined) {
+          const revList = keyedMapOrArrayToArray(cloud.reviews);
+          revList.sort((a, b) => String(b.id || '').localeCompare(String(a.id || '')));
+          state.reviews = revList;
+        }
+        if (cloud.settings && typeof cloud.settings === 'object') {
+          state.settings = { ...DEFAULT_SETTINGS, ...cloud.settings };
+        }
+
+        saveLocalCacheOnly();
+        refreshAllViews();
+        updateFirebaseStatusUI('connected');
+        if (showNotice) showToast('Data terbaru berhasil ditarik dari Firebase! ✨');
+      } catch (err) {
+        console.error('Firebase load error:', err);
+        updateFirebaseStatusUI('error', 'Tidak bisa membaca Firebase. Pastikan URL benar & Rules mengizinkan akses.');
+        if (showNotice) showToast('Gagal menarik data dari Firebase.');
+      }
+    }
+
+    async function syncToFirebase(showNotice = false) {
+      const base = getCleanFirebaseBaseUrl();
+      if (!base) {
+        if (showNotice) showToast('URL Firebase belum dipasang di index.html.');
+        return false;
+      }
+      try {
+        const payload = {
+          categories: state.categories,
+          products: state.products,
+          suppliers: state.suppliers,
+          orders: state.orders,
+          settings: state.settings,
+          testimonials: state.testimonials,
+          reviews: arrayToKeyedMap(state.reviews),
+          updatedAt: new Date().toISOString()
+        };
+        const res = await fetch(`${base}/tokorisaa.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        updateFirebaseStatusUI('connected');
+        if (showNotice) showToast('Semua data berhasil di-upload ke Firebase! ✨');
+        return true;
+      } catch (err) {
+        console.error('Firebase save error:', err);
+        updateFirebaseStatusUI('error', 'Gagal menyimpan ke Firebase. Cek koneksi internet atau Rules Firebase.');
+        if (showNotice) showToast('Gagal upload ke Firebase. Cek koneksi & Rules Firebase.');
+        return false;
+      }
+    }
+
+    async function syncSingleReviewToFirebase(reviewObj) {
+      const base = getCleanFirebaseBaseUrl();
+      if (!base || !reviewObj?.id) return;
+      try {
+        const safeKey = String(reviewObj.id).replace(/[.#$\[\]\/]/g, '_');
+        await fetch(`${base}/tokorisaa/reviews/${safeKey}.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(reviewObj)
+        });
+      } catch (err) {
+        console.error('Firebase review sync error:', err);
+      }
+    }
+
+    async function uploadLocalDataToFirebase() {
+      const base = getCleanFirebaseBaseUrl();
+      if (!base) {
+        showToast('Tempel dulu URL Firebase di baris FIREBASE_DB_URL pada index.html ya!');
+        return;
+      }
+      showToast('Mengunggah data ke Firebase...');
+      await syncToFirebase(true);
+    }
 
     function addDaysToDateStr(dateStr, days) {
       const parts = String(dateStr || SYSTEM_TODAY_STR).split('-').map(Number);
@@ -1105,7 +1248,7 @@
         toast.style.opacity = '0';
         toast.style.transition = 'opacity 0.2s ease';
         setTimeout(() => toast.remove(), 220);
-      }, 2500);
+      }, 2600);
     }
 
     function copyTextToClipboard(text, successMsg = 'Berhasil disalin!') {
@@ -1152,7 +1295,7 @@
       }
     }
 
-    function saveState() {
+    function saveLocalCacheOnly() {
       try {
         localStorage.setItem(STORAGE_KEYS.products, JSON.stringify(state.products));
         localStorage.setItem(STORAGE_KEYS.categories, JSON.stringify(state.categories));
@@ -1166,6 +1309,14 @@
         showToast('Penyimpanan browser penuh! Coba pakai foto ukuran lebih kecil atau link URL.');
         return false;
       }
+    }
+
+    function saveState(skipCloud = false) {
+      const ok = saveLocalCacheOnly();
+      if (ok && !skipCloud && getCleanFirebaseBaseUrl()) {
+        syncToFirebase(false);
+      }
+      return ok;
     }
 
     function loadCart() {
@@ -2204,7 +2355,7 @@
       const prod = state.products.find(p => p.id === (document.getElementById('rev-product')?.value || ''));
       const comment = document.getElementById('rev-comment').value.trim();
       if (!rawName || !comment) return;
-      state.reviews.unshift({
+      const newReview = {
         id: 'rev_' + Date.now(),
         rawName,
         displayName: isAnonymous ? anonymizeName(rawName) : rawName,
@@ -2214,8 +2365,10 @@
         rating: currentReviewRating,
         comment,
         date: SYSTEM_TODAY_STR
-      });
-      saveState();
+      };
+      state.reviews.unshift(newReview);
+      saveState(true);
+      syncSingleReviewToFirebase(newReview);
       closeModal();
       renderCustomerReviewsTab();
       renderAdminReviews();
@@ -3059,6 +3212,7 @@
         updateCartUI();
         if (window.location.hash === '#admin') requestAdminAccess();
         else switchToCustomerView();
+        syncFromFirebase(false);
         safeCreateIcons();
       } catch (err) {
         console.error('Init error:', err);
