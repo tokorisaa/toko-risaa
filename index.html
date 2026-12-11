@@ -3219,5 +3219,329 @@
       }
     });
   </script>
+  <!-- PERBAIKAN AUTO-SYNC REALTIME & ANTI-TIMPA ULASAN FIREBASE -->
+  <script>
+    let isSavingToCloud = false;
+
+    function isUserEditingForm() {
+      const modal = document.getElementById('app-modal');
+      if (modal && !modal.classList.contains('hidden')) return true;
+      const active = document.activeElement;
+      if (active && ['INPUT', 'TEXTAREA', 'SELECT'].includes(active.tagName)) return true;
+      const adminView = document.getElementById('admin-view');
+      if (activeAdminTab === 'settings' && adminView && !adminView.classList.contains('hidden')) return true;
+      return false;
+    }
+
+    async function syncFromFirebase(showNotice = false) {
+      if (isSavingToCloud) return;
+      const base = getCleanFirebaseBaseUrl();
+      if (!base) {
+        updateFirebaseStatusUI('local');
+        if (showNotice) showToast('URL Firebase belum diisi di file index.html.');
+        return;
+      }
+      try {
+        const res = await fetch(`${base}/tokorisaa.json`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const cloud = await res.json();
+        if (!cloud || typeof cloud !== 'object') {
+          updateFirebaseStatusUI('empty');
+          if (showNotice) showToast('Firebase masih kosong. Klik "Upload Data Lokal ke Firebase".');
+          return;
+        }
+
+        state.categories = Array.isArray(cloud.categories) && cloud.categories.length
+          ? cloud.categories
+          : [...DEFAULT_CATEGORIES];
+        state.products = keyedMapOrArrayToArray(cloud.products);
+        state.suppliers = keyedMapOrArrayToArray(cloud.suppliers);
+        state.orders = keyedMapOrArrayToArray(cloud.orders);
+        state.testimonials = keyedMapOrArrayToArray(cloud.testimonials);
+
+        const revList = keyedMapOrArrayToArray(cloud.reviews);
+        revList.sort((a, b) => String(b.id || '').localeCompare(String(a.id || '')));
+        state.reviews = revList;
+
+        if (cloud.settings && typeof cloud.settings === 'object') {
+          state.settings = { ...DEFAULT_SETTINGS, ...cloud.settings };
+        }
+
+        saveLocalCacheOnly();
+        refreshAllViews();
+        updateFirebaseStatusUI('connected');
+        if (showNotice) showToast('Data terbaru berhasil ditarik dari Firebase! ✨');
+      } catch (err) {
+        console.error('Firebase load error:', err);
+        updateFirebaseStatusUI('error', 'Gagal membaca Firebase. Cek koneksi atau Rules Firebase.');
+        if (showNotice) showToast('Gagal menarik data dari Firebase.');
+      }
+    }
+
+    // Pakai PATCH dan TIDAK mengirim "reviews" agar ulasan pembeli tidak pernah ketimpa/hilang
+    async function syncToFirebase(showNotice = false) {
+      const base = getCleanFirebaseBaseUrl();
+      if (!base) {
+        if (showNotice) showToast('URL Firebase belum dipasang di index.html.');
+        return false;
+      }
+      isSavingToCloud = true;
+      try {
+        const payload = {
+          categories: state.categories,
+          products: state.products,
+          suppliers: state.suppliers,
+          orders: state.orders,
+          settings: state.settings,
+          testimonials: state.testimonials,
+          updatedAt: new Date().toISOString()
+        };
+        const res = await fetch(`${base}/tokorisaa.json`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        updateFirebaseStatusUI('connected');
+        if (showNotice) showToast('Semua perubahan tersimpan otomatis ke Firebase! ✨');
+        return true;
+      } catch (err) {
+        console.error('Firebase save error:', err);
+        updateFirebaseStatusUI('error', 'Gagal menyimpan ke Firebase. Cek koneksi atau Rules Firebase.');
+        if (showNotice) showToast('Gagal menyimpan ke Firebase. Cek koneksi & Rules Firebase.');
+        return false;
+      } finally {
+        isSavingToCloud = false;
+      }
+    }
+
+    async function syncSingleReviewToFirebase(reviewObj) {
+      const base = getCleanFirebaseBaseUrl();
+      if (!base || !reviewObj?.id) return false;
+      try {
+        const safeKey = String(reviewObj.id).replace(/[.#$\[\]\/]/g, '_');
+        const res = await fetch(`${base}/tokorisaa/reviews/${safeKey}.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(reviewObj)
+        });
+        return res.ok;
+      } catch (err) {
+        console.error('Firebase review sync error:', err);
+        return false;
+      }
+    }
+
+    async function deleteSingleReviewFromFirebase(reviewId) {
+      const base = getCleanFirebaseBaseUrl();
+      if (!base || !reviewId) return false;
+      try {
+        const safeKey = String(reviewId).replace(/[.#$\[\]\/]/g, '_');
+        const res = await fetch(`${base}/tokorisaa/reviews/${safeKey}.json`, {
+          method: 'DELETE'
+        });
+        return res.ok;
+      } catch (err) {
+        console.error('Firebase review delete error:', err);
+        return false;
+      }
+    }
+
+    // Upload manual sekarang aman: pakai PATCH (menggabungkan, bukan menimpa ulasan)
+    async function uploadLocalDataToFirebase() {
+      const base = getCleanFirebaseBaseUrl();
+      if (!base) {
+        showToast('URL Firebase belum diisi di index.html.');
+        return;
+      }
+      showToast('Menyinkronkan data ke Firebase...');
+      const ok = await syncToFirebase(false);
+      if (ok && state.reviews.length) {
+        try {
+          await fetch(`${base}/tokorisaa/reviews.json`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(arrayToKeyedMap(state.reviews))
+          });
+        } catch (err) {
+          console.error('Merge reviews error:', err);
+        }
+      }
+      await syncFromFirebase(false);
+      if (ok) showToast('Data tersinkron & semua ulasan pembeli tetap aman! ✨');
+    }
+
+    async function handleCustomerReviewSubmit(e) {
+      e.preventDefault();
+      const rawName = document.getElementById('rev-name').value.trim();
+      const isAnonymous = Boolean(document.getElementById('rev-anon')?.checked);
+      const prod = state.products.find(p => p.id === (document.getElementById('rev-product')?.value || ''));
+      const comment = document.getElementById('rev-comment').value.trim();
+      if (!rawName || !comment) return;
+
+      const newReview = {
+        id: 'rev_' + Date.now(),
+        rawName,
+        displayName: isAnonymous ? anonymizeName(rawName) : rawName,
+        isAnonymous,
+        productId: prod ? prod.id : '',
+        productName: prod ? prod.name : '',
+        rating: currentReviewRating,
+        comment,
+        date: SYSTEM_TODAY_STR
+      };
+
+      state.reviews.unshift(newReview);
+      saveLocalCacheOnly();
+      const synced = await syncSingleReviewToFirebase(newReview);
+      closeModal();
+      renderCustomerReviewsTab();
+      renderAdminReviews();
+      showToast(synced ? 'Terima kasih atas ulasannya ♡' : 'Ulasan tersimpan lokal (cek koneksi/Rules Firebase).');
+    }
+
+    function deleteCustomerReview(id) {
+      openConfirmModal('Hapus Ulasan Pembeli?', 'Ulasan ini akan dihapus permanen.', async () => {
+        state.reviews = state.reviews.filter(r => r.id !== id);
+        saveLocalCacheOnly();
+        await deleteSingleReviewFromFirebase(id);
+        refreshAllViews();
+        showToast('Ulasan dihapus.');
+      });
+    }
+
+    // Auto-sync setiap 8 detik & saat kembali membuka tab (jeda otomatis saat sedang mengetik)
+    setInterval(() => {
+      if (!document.hidden && !isUserEditingForm() && !isSavingToCloud) {
+        syncFromFirebase(false);
+      }
+    }, 8000);
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && !isUserEditingForm() && !isSavingToCloud) {
+        syncFromFirebase(false);
+      }
+    });
+  </script>
+  <!-- PERBAIKAN LOGO TRANSPARAN & FITUR MODE TERANG/GELAP -->
+  <style>
+    body.dark-mode {
+      background-color: #19162B !important;
+      background-image: radial-gradient(#2E294E 1.25px, transparent 1.25px) !important;
+      color: #F4F2FF !important;
+    }
+    body.dark-mode header,
+    body.dark-mode footer,
+    body.dark-mode aside,
+    body.dark-mode .aurora-glass,
+    body.dark-mode .boutique-card,
+    body.dark-mode .sticky-note-card,
+    body.dark-mode .bg-white,
+    body.dark-mode .bg-white\/80,
+    body.dark-mode .bg-\[\#FFFDF6\] {
+      background-color: #24203B !important;
+      border-color: #3D3663 !important;
+      color: #F4F2FF !important;
+    }
+    body.dark-mode .text-\[\#312B52\],
+    body.dark-mode .text-\[\#4D3F6B\] {
+      color: #F4F2FF !important;
+    }
+    body.dark-mode .text-\[\#645E87\] {
+      color: #B9B2D9 !important;
+    }
+    body.dark-mode input,
+    body.dark-mode select,
+    body.dark-mode textarea {
+      background-color: #1B182F !important;
+      color: #F4F2FF !important;
+      border-color: #494275 !important;
+    }
+    body.dark-mode .aurora-pill-active {
+      background-color: #363059 !important;
+      color: #FFFFFF !important;
+      border-color: #868AD7 !important;
+    }
+    body.dark-mode .badge-lime,
+    body.dark-mode .badge-yellow,
+    body.dark-mode .badge-sky,
+    body.dark-mode .badge-pink {
+      color: #241F3D !important;
+    }
+    body.dark-mode tr:hover {
+      background-color: #2D2849 !important;
+    }
+  </style>
+
+  <script>
+    // 1. Logo transparan saat pakai foto custom (tanpa kotak ungu)
+    function updateLogoTransparency(hasCustomLogo) {
+      const wrap = document.getElementById('header-brand-logo-wrap');
+      const imgEl = document.getElementById('header-brand-img');
+      if (!wrap) return;
+      if (hasCustomLogo) {
+        wrap.classList.remove('bg-[#868AD7]', 'border', 'border-[#E8E5F7]');
+        wrap.classList.add('bg-transparent', 'border-0');
+        if (imgEl) {
+          imgEl.classList.remove('object-cover');
+          imgEl.classList.add('object-contain');
+        }
+      } else {
+        wrap.classList.remove('bg-transparent', 'border-0');
+        wrap.classList.add('bg-[#868AD7]', 'border', 'border-[#E8E5F7]');
+      }
+    }
+
+    const _origRenderHeaderStatus = typeof renderStoreHeaderStatus === 'function' ? renderStoreHeaderStatus : null;
+    function renderStoreHeaderStatus() {
+      if (_origRenderHeaderStatus) _origRenderHeaderStatus();
+      const logoUrl = String(state.settings?.logoImage || '').trim();
+      updateLogoTransparency(Boolean(logoUrl));
+    }
+
+    const _origHandleLogoError = typeof handleHeaderLogoError === 'function' ? handleHeaderLogoError : null;
+    function handleHeaderLogoError() {
+      if (_origHandleLogoError) _origHandleLogoError();
+      updateLogoTransparency(false);
+    }
+
+    // 2. Fitur Mode Terang / Gelap
+    const THEME_STORAGE_KEY = 'tokorisaa_theme_mode';
+
+    function applyThemeMode(mode) {
+      const isDark = mode === 'dark';
+      document.body.classList.toggle('dark-mode', isDark);
+      const btn = document.getElementById('theme-toggle-btn');
+      if (btn) {
+        btn.innerHTML = isDark ? '☀️' : '🌙';
+        btn.title = isDark ? 'Ganti ke Mode Terang' : 'Ganti ke Mode Gelap';
+      }
+    }
+
+    function toggleThemeMode() {
+      const next = document.body.classList.contains('dark-mode') ? 'light' : 'dark';
+      localStorage.setItem(THEME_STORAGE_KEY, next);
+      applyThemeMode(next);
+    }
+
+    function injectThemeToggleButton() {
+      if (document.getElementById('theme-toggle-btn')) return;
+      const cartBtn = document.querySelector('#customer-view header button[onclick="openCartModal()"]');
+      if (!cartBtn || !cartBtn.parentElement) return;
+
+      const btn = document.createElement('button');
+      btn.id = 'theme-toggle-btn';
+      btn.type = 'button';
+      btn.onclick = toggleThemeMode;
+      btn.className = 'w-9 h-9 rounded-full bg-[#FFFDF6] hover:bg-[#F8DC62]/40 border-2 border-[#E8E5F7] flex items-center justify-center text-sm transition shrink-0';
+      cartBtn.parentElement.insertBefore(btn, cartBtn);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      injectThemeToggleButton();
+      applyThemeMode(localStorage.getItem(THEME_STORAGE_KEY) || 'light');
+      renderStoreHeaderStatus();
+    });
+  </script>
 </body>
 </html>
