@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Toko Risaa</title>
-  <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='18' fill='%23868AD7' stroke='%23FF92B8' stroke-width='5'/%3E%3Ccircle cx='50' cy='15' r='5' fill='%23F8DC62'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFDF6' font-family='Comic Sans MS,cursive,sans-serif' font-weight='800' font-size='26'%3ETR%3C/text%3E%3C/svg%3E" />
-  <link id="app-apple-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='18' fill='%23868AD7' stroke='%23FF92B8' stroke-width='5'/%3E%3Ccircle cx='50' cy='15' r='5' fill='%23F8DC62'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFDF6' font-family='Comic Sans MS,cursive,sans-serif' font-weight='800' font-size='26'%3ETR%3C/text%3E%3C/svg%3E" />
+  <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='18' fill='%23868AD7' stroke='%23FF92B8' stroke-width='5'/%3E%3Ccircle cx='50' cy='15' r='5' fill='%23F8DC62'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFDF6' font-family='Fredoka,cursive,sans-serif' font-weight='700' font-size='26'%3ETR%3C/text%3E%3C/svg%3E" />
+  <link id="app-apple-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='18' fill='%23868AD7' stroke='%23FF92B8' stroke-width='5'/%3E%3Ccircle cx='50' cy='15' r='5' fill='%23F8DC62'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFDF6' font-family='Fredoka,cursive,sans-serif' font-weight='700' font-size='26'%3ETR%3C/text%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Edu+NSW+ACT+Foundation:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
@@ -25,8 +25,8 @@
     }
 
     html, body, h1, h2, h3, h4, button, input, select, textarea {
-      font-family: 'Edu NSW ACT Foundation', cursive, sans-serif;
-      font-weight: 700;
+      font-family: 'Fredoka', cursive, sans-serif;
+      font-weight: 600;
     }
 
     body {
@@ -99,12 +99,10 @@
       100% { opacity: 0; transform: translate(-50%, -36px) scale(1.25); }
     }
 
-    @media (max-width: 767px) {
-  .swing-tag {
-    animation: none !important;
-    transform: rotate(2deg) !important;
-  }
-}
+    .swing-tag {
+      transform-origin: top center;
+      animation: swingTag 3.4s ease-in-out infinite;
+    }
 
     .sticky-note-card {
       background-color: #FFFDF6;
@@ -149,6 +147,18 @@
     .glow-dot-inline {
       color: #22C55E;
       animation: heartGlowPulse 1.8s ease-in-out infinite;
+    }
+
+    /* SEMBUNYIKAN KOTAK NOTE DI LAYAR HP */
+    @media (max-width: 767px) {
+      .sticky-note-card,
+      .swing-tag,
+      .washi-tape {
+        display: none !important;
+      }
+      section.aurora-glass .relative.shrink-0.w-full.max-w-\[270px\] {
+        display: none !important;
+      }
     }
 
     /* MODE GELAP */
@@ -970,7 +980,7 @@
     const ADMIN_AUTH_SESSION_KEY = 'tokorisaa_admin_unlocked_v2';
     const CART_STORAGE_KEY = 'tokorisaa_v2_cart';
     const THEME_STORAGE_KEY = 'tokorisaa_theme_mode';
-    const DEFAULT_FAVICON_URI = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='18' fill='%23868AD7' stroke='%23FF92B8' stroke-width='5'/%3E%3Ccircle cx='50' cy='15' r='5' fill='%23F8DC62'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFDF6' font-family='Comic Sans MS,cursive,sans-serif' font-weight='800' font-size='26'%3ETR%3C/text%3E%3C/svg%3E";
+    const DEFAULT_FAVICON_URI = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='18' fill='%23868AD7' stroke='%23FF92B8' stroke-width='5'/%3E%3Ccircle cx='50' cy='15' r='5' fill='%23F8DC62'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFDF6' font-family='Fredoka,cursive,sans-serif' font-weight='700' font-size='26'%3ETR%3C/text%3E%3C/svg%3E";
 
     const STORAGE_KEYS = {
       products: 'tokorisaa_v2_products',
