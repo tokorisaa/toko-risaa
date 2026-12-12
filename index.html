@@ -2999,11 +2999,19 @@
       const supOpts = `<option value="">-- Pilih Supplier (Opsional) --</option>` + supNames.map(n => `<option value="${escapeHtml(n)}" ${existing?.supplierName === n ? 'selected' : ''}>${escapeHtml(n)}</option>`).join('') + `<option value="__new__">+ Tambah Supplier Baru...</option>`;
       const chanOpts = Object.entries(CHANNEL_META).map(([k, v]) => `<option value="${k}" ${(existing?.channel || 'whatsapp') === k ? 'selected' : ''}>${escapeHtml(v.label)}</option>`).join('');
 
+      // Ambil daftar nama customer unik dari riwayat order untuk dropdown otomatis
+      const uniqueNames = Array.from(new Set(state.orders.map(o => String(o.customerName || '').trim()).filter(Boolean)));
+      const custDatalistOpts = uniqueNames.map(n => `<option value="${escapeHtml(n)}"></option>`).join('');
+
       openModal(existing ? 'Edit Order' : 'Catat Order Baru', `
         <form onsubmit="handleOrderFormSubmit(event, ${existing ? `'${escapeJsAttr(existing.id)}'` : 'null'})" class="space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div><label class="block text-xs font-medium text-[#312B52] mb-1">Channel</label><select id="ord-channel" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-white border border-[#868AD7]/30">${chanOpts}</select></div>
-            <div><label class="block text-xs font-medium text-[#312B52] mb-1">Nama Customer</label><input id="ord-name" type="text" value="${escapeHtml(existing?.customerName || '')}" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-white border border-[#868AD7]/30" /></div>
+            <div>
+              <label class="block text-xs font-medium text-[#312B52] mb-1">Nama Customer</label>
+              <input id="ord-name" type="text" list="ord-customer-list" autocomplete="off" oninput="autofillCustomerFromName()" onchange="autofillCustomerFromName()" value="${escapeHtml(existing?.customerName || '')}" placeholder="Ketik atau pilih nama..." class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-white border border-[#868AD7]/30" />
+              <datalist id="ord-customer-list">${custDatalistOpts}</datalist>
+            </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div><label class="block text-xs font-medium text-[#312B52] mb-1">@Username</label><input id="ord-handle" type="text" value="${escapeHtml(existing?.customerHandle || '')}" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-white border border-[#868AD7]/30" /></div>
@@ -3057,14 +3065,53 @@
       }
     }
 
+    function autofillCustomerFromName() {
+      const typedName = String(document.getElementById('ord-name')?.value || '').trim().toLowerCase();
+      if (!typedName) return;
+      const match = state.orders.find(o => String(o.customerName || '').trim().toLowerCase() === typedName);
+      if (!match) return;
+
+      const chEl = document.getElementById('ord-channel');
+      const handleEl = document.getElementById('ord-handle');
+      const waEl = document.getElementById('ord-wa');
+      const emailEl = document.getElementById('ord-email');
+
+      if (chEl && match.channel) chEl.value = match.channel;
+      if (handleEl) handleEl.value = match.customerHandle || '';
+      if (waEl) waEl.value = match.customerWa || '';
+      if (emailEl) emailEl.value = match.customerEmail || '';
+    }
+
+    function parseDurationToDays(durationStr) {
+      const text = String(durationStr || '').toLowerCase().trim();
+      const numMatch = text.match(/\d+/);
+      if (!numMatch) return null;
+      const val = parseInt(numMatch[0], 10);
+      if (!val || val <= 0) return null;
+
+      if (text.includes('tahun') || text.includes('thn') || text.includes('year')) return val * 365;
+      if (text.includes('bulan') || text.includes('bln') || text.includes('month')) return val * 30;
+      if (text.includes('minggu') || text.includes('mgg') || text.includes('week')) return val * 7;
+      return val; // default dianggap hari (misal: "7 Hari", "30 Hari", atau "14")
+    }
+
     function applySelectedVariant(updateSellPrice = false) {
       const prod = state.products.find(p => p.id === (document.getElementById('ord-product')?.value || ''));
       const idx = Number(document.getElementById('ord-variant-select')?.value);
       if (!prod || Number.isNaN(idx)) return;
       const opt = getFlattenedProductOptions(prod)[idx];
       if (!opt) return;
+
       document.getElementById('ord-variant-manual').value = `${opt.planName} — ${opt.duration}`;
       if (updateSellPrice) document.getElementById('ord-sell').value = Number(opt.price) || 0;
+
+      // Isi otomatis Durasi (Hari) dan hitung ulang Tgl Expired
+      const parsedDays = parseDurationToDays(opt.duration);
+      const daysEl = document.getElementById('ord-days');
+      if (parsedDays && daysEl) {
+        daysEl.value = parsedDays;
+        recalcOrderExpiry();
+      }
     }
 
     function recalcOrderExpiry() {
