@@ -227,6 +227,34 @@
     body.dark-mode tr:hover {
       background-color: #2D2849 !important;
     }
+
+    /* DESAIN 17: PAW MILESTONE LOYALTY CARD */
+    @keyframes pawWiggle {
+      0%, 100% { transform: rotate(-6deg) scale(1); }
+      50% { transform: rotate(6deg) scale(1.1); }
+    }
+    @keyframes pawBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-4px) scale(1.12); }
+    }
+    .paw-anim-wiggle {
+      display: inline-block;
+      animation: pawWiggle 2.2s ease-in-out infinite;
+    }
+    .paw-anim-bounce {
+      display: inline-block;
+      animation: pawBounce 1.8s ease-in-out infinite;
+    }
+    .loyalty-card-d17 {
+      background: linear-gradient(145deg, #FFFDF6 0%, #FFF1F7 55%, #F2F1FF 100%);
+      border: 2px solid #312B52;
+      box-shadow: 5px 5px 0px #FF92B8;
+    }
+    body.dark-mode .loyalty-card-d17 {
+      background: linear-gradient(145deg, #24203B 0%, #302447 55%, #24274A 100%) !important;
+      border-color: #FF92B8 !important;
+      box-shadow: 5px 5px 0px #868AD7 !important;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-[#F8DC62] selection:text-[#312B52]">
@@ -479,8 +507,7 @@
       </div>
     </div>
   </div>
-
-  <!-- ===================================================================== -->
+<!-- ===================================================================== -->
   <!-- HALAMAN ADMIN                                                         -->
   <!-- ===================================================================== -->
   <div id="admin-view" class="hidden min-h-screen flex flex-col md:flex-row pb-20 md:pb-0">
@@ -1043,7 +1070,10 @@
       defaultWmSize: 100,
       faqText: '1. Bagaimana cara ordernya?\nPilih aplikasi dan paket yang diinginkan, isi data dirimu, lalu kamu akan diarahkan ke WhatsApp Admin Toko Risaa.\n\n2. Bagaimana ketentuan garansinya?\nGaransi berlaku selama masa aktif paket sesuai ketentuan masing-masing aplikasi. Simpan bukti/riwayat order dan jangan mengubah data akun sharing.\n\n3. Bagaimana cara cek sisa masa aktif?\nBuka menu Cek Masa Aktif dan masukkan nomor WhatsApp, @username, atau email yang tercatat saat transaksi.',
       reminderTemplate: 'Halo {sapaan} ✨\nLangganan *{produk} - {variasi}*{email} kamu di *{toko}* {status_waktu}.\nKalau mau perpanjang langsung balas pesan ini ya Kak! 💖',
-      orderTemplate: 'Halo Admin *{toko}* ✨\nSaya mau order aplikasi premium:\n\n• Nama : *{nama}*\n• WhatsApp : *{whatsapp}*\n• Aplikasi : *{produk}*\n• Paket : *{variasi} ({durasi})*\n• Harga : *{harga}*\n• Device : *{device}*\n• Domisili : *{domisili}*\n\nMohon info pembayarannya ya Kak! 💖'
+      orderTemplate: 'Halo Admin *{toko}* ✨\nSaya mau order aplikasi premium:\n\n• Nama : *{nama}*\n• WhatsApp : *{whatsapp}*\n• Aplikasi : *{produk}*\n• Paket : *{variasi} ({durasi})*\n• Harga : *{harga}*\n• Device : *{device}*\n• Domisili : *{domisili}*\n\nMohon info pembayarannya ya Kak! 💖',
+      loyaltyRedeemed: {},
+      loyaltyTierClaimed: {},
+      loyaltyTemplate: 'Halo {sapaan} ✨\nSelamat! Loyalty Card kamu di *{toko}* sudah mencapai *{stamp}/10 Stamp* 🐾🎉\nKamu berhak mendapatkan *DISKON {diskon}%* untuk pembelian berikutnya!\nLangsung balas pesan ini buat klaim diskonnya ya Kak! 💖'
     };
 
     const DEFAULT_CATEGORIES = ['Streaming', 'Editing', 'Edukasi & AI', 'Other App'];
@@ -1776,8 +1806,7 @@
       closeModal();
       openAdminWaChat(msg);
     }
-
-    function switchCustomerTab(tab) {
+function switchCustomerTab(tab) {
       activeCustomerTab = tab;
       ['catalog', 'status', 'reviews', 'faq'].forEach(t => {
         document.getElementById(`cust-panel-${t}`)?.classList.toggle('hidden', t !== tab);
@@ -2511,7 +2540,7 @@
       `;
     }
 
-   async function handleTestimonialFormSubmit(e) {
+    async function handleTestimonialFormSubmit(e) {
       e.preventDefault();
       const files = Array.from(document.getElementById('testi-img-file')?.files || []);
       const urlFallback = String(document.getElementById('testi-img-url')?.value || '').trim();
@@ -2567,7 +2596,7 @@
       } else {
         state.testimonials.splice(0, newItems.length);
       }
-    } 
+    }
 
     function openCustomerReviewModal() {
       currentReviewRating = 5;
@@ -2650,7 +2679,6 @@
         return;
       }
 
-      // Ambil daftar customer unik dari hasil pencarian untuk menampilkan Loyalty Card
       const uniqueCustMap = {};
       matches.forEach(o => {
         const key = getCustomerKey(o);
@@ -2660,48 +2688,87 @@
       const loyaltyCardsHtml = Object.entries(uniqueCustMap).map(([key, sampleOrder]) => {
         const loy = getCustomerLoyaltyInfo(key);
         const filledCount = Math.min(10, loy.currentStamps);
+        const pawColors = ['#FF92B8', '#868AD7', '#79CFE4', '#CACE6F', '#F8DC62'];
+
         const stampsGrid = Array.from({ length: 10 }, (_, idx) => {
+          const num = idx + 1;
           const isFilled = idx < filledCount;
+          const isTier5 = num === 5;
+          const isTier7 = num === 7;
+          const isTier10 = num === 10;
+          const isMilestone = isTier5 || isTier7 || isTier10;
+          const delay = (idx * 0.14).toFixed(2);
+          const bgCol = pawColors[idx % pawColors.length];
+
+          let tierLabel = '';
+          let tierDone = false;
+          if (isTier5) { tierLabel = '15%'; tierDone = loy.claimed5; }
+          if (isTier7) { tierLabel = '25%'; tierDone = loy.claimed7; }
+          if (isTier10) { tierLabel = '50%'; }
+
+          if (isFilled) {
+            return `
+              <div class="relative aspect-square rounded-2xl flex flex-col items-center justify-center border-2 border-[#312B52] shadow-sm transition" style="background-color:${isTier10 ? '#F8DC62' : bgCol};">
+                <span class="${isMilestone ? 'paw-anim-bounce' : 'paw-anim-wiggle'} text-lg sm:text-xl leading-none" style="animation-delay:${delay}s;">${isTier10 ? '👑' : '🐾'}</span>
+                ${
+                  isMilestone
+                    ? `<span class="mt-0.5 px-1.5 rounded-full bg-[#312B52] text-white text-[9px] font-semibold leading-tight">${tierDone ? '✓ ' : ''}${tierLabel}</span>`
+                    : `<span class="text-[9px] font-semibold text-[#312B52]/80 mt-0.5">#${num}</span>`
+                }
+              </div>
+            `;
+          }
+
           return `
-            <div class="aspect-square rounded-xl flex items-center justify-center text-sm sm:text-base font-semibold border-2 transition ${
-              isFilled
-                ? 'bg-[#FF92B8] border-[#312B52] text-[#312B52] shadow-sm'
-                : 'bg-white border-dashed border-[#868AD7]/40 text-[#868AD7]/40'
+            <div class="relative aspect-square rounded-2xl flex flex-col items-center justify-center border-2 border-dashed ${
+              isMilestone ? 'border-[#FF92B8] bg-[#FFFDF6]' : 'border-[#868AD7]/35 bg-white/80'
             }">
-              ${isFilled ? '★' : idx + 1}
+              <span class="text-xs sm:text-sm font-semibold ${isMilestone ? 'text-[#FF92B8]' : 'text-[#868AD7]/45'}">${isMilestone ? '🎁' : num}</span>
+              ${isMilestone ? `<span class="text-[9px] font-semibold text-[#312B52] leading-tight mt-0.5">Disc ${tierLabel}</span>` : ''}
             </div>
           `;
         }).join('');
 
-        const claimMsg = `Halo Admin *${STORE_NAME}* ✨\nLoyalty Card atas nama *${getCustomerDisplayName(sampleOrder)}* sudah FULL *10/10 Stamp* 🎉\nSaya mau klaim *Diskon 50%* untuk order berikutnya ya Kak! 💖`;
+        let statusText = '';
+        let claimBtnHtml = '';
+        if (loy.activeReward) {
+          const rw = loy.activeReward;
+          const claimMsg = `Halo Admin *${STORE_NAME}* ✨\nLoyalty Card atas nama *${getCustomerDisplayName(sampleOrder)}* sudah mencapai *${loy.currentStamps}/10 Stamp* 🐾🎉\nSaya mau klaim *Diskon ${rw.discount}%* untuk order berikutnya ya Kak! 💖`;
+          statusText = `🎉 Yeay! Kamu berhak klaim <strong>Diskon ${rw.discount}%</strong> sekarang!`;
+          claimBtnHtml = `<button type="button" onclick="openAdminWaChat('${escapeJsAttr(claimMsg)}')" class="aurora-btn px-4 py-2 rounded-full text-xs font-medium shrink-0">Klaim Diskon ${rw.discount}% 🐾</button>`;
+        } else {
+          const nextTarget = filledCount < 5 ? { t: 5, d: 15 } : filledCount < 7 ? { t: 7, d: 25 } : { t: 10, d: 50 };
+          statusText = `Kumpulkan <strong>${nextTarget.t - filledCount} paw lagi</strong> (min. Rp 15.000/order) untuk <strong>Diskon ${nextTarget.d}%</strong>!`;
+        }
 
         return `
-          <div class="p-4 sm:p-5 rounded-3xl bg-[#FFFDF6] border-2 border-[#FF92B8] space-y-3">
+          <div class="loyalty-card-d17 rounded-3xl p-4 sm:p-5 space-y-3.5 relative overflow-hidden">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <div class="text-[11px] font-semibold uppercase tracking-wider text-[#FF92B8]">✿ Loyalty Card Toko Risaa</div>
-                <div class="text-sm sm:text-base font-semibold text-[#312B52]">${escapeHtml(anonymizeName(getCustomerDisplayName(sampleOrder)))}</div>
+                <div class="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-[#868AD7]">
+                  <span class="paw-anim-wiggle">🐾</span>
+                  <span>Paw Loyalty Card • Toko Risaa</span>
+                </div>
+                <div class="text-base sm:text-lg font-semibold text-[#312B52]">${escapeHtml(anonymizeName(getCustomerDisplayName(sampleOrder)))}</div>
               </div>
-              <span class="px-3 py-1 rounded-full text-xs font-semibold ${loy.isFull ? 'badge-pink' : 'badge-yellow'}">
-                ${loy.currentStamps} / 10 Stamp
+              <span class="px-3 py-1 rounded-full text-xs font-semibold ${loy.activeReward ? 'badge-pink' : 'badge-yellow'}">
+                🐾 ${loy.currentStamps} / 10 Stamp
               </span>
             </div>
 
-            <div class="grid grid-cols-5 gap-2">
+            <div class="flex flex-wrap items-center gap-1.5 text-[10px] font-semibold">
+              <span class="px-2.5 py-0.5 rounded-full ${filledCount >= 5 ? 'badge-lime' : 'bg-white border border-[#E8E5F7] text-[#645E87]'}">5🐾 = Disc 15%${loy.claimed5 ? ' ✓' : ''}</span>
+              <span class="px-2.5 py-0.5 rounded-full ${filledCount >= 7 ? 'badge-sky' : 'bg-white border border-[#E8E5F7] text-[#645E87]'}">7🐾 = Disc 25%${loy.claimed7 ? ' ✓' : ''}</span>
+              <span class="px-2.5 py-0.5 rounded-full ${filledCount >= 10 ? 'badge-pink' : 'bg-white border border-[#E8E5F7] text-[#645E87]'}">10👑 = Disc 50%</span>
+            </div>
+
+            <div class="grid grid-cols-5 gap-2 sm:gap-2.5">
               ${stampsGrid}
             </div>
 
-            <div class="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#645E87]">
-              <span>${
-                loy.isFull
-                  ? '🎉 Yeay! Stamp sudah penuh! Kamu berhak dapat <strong>Diskon 50%</strong>!'
-                  : `Kumpulkan <strong>${10 - filledCount} stamp lagi</strong> (min. belanja Rp 15.000/order) untuk Diskon 50%!`
-              }</span>
-              ${
-                loy.isFull
-                  ? `<button type="button" onclick="openAdminWaChat('${escapeJsAttr(claimMsg)}')" class="aurora-btn px-4 py-1.5 rounded-full text-xs font-medium shrink-0">Klaim Diskon 50% ♡</button>`
-                  : ''
-              }
+            <div class="pt-2 border-t border-dashed border-[#868AD7]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs text-[#645E87]">
+              <span>${statusText}</span>
+              ${claimBtnHtml}
             </div>
           </div>
         `;
@@ -2721,6 +2788,42 @@
       }).join('');
 
       resEl.innerHTML = loyaltyCardsHtml + ordersHtml;
+    }
+
+    function setAdminCategory(cat) { selectedAdminCategory = cat; renderAdminCatalog(); }
+
+    function renderAdminCatalog() {
+      const pillsEl = document.getElementById('admin-category-pills');
+      const gridEl = document.getElementById('admin-catalog-grid');
+      if (!pillsEl || !gridEl) return;
+
+      const allCats = ['all', ...state.categories];
+      pillsEl.innerHTML = allCats.map(cat => {
+        const active = selectedAdminCategory === cat;
+        return `<button type="button" onclick="setAdminCategory('${escapeJsAttr(cat)}')" class="px-3.5 py-1.5 rounded-full text-xs font-medium shrink-0 transition ${active ? 'aurora-btn' : 'bg-white text-[#645E87] border border-[#E8E5F7]'}">${escapeHtml(cat === 'all' ? 'Semua' : cat)}</button>`;
+      }).join('');
+
+      const list = state.products.filter(p => selectedAdminCategory === 'all' || (p.category || '') === selectedAdminCategory);
+      gridEl.innerHTML = list.length ? list.map(prod => {
+        const plans = getProductPlans(prod);
+        const planSummary = plans.map(pl => `<div class="text-[11px] text-[#645E87]">• <strong class="font-semibold">${escapeHtml(pl.name)}</strong>: ${(pl.durations || []).map(d => `${escapeHtml(d.duration)} (${formatRupiah(d.price)})`).join(', ')}</div>`).join('');
+        return `
+          <div class="aurora-glass rounded-2xl p-4 flex flex-col justify-between space-y-3">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-medium badge-sky">${escapeHtml(prod.category || 'Apps')}</span>
+                <button type="button" onclick="copySingleProductPrice('${escapeJsAttr(prod.id)}')" class="text-[11px] font-medium text-[#868AD7] hover:underline">Salin Harga</button>
+              </div>
+              <div class="text-sm sm:text-base font-semibold text-[#312B52]">${escapeHtml(prod.name)}</div>
+              <div class="space-y-1 pt-1">${planSummary}</div>
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-2 border-t border-[#E8E5F7]">
+              <button type="button" onclick="openProductModal('${escapeJsAttr(prod.id)}')" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-[#FFFDF6] text-[#312B52] border border-[#868AD7]/30">Edit</button>
+              <button type="button" onclick="deleteProduct('${escapeJsAttr(prod.id)}')" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-rose-50 text-rose-600 border border-rose-200">Hapus</button>
+            </div>
+          </div>
+        `;
+      }).join('') : `<div class="col-span-full aurora-glass rounded-2xl p-6 text-center text-xs text-[#645E87]">Belum ada aplikasi di katalog. Klik tombol <strong class="font-semibold">+ Tambah Aplikasi</strong> di kanan atas untuk mulai mengisi katalog.</div>`;
     }
 
     function openCategoryModal() {
@@ -3035,7 +3138,6 @@
       const supOpts = `<option value="">-- Pilih Supplier (Opsional) --</option>` + supNames.map(n => `<option value="${escapeHtml(n)}" ${existing?.supplierName === n ? 'selected' : ''}>${escapeHtml(n)}</option>`).join('') + `<option value="__new__">+ Tambah Supplier Baru...</option>`;
       const chanOpts = Object.entries(CHANNEL_META).map(([k, v]) => `<option value="${k}" ${(existing?.channel || 'whatsapp') === k ? 'selected' : ''}>${escapeHtml(v.label)}</option>`).join('');
 
-      // Ambil daftar nama customer unik dari riwayat order untuk dropdown otomatis
       const uniqueNames = Array.from(new Set(state.orders.map(o => String(o.customerName || '').trim()).filter(Boolean)));
       const custDatalistOpts = uniqueNames.map(n => `<option value="${escapeHtml(n)}"></option>`).join('');
 
@@ -3128,7 +3230,7 @@
       if (text.includes('tahun') || text.includes('thn') || text.includes('year')) return val * 365;
       if (text.includes('bulan') || text.includes('bln') || text.includes('month')) return val * 30;
       if (text.includes('minggu') || text.includes('mgg') || text.includes('week')) return val * 7;
-      return val; // default dianggap hari (misal: "7 Hari", "30 Hari", atau "14")
+      return val;
     }
 
     function applySelectedVariant(updateSellPrice = false) {
@@ -3141,7 +3243,6 @@
       document.getElementById('ord-variant-manual').value = `${opt.planName} — ${opt.duration}`;
       if (updateSellPrice) document.getElementById('ord-sell').value = Number(opt.price) || 0;
 
-      // Isi otomatis Durasi (Hari) dan hitung ulang Tgl Expired
       const parsedDays = parseDurationToDays(opt.duration);
       const daysEl = document.getElementById('ord-days');
       if (parsedDays && daysEl) {
@@ -3403,19 +3504,43 @@
       `).join('') : `<tr><td colspan="5" class="py-6 px-4 text-center text-xs text-[#645E87]">Tidak ada data langganan.</td></tr>`;
     }
 
+    function safeLoyaltyKey(customerKey) {
+      return String(customerKey || '').replace(/[.#$\[\]\/]/g, '_');
+    }
+
     function getCustomerLoyaltyInfo(customerKey) {
       const qualifiedOrders = state.orders.filter(
         o => getCustomerKey(o) === customerKey && (Number(o.sellPrice) || 0) >= 15000
       );
       const totalEarned = qualifiedOrders.length;
+      const safeKey = safeLoyaltyKey(customerKey);
       const redeemedMap = state.settings.loyaltyRedeemed || {};
-      const redeemed = Number(redeemedMap[customerKey]) || 0;
+      const redeemed = Number(redeemedMap[safeKey] ?? redeemedMap[customerKey]) || 0;
+      const cycle = Math.floor(redeemed / 10);
       const currentStamps = Math.max(0, totalEarned - redeemed);
+
+      const tierMap = state.settings.loyaltyTierClaimed || {};
+      const claimed5 = Boolean(tierMap[`${safeKey}_c${cycle}_5`]);
+      const claimed7 = Boolean(tierMap[`${safeKey}_c${cycle}_7`]);
+
+      let activeReward = null;
+      if (currentStamps >= 10) {
+        activeReward = { tier: 10, discount: 50, badgeClass: 'badge-pink', label: 'FULL 50%' };
+      } else if (currentStamps >= 7 && !claimed7) {
+        activeReward = { tier: 7, discount: 25, badgeClass: 'badge-sky', label: 'DISC 25%' };
+      } else if (currentStamps >= 5 && !claimed5) {
+        activeReward = { tier: 5, discount: 15, badgeClass: 'badge-lime', label: 'DISC 15%' };
+      }
+
       return {
         totalEarned,
         redeemed,
+        cycle,
         currentStamps,
-        isFull: currentStamps >= 10
+        claimed5,
+        claimed7,
+        isFull: currentStamps >= 10,
+        activeReward
       };
     }
 
@@ -3423,33 +3548,48 @@
       const custOrders = state.orders.filter(o => getCustomerKey(o) === customerKey);
       if (!custOrders.length) return;
       const latest = custOrders[0];
+      const loy = getCustomerLoyaltyInfo(customerKey);
+      const diskon = loy.activeReward ? loy.activeReward.discount : 50;
       const tpl = state.settings.loyaltyTemplate || DEFAULT_SETTINGS.loyaltyTemplate;
       const msg = tpl
         .replace(/\{sapaan\}/g, getCustomerDisplayName(latest))
-        .replace(/\{toko\}/g, STORE_NAME);
+        .replace(/\{toko\}/g, STORE_NAME)
+        .replace(/\{stamp\}/g, String(loy.currentStamps))
+        .replace(/\{diskon\}/g, String(diskon));
 
       const waDigits = normalizeWaNumber(latest.customerWa);
       if (waDigits) {
         window.open(`https://wa.me/${waDigits}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
       } else {
-        copyTextToClipboard(msg, 'Nomor WA tidak ada. Pesan Full Stamp disalin ke clipboard!');
+        copyTextToClipboard(msg, `Nomor WA tidak ada. Pesan Diskon ${diskon}% disalin ke clipboard!`);
       }
     }
 
-    function redeemLoyaltyStamp(customerKey, customerName) {
-      openConfirmModal(
-        'Klaim Diskon 50%?',
-        `Tandai 10 stamp milik ${customerName} sudah dipakai untuk diskon 50%? Sisa stamp akan dikurangi 10.`,
-        () => {
+    function redeemLoyaltyStamp(customerKey, customerName, tier = 10) {
+      const loy = getCustomerLoyaltyInfo(customerKey);
+      const safeKey = safeLoyaltyKey(customerKey);
+      const discount = tier === 5 ? 15 : tier === 7 ? 25 : 50;
+      const desc = tier === 10
+        ? `Tandai 10 stamp milik ${customerName} sudah dipakai untuk Diskon 50%? Sisa stamp akan dikurangi 10 untuk mulai kartu baru.`
+        : `Tandai hadiah Diskon ${discount}% (Stamp ke-${tier}) milik ${customerName} sudah dipakai? Jumlah stamp tetap utuh agar bisa lanjut ke hadiah berikutnya.`;
+
+      openConfirmModal(`Klaim Diskon ${discount}%?`, desc, () => {
+        if (tier === 10) {
           if (!state.settings.loyaltyRedeemed || typeof state.settings.loyaltyRedeemed !== 'object') {
             state.settings.loyaltyRedeemed = {};
           }
-          state.settings.loyaltyRedeemed[customerKey] = (Number(state.settings.loyaltyRedeemed[customerKey]) || 0) + 10;
-          saveState();
-          renderCustomersView();
-          showToast(`Diskon 50% untuk ${customerName} berhasil diklaim!`);
+          const prev = Number(state.settings.loyaltyRedeemed[safeKey] ?? state.settings.loyaltyRedeemed[customerKey]) || 0;
+          state.settings.loyaltyRedeemed[safeKey] = prev + 10;
+        } else {
+          if (!state.settings.loyaltyTierClaimed || typeof state.settings.loyaltyTierClaimed !== 'object') {
+            state.settings.loyaltyTierClaimed = {};
+          }
+          state.settings.loyaltyTierClaimed[`${safeKey}_c${loy.cycle}_${tier}`] = true;
         }
-      );
+        saveState();
+        renderCustomersView();
+        showToast(`Diskon ${discount}% untuk ${customerName} berhasil diklaim!`);
+      });
     }
 
     function renderCustomersView() {
@@ -3483,11 +3623,12 @@
       if (topCards) {
         topCards.innerHTML = list.slice(0, 3).map((c, idx) => {
           const loy = getCustomerLoyaltyInfo(c.key);
+          const pillCls = loy.activeReward ? loy.activeReward.badgeClass : 'badge-yellow';
           return `
             <div class="aurora-glass rounded-2xl p-3.5 space-y-1">
               <div class="flex items-center justify-between">
                 <span class="text-[11px] font-medium text-[#868AD7]">TOP #${idx + 1} CUSTOMER</span>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-medium ${loy.isFull ? 'badge-pink' : 'badge-yellow'}">${loy.currentStamps}/10 ★</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-medium ${pillCls}">${loy.currentStamps}/10 🐾</span>
               </div>
               <div class="text-sm font-semibold text-[#312B52] truncate">${escapeHtml(c.name)}</div>
               <div class="text-xs text-[#645E87]">${c.ordersCount}x order • ${formatRupiah(c.totalSpent)}</div>
@@ -3500,6 +3641,7 @@
         const ch = CHANNEL_META[c.channel] || CHANNEL_META.other;
         const loy = getCustomerLoyaltyInfo(c.key);
         const pct = Math.min(100, Math.round((loy.currentStamps / 10) * 100));
+        const rw = loy.activeReward;
 
         return `
           <tr class="hover:bg-[#FFFDF6]">
@@ -3508,10 +3650,10 @@
             <td class="py-3 px-4 font-medium">${c.ordersCount}x</td>
             <td class="py-3 px-4 font-semibold text-[#312B52]">${formatRupiah(c.totalSpent)}</td>
             <td class="py-3 px-4">
-              <div class="space-y-1 min-w-[120px]">
+              <div class="space-y-1 min-w-[135px]">
                 <div class="flex items-center justify-between text-[11px]">
-                  <span class="font-semibold ${loy.isFull ? 'text-rose-600' : 'text-[#312B52]'}">${loy.currentStamps} / 10 Stamp</span>
-                  ${loy.isFull ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] badge-pink">FULL 50%</span>` : ''}
+                  <span class="font-semibold ${rw ? 'text-rose-600' : 'text-[#312B52]'}">${loy.currentStamps} / 10 🐾</span>
+                  ${rw ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] ${rw.badgeClass}">${rw.label}</span>` : ''}
                 </div>
                 <div class="w-full h-1.5 rounded-full bg-[#E8E5F7] overflow-hidden">
                   <div class="h-full rounded-full ${loy.isFull ? 'bg-[#FF92B8]' : 'bg-[#868AD7]'}" style="width:${pct}%"></div>
@@ -3520,9 +3662,9 @@
             </td>
             <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
               ${
-                loy.isFull
+                rw
                   ? `<button type="button" onclick="sendLoyaltyFullMessage('${escapeJsAttr(c.key)}')" class="px-2.5 py-1 rounded-xl text-xs font-medium bg-[#FF92B8] hover:bg-[#F57BA6] text-[#312B52]">Kirim WA</button>
-                     <button type="button" onclick="redeemLoyaltyStamp('${escapeJsAttr(c.key)}', '${escapeJsAttr(c.name)}')" class="px-2.5 py-1 rounded-xl text-xs font-medium bg-[#CACE6F] hover:bg-[#B8BC5C] text-[#312B52]">Klaim 50%</button>`
+                     <button type="button" onclick="redeemLoyaltyStamp('${escapeJsAttr(c.key)}', '${escapeJsAttr(c.name)}', ${rw.tier})" class="px-2.5 py-1 rounded-xl text-xs font-medium bg-[#CACE6F] hover:bg-[#B8BC5C] text-[#312B52]">Klaim ${rw.discount}%</button>`
                   : `<span class="text-xs text-[#645E87]">Aktif</span>`
               }
             </td>
