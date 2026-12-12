@@ -678,6 +678,7 @@
                   <th class="py-3 px-4 font-semibold">Channel &amp; Kontak</th>
                   <th class="py-3 px-4 font-semibold">Order</th>
                   <th class="py-3 px-4 font-semibold">Total Belanja</th>
+                  <th class="py-3 px-4 font-semibold">Loyalty Card</th>
                   <th class="py-3 px-4 font-semibold text-right">Aksi</th>
                 </tr>
               </thead>
@@ -2397,8 +2398,9 @@
       openModal('Tambah Testimoni Foto', `
         <form onsubmit="handleTestimonialFormSubmit(event)" class="space-y-3.5">
           <div>
-            <label class="block text-xs font-medium text-[#312B52] mb-1">Upload Foto Testimoni dari HP / Laptop</label>
-            <input id="testi-img-file" type="file" accept="image/*" onchange="updateTestimonialPreview()" class="w-full px-3 py-1.5 text-xs rounded-xl bg-white border border-[#868AD7]/35" />
+            <label class="block text-xs font-medium text-[#312B52] mb-1">Upload Foto Testimoni (Bisa Pilih Banyak Sekaligus)</label>
+            <input id="testi-img-file" type="file" accept="image/*" multiple onchange="updateTestimonialPreview()" class="w-full px-3 py-1.5 text-xs rounded-xl bg-white border border-[#868AD7]/35" />
+            <div id="testi-file-count" class="hidden text-[11px] font-medium text-[#868AD7] mt-1"></div>
           </div>
           <div>
             <label class="block text-xs font-medium text-[#312B52] mb-1">Atau Tempel URL Foto Testimoni</label>
@@ -2481,12 +2483,23 @@
 
     async function updateTestimonialPreview() {
       const box = document.getElementById('testi-wm-preview');
+      const countEl = document.getElementById('testi-file-count');
       if (!box) return;
       const placeholderUrl = 'https://placehold.co/400x300/FFFDF6/868AD7?text=Preview+Testimoni';
-      const imgFile = document.getElementById('testi-img-file')?.files?.[0];
+      const files = Array.from(document.getElementById('testi-img-file')?.files || []);
+
+      if (countEl) {
+        if (files.length > 1) {
+          countEl.textContent = `✓ ${files.length} foto dipilih (preview menampilkan foto pertama)`;
+          countEl.classList.remove('hidden');
+        } else {
+          countEl.classList.add('hidden');
+        }
+      }
+
       let mainImg = String(document.getElementById('testi-img-url')?.value || '').trim();
-      if (imgFile) {
-        try { mainImg = await readImageFileToDataUrl(imgFile, 500, false); } catch (_) {}
+      if (files[0]) {
+        try { mainImg = await readImageFileToDataUrl(files[0], 500, false); } catch (_) {}
       }
       if (!mainImg) mainImg = placeholderUrl;
       const { wmType, wmPos, wmText, wmImg, wmOpacity, wmSize } = await getCurrentWatermarkFormValues();
@@ -2497,21 +2510,31 @@
       `;
     }
 
-    async function handleTestimonialFormSubmit(e) {
+   async function handleTestimonialFormSubmit(e) {
       e.preventDefault();
-      const fileInput = document.getElementById('testi-img-file');
-      let imageUrl = String(document.getElementById('testi-img-url')?.value || '').trim();
-      if (fileInput?.files?.[0]) {
-        try {
-          imageUrl = await readImageFileToDataUrl(fileInput.files[0], 720, false);
-        } catch (_) {}
+      const files = Array.from(document.getElementById('testi-img-file')?.files || []);
+      const urlFallback = String(document.getElementById('testi-img-url')?.value || '').trim();
+      const imageUrls = [];
+
+      if (files.length) {
+        for (const file of files) {
+          try {
+            const dataUrl = await readImageFileToDataUrl(file, 720, false);
+            if (dataUrl) imageUrls.push(dataUrl);
+          } catch (_) {}
+        }
+      } else if (urlFallback) {
+        imageUrls.push(urlFallback);
       }
-      if (!imageUrl) {
-        showToast('Pilih foto testimoni atau isi URL fotonya terlebih dahulu.');
+
+      if (!imageUrls.length) {
+        showToast('Pilih minimal 1 foto testimoni atau isi URL fotonya terlebih dahulu.');
         return;
       }
 
       const { wmType, wmPos, wmText, wmImg, wmOpacity, wmSize } = await getCurrentWatermarkFormValues();
+      const appName = String(document.getElementById('testi-app-name')?.value || '').trim();
+      const caption = String(document.getElementById('testi-caption')?.value || '').trim();
 
       state.settings.defaultWmType = wmType;
       state.settings.defaultWmPos = wmPos;
@@ -2520,27 +2543,30 @@
       state.settings.defaultWmSize = wmSize;
       if (wmType === 'image' && wmImg) state.settings.defaultWmImage = wmImg;
 
-      state.testimonials.unshift({
-        id: 'testi_' + Date.now(),
-        imageUrl,
+      const baseTime = Date.now();
+      const newItems = imageUrls.map((imgUrl, idx) => ({
+        id: `testi_${baseTime}_${idx}`,
+        imageUrl: imgUrl,
         watermarkType: wmType,
         watermarkText: wmText,
         watermarkImage: wmImg,
         watermarkPos: wmPos,
         watermarkOpacity: wmOpacity,
         watermarkSize: wmSize,
-        appName: String(document.getElementById('testi-app-name')?.value || '').trim(),
-        caption: String(document.getElementById('testi-caption')?.value || '').trim(),
+        appName,
+        caption,
         date: SYSTEM_TODAY_STR
-      });
+      }));
+
+      state.testimonials.unshift(...newItems);
       if (saveState()) {
         closeModal();
         refreshAllViews();
-        showToast('Testimoni foto & setelan watermark berhasil disimpan!');
+        showToast(`${newItems.length} testimoni foto berhasil disimpan!`);
       } else {
-        state.testimonials.shift();
+        state.testimonials.splice(0, newItems.length);
       }
-    }
+    } 
 
     function openCustomerReviewModal() {
       currentReviewRating = 5;
@@ -3294,6 +3320,55 @@
       `).join('') : `<tr><td colspan="5" class="py-6 px-4 text-center text-xs text-[#645E87]">Tidak ada data langganan.</td></tr>`;
     }
 
+    function getCustomerLoyaltyInfo(customerKey) {
+      const qualifiedOrders = state.orders.filter(
+        o => getCustomerKey(o) === customerKey && (Number(o.sellPrice) || 0) >= 15000
+      );
+      const totalEarned = qualifiedOrders.length;
+      const redeemedMap = state.settings.loyaltyRedeemed || {};
+      const redeemed = Number(redeemedMap[customerKey]) || 0;
+      const currentStamps = Math.max(0, totalEarned - redeemed);
+      return {
+        totalEarned,
+        redeemed,
+        currentStamps,
+        isFull: currentStamps >= 10
+      };
+    }
+
+    function sendLoyaltyFullMessage(customerKey) {
+      const custOrders = state.orders.filter(o => getCustomerKey(o) === customerKey);
+      if (!custOrders.length) return;
+      const latest = custOrders[0];
+      const tpl = state.settings.loyaltyTemplate || DEFAULT_SETTINGS.loyaltyTemplate;
+      const msg = tpl
+        .replace(/\{sapaan\}/g, getCustomerDisplayName(latest))
+        .replace(/\{toko\}/g, STORE_NAME);
+
+      const waDigits = normalizeWaNumber(latest.customerWa);
+      if (waDigits) {
+        window.open(`https://wa.me/${waDigits}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+      } else {
+        copyTextToClipboard(msg, 'Nomor WA tidak ada. Pesan Full Stamp disalin ke clipboard!');
+      }
+    }
+
+    function redeemLoyaltyStamp(customerKey, customerName) {
+      openConfirmModal(
+        'Klaim Diskon 50%?',
+        `Tandai 10 stamp milik ${customerName} sudah dipakai untuk diskon 50%? Sisa stamp akan dikurangi 10.`,
+        () => {
+          if (!state.settings.loyaltyRedeemed || typeof state.settings.loyaltyRedeemed !== 'object') {
+            state.settings.loyaltyRedeemed = {};
+          }
+          state.settings.loyaltyRedeemed[customerKey] = (Number(state.settings.loyaltyRedeemed[customerKey]) || 0) + 10;
+          saveState();
+          renderCustomersView();
+          showToast(`Diskon 50% untuk ${customerName} berhasil diklaim!`);
+        }
+      );
+    }
+
     function renderCustomersView() {
       const tbody = document.getElementById('customers-table-body');
       const topCards = document.getElementById('top-customers-cards');
@@ -3304,33 +3379,73 @@
       const map = {};
       state.orders.forEach(o => {
         const key = getCustomerKey(o);
-        if (!map[key]) map[key] = { key, name: getCustomerDisplayName(o), contact: [o.customerWa, o.customerHandle, o.customerEmail].filter(Boolean).join(' • ') || '-', channel: o.channel || 'whatsapp', ordersCount: 0, totalSpent: 0 };
+        if (!map[key]) {
+          map[key] = {
+            key,
+            name: getCustomerDisplayName(o),
+            contact: [o.customerWa, o.customerHandle, o.customerEmail].filter(Boolean).join(' • ') || '-',
+            channel: o.channel || 'whatsapp',
+            ordersCount: 0,
+            totalSpent: 0
+          };
+        }
         map[key].ordersCount += 1;
         map[key].totalSpent += Number(o.sellPrice) || 0;
       });
 
-      const list = Object.values(map).filter(c => !q || c.name.toLowerCase().includes(q) || c.contact.toLowerCase().includes(q)).sort((a, b) => sortBy === 'spent' ? b.totalSpent - a.totalSpent : b.ordersCount - a.ordersCount);
+      const list = Object.values(map)
+        .filter(c => !q || c.name.toLowerCase().includes(q) || c.contact.toLowerCase().includes(q))
+        .sort((a, b) => sortBy === 'spent' ? b.totalSpent - a.totalSpent : b.ordersCount - a.ordersCount);
+
       if (topCards) {
-        topCards.innerHTML = list.slice(0, 3).map((c, idx) => `
-          <div class="aurora-glass rounded-2xl p-3.5 space-y-1">
-            <div class="text-[11px] font-medium text-[#868AD7]">TOP #${idx + 1} CUSTOMER</div>
-            <div class="text-sm font-semibold text-[#312B52] truncate">${escapeHtml(c.name)}</div>
-            <div class="text-xs text-[#645E87]">${c.ordersCount}x order • ${formatRupiah(c.totalSpent)}</div>
-          </div>
-        `).join('');
+        topCards.innerHTML = list.slice(0, 3).map((c, idx) => {
+          const loy = getCustomerLoyaltyInfo(c.key);
+          return `
+            <div class="aurora-glass rounded-2xl p-3.5 space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-medium text-[#868AD7]">TOP #${idx + 1} CUSTOMER</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-medium ${loy.isFull ? 'badge-pink' : 'badge-yellow'}">${loy.currentStamps}/10 ★</span>
+              </div>
+              <div class="text-sm font-semibold text-[#312B52] truncate">${escapeHtml(c.name)}</div>
+              <div class="text-xs text-[#645E87]">${c.ordersCount}x order • ${formatRupiah(c.totalSpent)}</div>
+            </div>
+          `;
+        }).join('');
       }
+
       tbody.innerHTML = list.length ? list.map(c => {
         const ch = CHANNEL_META[c.channel] || CHANNEL_META.other;
+        const loy = getCustomerLoyaltyInfo(c.key);
+        const pct = Math.min(100, Math.round((loy.currentStamps / 10) * 100));
+
         return `
           <tr class="hover:bg-[#FFFDF6]">
             <td class="py-3 px-4 font-semibold text-[#312B52]">${escapeHtml(c.name)}</td>
             <td class="py-3 px-4 text-xs"><span class="px-2 py-0.5 rounded-full text-[10px] font-medium ${ch.badgeClass} mr-1">${escapeHtml(ch.label)}</span>${escapeHtml(c.contact)}</td>
             <td class="py-3 px-4 font-medium">${c.ordersCount}x</td>
             <td class="py-3 px-4 font-semibold text-[#312B52]">${formatRupiah(c.totalSpent)}</td>
-            <td class="py-3 px-4 text-right text-xs text-[#645E87]">Aktif</td>
+            <td class="py-3 px-4">
+              <div class="space-y-1 min-w-[120px]">
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="font-semibold ${loy.isFull ? 'text-rose-600' : 'text-[#312B52]'}">${loy.currentStamps} / 10 Stamp</span>
+                  ${loy.isFull ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] badge-pink">FULL 50%</span>` : ''}
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-[#E8E5F7] overflow-hidden">
+                  <div class="h-full rounded-full ${loy.isFull ? 'bg-[#FF92B8]' : 'bg-[#868AD7]'}" style="width:${pct}%"></div>
+                </div>
+              </div>
+            </td>
+            <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
+              ${
+                loy.isFull
+                  ? `<button type="button" onclick="sendLoyaltyFullMessage('${escapeJsAttr(c.key)}')" class="px-2.5 py-1 rounded-xl text-xs font-medium bg-[#FF92B8] hover:bg-[#F57BA6] text-[#312B52]">Kirim WA</button>
+                     <button type="button" onclick="redeemLoyaltyStamp('${escapeJsAttr(c.key)}', '${escapeJsAttr(c.name)}')" class="px-2.5 py-1 rounded-xl text-xs font-medium bg-[#CACE6F] hover:bg-[#B8BC5C] text-[#312B52]">Klaim 50%</button>`
+                  : `<span class="text-xs text-[#645E87]">Aktif</span>`
+              }
+            </td>
           </tr>
         `;
-      }).join('') : `<tr><td colspan="5" class="py-6 px-4 text-center text-xs text-[#645E87]">Belum ada data customer.</td></tr>`;
+      }).join('') : `<tr><td colspan="6" class="py-6 px-4 text-center text-xs text-[#645E87]">Belum ada data customer.</td></tr>`;
     }
 
     function renderSalesTable() {
