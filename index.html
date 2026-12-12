@@ -627,9 +627,10 @@
           <div class="flex flex-wrap items-center gap-2">
             <select id="expired-filter-status" onchange="renderExpiredTable()" class="px-3 py-2 text-xs font-medium rounded-xl bg-white border border-[#868AD7]/30">
               <option value="all">Semua Status</option>
-              <option value="urgent">Segera / Sudah Expired (≤ 3 hari)</option>
+              <option value="urgent">Segera / Expired Hari Ini (0–3 hari)</option>
               <option value="soon">Hampir Habis (4–7 hari)</option>
               <option value="active">Masih Aman (&gt; 7 hari)</option>
+              <option value="done">Selesai (Lewat Expired)</option>
             </select>
             <button onclick="switchAdminTab('settings')" class="px-3 py-2 text-xs font-medium rounded-xl bg-white hover:bg-[#FFFDF6] text-[#312B52] border border-[#868AD7]/30">Atur Pesan Pengingat</button>
           </div>
@@ -1372,8 +1373,8 @@
 
     function getExpiryInfo(expiryDateStr) {
       const diff = diffDaysFromToday(expiryDateStr);
-      if (diff < 0) return { diff, bucket: 'urgent', label: `Expired ${Math.abs(diff)} hari lalu`, badgeClass: 'badge-pink' };
-      if (diff === 0) return { diff, bucket: 'urgent', label: 'Expired Hari Ini', badgeClass: 'badge-pink' };
+      if (diff < 0) return { diff, bucket: 'done', label: 'Selesai', badgeClass: 'bg-slate-200 text-slate-600' };
+      if (diff === 0) return { diff, bucket: 'urgent', label: 'Expired', badgeClass: 'badge-pink' };
       if (diff <= 3) return { diff, bucket: 'urgent', label: `${diff} hari lagi`, badgeClass: 'badge-pink' };
       if (diff <= 7) return { diff, bucket: 'soon', label: `${diff} hari lagi`, badgeClass: 'badge-yellow' };
       return { diff, bucket: 'active', label: `${diff} hari lagi`, badgeClass: 'badge-lime' };
@@ -3318,7 +3319,7 @@
       if (document.getElementById('kpi-omzet')) document.getElementById('kpi-omzet').textContent = formatRupiah(totalOmzet);
       if (document.getElementById('kpi-profit')) document.getElementById('kpi-profit').textContent = formatRupiah(totalOmzet - totalCost);
       if (document.getElementById('kpi-active')) document.getElementById('kpi-active').textContent = String(state.orders.filter(o => diffDaysFromToday(o.expiryDate) >= 0).length);
-      if (document.getElementById('kpi-expiring')) document.getElementById('kpi-expiring').textContent = String(state.orders.filter(o => diffDaysFromToday(o.expiryDate) <= 3).length);
+      if (document.getElementById('kpi-expiring')) document.getElementById('kpi-expiring').textContent = String(state.orders.filter(o => { const d = diffDaysFromToday(o.expiryDate); return d >= 0 && d <= 3; }).length);
       renderAdminCharts();
     }
 
