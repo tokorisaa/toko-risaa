@@ -228,32 +228,35 @@
       background-color: #2D2849 !important;
     }
 
-    /* DESAIN 17: PAW MILESTONE LOYALTY CARD */
-    @keyframes pawWiggle {
-      0%, 100% { transform: rotate(-6deg) scale(1); }
-      50% { transform: rotate(6deg) scale(1.1); }
+    /* DESAIN 30: STARLIGHT DREAM PASS */
+    @keyframes starTwinkle {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+      50% { transform: scale(1.14) rotate(8deg); opacity: 0.85; }
     }
-    @keyframes pawBounce {
+    @keyframes trophyFloat {
       0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-4px) scale(1.12); }
+      50% { transform: translateY(-3px) scale(1.1); }
     }
-    .paw-anim-wiggle {
+    .star-twinkle {
       display: inline-block;
-      animation: pawWiggle 2.2s ease-in-out infinite;
+      animation: starTwinkle 2.4s ease-in-out infinite;
     }
-    .paw-anim-bounce {
+    .trophy-float {
       display: inline-block;
-      animation: pawBounce 1.8s ease-in-out infinite;
+      animation: trophyFloat 2s ease-in-out infinite;
     }
-    .loyalty-card-d17 {
-      background: linear-gradient(145deg, #FFFDF6 0%, #FFF1F7 55%, #F2F1FF 100%);
-      border: 2px solid #312B52;
-      box-shadow: 5px 5px 0px #FF92B8;
+    .loyalty-card-d30 {
+      background: #FFFFFF;
+      border: 1.5px solid #D9D5F2;
+      box-shadow: 0 12px 28px -14px rgba(49, 43, 82, 0.25);
     }
-    body.dark-mode .loyalty-card-d17 {
-      background: linear-gradient(145deg, #24203B 0%, #302447 55%, #24274A 100%) !important;
-      border-color: #FF92B8 !important;
-      box-shadow: 5px 5px 0px #868AD7 !important;
+    .loyalty-d30-header {
+      background: linear-gradient(135deg, #312B52 0%, #595AA8 58%, #868AD7 100%);
+    }
+    body.dark-mode .loyalty-card-d30 {
+      background: #24203B !important;
+      border-color: #494275 !important;
+      box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.5) !important;
     }
   </style>
 </head>
@@ -2688,7 +2691,6 @@ function switchCustomerTab(tab) {
       const loyaltyCardsHtml = Object.entries(uniqueCustMap).map(([key, sampleOrder]) => {
         const loy = getCustomerLoyaltyInfo(key);
         const filledCount = Math.min(10, loy.currentStamps);
-        const pawColors = ['#FF92B8', '#868AD7', '#79CFE4', '#CACE6F', '#F8DC62'];
 
         const stampsGrid = Array.from({ length: 10 }, (_, idx) => {
           const num = idx + 1;
@@ -2697,8 +2699,7 @@ function switchCustomerTab(tab) {
           const isTier7 = num === 7;
           const isTier10 = num === 10;
           const isMilestone = isTier5 || isTier7 || isTier10;
-          const delay = (idx * 0.14).toFixed(2);
-          const bgCol = pawColors[idx % pawColors.length];
+          const delay = (idx * 0.16).toFixed(2);
 
           let tierLabel = '';
           let tierDone = false;
@@ -2706,25 +2707,38 @@ function switchCustomerTab(tab) {
           if (isTier7) { tierLabel = '25%'; tierDone = loy.claimed7; }
           if (isTier10) { tierLabel = '50%'; }
 
+          const badgeHtml = isMilestone
+            ? `<span class="mt-1 text-[9px] font-semibold leading-none ${
+                isFilled ? 'text-[#868AD7]' : 'text-[#645E87]/80'
+              }">${tierDone ? '✓ ' : ''}${tierLabel}</span>`
+            : `<span class="mt-1 text-[9px] font-medium leading-none text-transparent select-none">.</span>`;
+
           if (isFilled) {
+            const boxStyle = isTier10
+              ? 'background:linear-gradient(135deg,#F8DC62,#FF92B8); border-color:#312B52; color:#312B52;'
+              : isMilestone
+                ? 'background:linear-gradient(135deg,#868AD7,#FF92B8); border-color:#595AA8; color:#FFFFFF;'
+                : 'background:linear-gradient(135deg,#595AA8,#868AD7); border-color:#595AA8; color:#F8DC62;';
             return `
-              <div class="relative aspect-square rounded-2xl flex flex-col items-center justify-center border-2 border-[#312B52] shadow-sm transition" style="background-color:${isTier10 ? '#F8DC62' : bgCol};">
-                <span class="${isMilestone ? 'paw-anim-bounce' : 'paw-anim-wiggle'} text-lg sm:text-xl leading-none" style="animation-delay:${delay}s;">${isTier10 ? '👑' : '🐾'}</span>
-                ${
-                  isMilestone
-                    ? `<span class="mt-0.5 px-1.5 rounded-full bg-[#312B52] text-white text-[9px] font-semibold leading-tight">${tierDone ? '✓ ' : ''}${tierLabel}</span>`
-                    : `<span class="text-[9px] font-semibold text-[#312B52]/80 mt-0.5">#${num}</span>`
-                }
+              <div class="flex flex-col items-center">
+                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl border-2 flex items-center justify-center shadow-sm transition" style="${boxStyle}">
+                  <span class="${isTier10 ? 'trophy-float text-lg' : 'star-twinkle text-base sm:text-lg'} leading-none" style="animation-delay:${delay}s;">${isTier10 ? '🏆' : '★'}</span>
+                </div>
+                ${badgeHtml}
               </div>
             `;
           }
 
           return `
-            <div class="relative aspect-square rounded-2xl flex flex-col items-center justify-center border-2 border-dashed ${
-              isMilestone ? 'border-[#FF92B8] bg-[#FFFDF6]' : 'border-[#868AD7]/35 bg-white/80'
-            }">
-              <span class="text-xs sm:text-sm font-semibold ${isMilestone ? 'text-[#FF92B8]' : 'text-[#868AD7]/45'}">${isMilestone ? '🎁' : num}</span>
-              ${isMilestone ? `<span class="text-[9px] font-semibold text-[#312B52] leading-tight mt-0.5">Disc ${tierLabel}</span>` : ''}
+            <div class="flex flex-col items-center">
+              <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl border border-dashed flex items-center justify-center ${
+                isMilestone
+                  ? 'border-[#868AD7] bg-[#F5F4FF] text-[#868AD7]'
+                  : 'border-[#868AD7]/35 bg-[#FFFDF6] text-[#868AD7]/45'
+              }">
+                <span class="text-xs font-semibold">${isTier10 ? '🏆' : isMilestone ? '✦' : num}</span>
+              </div>
+              ${badgeHtml}
             </div>
           `;
         }).join('');
@@ -2733,42 +2747,44 @@ function switchCustomerTab(tab) {
         let claimBtnHtml = '';
         if (loy.activeReward) {
           const rw = loy.activeReward;
-          const claimMsg = `Halo Admin *${STORE_NAME}* ✨\nLoyalty Card atas nama *${getCustomerDisplayName(sampleOrder)}* sudah mencapai *${loy.currentStamps}/10 Stamp* 🐾🎉\nSaya mau klaim *Diskon ${rw.discount}%* untuk order berikutnya ya Kak! 💖`;
+          const claimMsg = `Halo Admin *${STORE_NAME}* ✨\nStarlight Pass atas nama *${getCustomerDisplayName(sampleOrder)}* sudah mencapai *${loy.currentStamps}/10 Stamp* ✦🎉\nSaya mau klaim *Diskon ${rw.discount}%* untuk order berikutnya ya Kak! 💖`;
           statusText = `🎉 Yeay! Kamu berhak klaim <strong>Diskon ${rw.discount}%</strong> sekarang!`;
-          claimBtnHtml = `<button type="button" onclick="openAdminWaChat('${escapeJsAttr(claimMsg)}')" class="aurora-btn px-4 py-2 rounded-full text-xs font-medium shrink-0">Klaim Diskon ${rw.discount}% 🐾</button>`;
+          claimBtnHtml = `<button type="button" onclick="openAdminWaChat('${escapeJsAttr(claimMsg)}')" class="aurora-btn px-4 py-1.5 rounded-full text-xs font-medium shrink-0">Klaim Diskon ${rw.discount}% ✦</button>`;
         } else {
           const nextTarget = filledCount < 5 ? { t: 5, d: 15 } : filledCount < 7 ? { t: 7, d: 25 } : { t: 10, d: 50 };
-          statusText = `Kumpulkan <strong>${nextTarget.t - filledCount} paw lagi</strong> (min. Rp 15.000/order) untuk <strong>Diskon ${nextTarget.d}%</strong>!`;
+          statusText = `Kumpulkan <strong>${nextTarget.t - filledCount} bintang lagi</strong> (min. Rp 15.000/order) untuk <strong>Diskon ${nextTarget.d}%</strong>!`;
         }
 
         return `
-          <div class="loyalty-card-d17 rounded-3xl p-4 sm:p-5 space-y-3.5 relative overflow-hidden">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <div class="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-[#868AD7]">
-                  <span class="paw-anim-wiggle">🐾</span>
-                  <span>Paw Loyalty Card • Toko Risaa</span>
+          <div class="loyalty-card-d30 max-w-md mx-auto rounded-3xl overflow-hidden">
+            <div class="loyalty-d30-header px-5 py-4 text-white flex items-center justify-between gap-2 relative overflow-hidden">
+              <div class="min-w-0">
+                <div class="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-widest text-[#F8DC62]">
+                  <span class="star-twinkle">✦</span>
+                  <span>Starlight Dream Pass</span>
                 </div>
-                <div class="text-base sm:text-lg font-semibold text-[#312B52]">${escapeHtml(anonymizeName(getCustomerDisplayName(sampleOrder)))}</div>
+                <div class="text-base font-semibold truncate mt-0.5">${escapeHtml(anonymizeName(getCustomerDisplayName(sampleOrder)))}</div>
               </div>
-              <span class="px-3 py-1 rounded-full text-xs font-semibold ${loy.activeReward ? 'badge-pink' : 'badge-yellow'}">
-                🐾 ${loy.currentStamps} / 10 Stamp
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/15 border border-white/25 text-[#F8DC62] shrink-0">
+                ★ ${loy.currentStamps} / 10
               </span>
             </div>
 
-            <div class="flex flex-wrap items-center gap-1.5 text-[10px] font-semibold">
-              <span class="px-2.5 py-0.5 rounded-full ${filledCount >= 5 ? 'badge-lime' : 'bg-white border border-[#E8E5F7] text-[#645E87]'}">5🐾 = Disc 15%${loy.claimed5 ? ' ✓' : ''}</span>
-              <span class="px-2.5 py-0.5 rounded-full ${filledCount >= 7 ? 'badge-sky' : 'bg-white border border-[#E8E5F7] text-[#645E87]'}">7🐾 = Disc 25%${loy.claimed7 ? ' ✓' : ''}</span>
-              <span class="px-2.5 py-0.5 rounded-full ${filledCount >= 10 ? 'badge-pink' : 'bg-white border border-[#E8E5F7] text-[#645E87]'}">10👑 = Disc 50%</span>
-            </div>
+            <div class="p-4 sm:p-5 space-y-3.5">
+              <div class="flex flex-wrap items-center justify-center gap-1.5 text-[10px] font-semibold">
+                <span class="px-2.5 py-0.5 rounded-full ${filledCount >= 5 ? 'badge-lime' : 'bg-[#FFFDF6] border border-[#E8E5F7] text-[#645E87]'}">5★ = Disc 15%${loy.claimed5 ? ' ✓' : ''}</span>
+                <span class="px-2.5 py-0.5 rounded-full ${filledCount >= 7 ? 'badge-sky' : 'bg-[#FFFDF6] border border-[#E8E5F7] text-[#645E87]'}">7★ = Disc 25%${loy.claimed7 ? ' ✓' : ''}</span>
+                <span class="px-2.5 py-0.5 rounded-full ${filledCount >= 10 ? 'badge-pink' : 'bg-[#FFFDF6] border border-[#E8E5F7] text-[#645E87]'}">10🏆 = Disc 50%</span>
+              </div>
 
-            <div class="grid grid-cols-5 gap-2 sm:gap-2.5">
-              ${stampsGrid}
-            </div>
+              <div class="grid grid-cols-5 gap-2 max-w-[290px] mx-auto pt-1">
+                ${stampsGrid}
+              </div>
 
-            <div class="pt-2 border-t border-dashed border-[#868AD7]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs text-[#645E87]">
-              <span>${statusText}</span>
-              ${claimBtnHtml}
+              <div class="pt-3 border-t border-dashed border-[#868AD7]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#645E87]">
+                <span>${statusText}</span>
+                ${claimBtnHtml}
+              </div>
             </div>
           </div>
         `;
