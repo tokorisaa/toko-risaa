@@ -24,9 +24,18 @@
       --pal-muted: #645E87;
     }
 
-    html, body, h1, h2, h3, h4, button, input, select, textarea {
+    html, body, input, select, textarea {
+      font-family: 'Fredoka', cursive, sans-serif;
+      font-weight: 400;
+    }
+
+    h1, h2, h3, h4, button, label, th, .font-extrabold {
       font-family: 'Fredoka', cursive, sans-serif;
       font-weight: 600;
+    }
+
+    .font-bold {
+      font-weight: 500;
     }
 
     body {
@@ -134,7 +143,7 @@
       position: fixed;
       pointer-events: none;
       z-index: 60;
-      font-weight: 700;
+      font-weight: 600;
       font-size: 16px;
       animation: popFloatUp 0.8s ease-out forwards;
     }
@@ -147,6 +156,16 @@
     .glow-dot-inline {
       color: #22C55E;
       animation: heartGlowPulse 1.8s ease-in-out infinite;
+    }
+
+    /* PERAMPINGAN KARTU TESTIMONI WALL OF LOVE */
+    #cust-testimonials-grid .boutique-card {
+      padding: 0.4rem !important;
+      border-radius: 1rem !important;
+    }
+    #cust-testimonials-grid .text-xs {
+      font-size: 0.7rem !important;
+      line-height: 1.15 !important;
     }
 
     /* SEMBUNYIKAN KOTAK NOTE DI LAYAR HP */
@@ -219,24 +238,24 @@
     <header class="sticky top-0 z-30 bg-white border-b border-[#E8E5F7]">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchCustomerTab('catalog')">
-          <div id="header-brand-logo-wrap" class="w-9 h-9 rounded-xl bg-[#868AD7] text-white flex items-center justify-center font-extrabold text-sm shrink-0 overflow-hidden border border-[#E8E5F7]">
+          <div id="header-brand-logo-wrap" class="w-9 h-9 rounded-xl bg-[#868AD7] text-white flex items-center justify-center font-bold text-sm shrink-0 overflow-hidden border border-[#E8E5F7]">
             <span id="header-brand-initials">TR</span>
             <img id="header-brand-img" alt="Logo Toko Risaa" onerror="handleHeaderLogoError()" class="hidden w-full h-full object-contain" />
           </div>
           <div>
-            <div class="font-extrabold text-base text-[#312B52] leading-tight">Toko Risaa</div>
+            <div class="font-semibold text-base text-[#312B52] leading-tight">Toko Risaa</div>
             <div class="flex items-center gap-1 mt-0.5 leading-none">
               <button type="button" id="store-status-heart-btn" onclick="handleCustomerHeartClick(event)" title="Klik untuk cek status toko!" class="glow-dot-inline text-sm leading-none cursor-pointer select-none p-0 bg-transparent border-0">•</button>
-              <span id="store-status-label" class="text-[11px] font-bold text-[#312B52]">Open</span>
+              <span id="store-status-label" class="text-[11px] font-medium text-[#312B52]">Open</span>
             </div>
           </div>
         </div>
 
         <nav class="hidden md:flex items-center gap-1 bg-[#FFFDF6] p-1 rounded-full border border-[#E8E5F7]">
-          <button id="cust-nav-catalog" onclick="switchCustomerTab('catalog')" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold aurora-pill-active transition">Katalog</button>
-          <button id="cust-nav-status" onclick="switchCustomerTab('status')" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold text-[#645E87] hover:text-[#312B52] transition">Cek Masa Aktif</button>
-          <button id="cust-nav-reviews" onclick="switchCustomerTab('reviews')" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold text-[#645E87] hover:text-[#312B52] transition">Wall of Love</button>
-          <button id="cust-nav-faq" onclick="switchCustomerTab('faq')" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold text-[#645E87] hover:text-[#312B52] transition">Garansi &amp; FAQ</button>
+          <button id="cust-nav-catalog" onclick="switchCustomerTab('catalog')" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium aurora-pill-active transition">Katalog</button>
+          <button id="cust-nav-status" onclick="switchCustomerTab('status')" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-[#645E87] hover:text-[#312B52] transition">Cek Masa Aktif</button>
+          <button id="cust-nav-reviews" onclick="switchCustomerTab('reviews')" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-[#645E87] hover:text-[#312B52] transition">Wall of Love</button>
+          <button id="cust-nav-faq" onclick="switchCustomerTab('faq')" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-[#645E87] hover:text-[#312B52] transition">Garansi &amp; FAQ</button>
         </nav>
 
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
@@ -244,11 +263,11 @@
 
           <button type="button" onclick="openCartModal()" class="relative p-2 sm:px-3 sm:py-2 rounded-full bg-[#FFFDF6] hover:bg-[#F8DC62]/40 text-[#312B52] border-2 border-[#E8E5F7] transition flex items-center gap-1.5" title="Keranjang Belanja">
             <i data-lucide="shopping-bag" class="w-4 h-4 text-[#868AD7]"></i>
-            <span class="hidden sm:inline text-xs font-bold">Keranjang</span>
-            <span id="header-cart-badge" class="hidden min-w-[18px] h-[18px] px-1 rounded-full bg-[#FF92B8] text-[#312B52] text-[10px] font-extrabold inline-flex items-center justify-center">0</span>
+            <span class="hidden sm:inline text-xs font-medium">Keranjang</span>
+            <span id="header-cart-badge" class="hidden min-w-[18px] h-[18px] px-1 rounded-full bg-[#FF92B8] text-[#312B52] text-[10px] font-semibold inline-flex items-center justify-center">0</span>
           </button>
 
-          <button onclick="openAdminWaChat()" class="aurora-btn px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-bold flex items-center gap-1.5 shrink-0">
+          <button onclick="openAdminWaChat()" class="aurora-btn px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-medium flex items-center gap-1.5 shrink-0">
             <i data-lucide="message-circle" class="w-4 h-4"></i>
             <span class="hidden sm:inline">Chat Admin</span>
             <span class="sm:hidden">Chat</span>
@@ -262,36 +281,36 @@
       <section class="aurora-glass rounded-3xl p-6 sm:p-8 border-t-4 border-t-[#FF92B8] relative overflow-hidden">
         <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
           <div class="max-w-xl space-y-4">
-            <span id="hero-badge-text" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold badge-lime cute-sticker-pill">
+            <span id="hero-badge-text" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-medium badge-lime cute-sticker-pill">
               Fast Respon • Bergaransi • Harga Terjangkau
             </span>
-            <h1 id="hero-title-text" class="text-2xl sm:text-4xl font-extrabold text-[#312B52] tracking-tight leading-tight">
+            <h1 id="hero-title-text" class="text-2xl sm:text-4xl font-semibold text-[#312B52] tracking-tight leading-tight">
               Langganan Aplikasi Premium di Toko Risaa ✨
             </h1>
             <p id="hero-desc-text" class="text-sm sm:text-base text-[#645E87] leading-relaxed">
               Pilih aplikasi favoritmu dan cek sisa masa aktif langgananmu dengan mudah.
             </p>
             <div class="flex flex-wrap items-center gap-2.5 pt-1">
-              <button onclick="switchCustomerTab('catalog')" class="aurora-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold inline-flex items-center gap-1.5">
+              <button onclick="switchCustomerTab('catalog')" class="aurora-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium inline-flex items-center gap-1.5">
                 <span>Lihat Katalog</span>
                 <i data-lucide="arrow-right" class="w-4 h-4"></i>
               </button>
-              <button onclick="switchCustomerTab('status')" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-[#79CFE4] hover:bg-[#66C3DA] text-[#1D3E4A] transition">
+              <button onclick="switchCustomerTab('status')" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-[#79CFE4] hover:bg-[#66C3DA] text-[#1D3E4A] transition">
                 Cek Masa Aktif
               </button>
             </div>
 
             <div class="flex flex-wrap items-center gap-2 pt-1">
-              <span class="text-xs font-bold text-[#645E87] mr-0.5">Follow us:</span>
-              <button type="button" onclick="openSocialLink('x')" class="cute-sticker-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-[#312B52] text-white hover:opacity-90 transition">
+              <span class="text-xs font-medium text-[#645E87] mr-0.5">Follow us:</span>
+              <button type="button" onclick="openSocialLink('x')" class="cute-sticker-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-[#312B52] text-white hover:opacity-90 transition">
                 <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
                 <span>X</span>
               </button>
-              <button type="button" onclick="openSocialLink('ig')" class="cute-sticker-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-[#FF92B8] text-[#312B52] hover:opacity-90 transition">
+              <button type="button" onclick="openSocialLink('ig')" class="cute-sticker-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-[#FF92B8] text-[#312B52] hover:opacity-90 transition">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
                 <span>Instagram</span>
               </button>
-              <button type="button" onclick="openSocialLink('tiktok')" class="cute-sticker-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-[#F8DC62] text-[#312B52] hover:opacity-90 transition">
+              <button type="button" onclick="openSocialLink('tiktok')" class="cute-sticker-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-[#F8DC62] text-[#312B52] hover:opacity-90 transition">
                 <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
                 <span>TikTok</span>
               </button>
@@ -300,22 +319,22 @@
 
           <div class="relative shrink-0 w-full max-w-[270px] pt-3">
             <div class="washi-tape w-24 h-5 rounded-sm mx-auto -mb-2.5 relative z-20 opacity-95"></div>
-            <div class="swing-tag absolute -top-1 -right-2 z-20 px-3 py-1 rounded-full bg-[#FF92B8] text-[#312B52] border-2 border-[#312B52] text-xs font-extrabold shadow-xs">
+            <div class="swing-tag absolute -top-1 -right-2 z-20 px-3 py-1 rounded-full bg-[#FF92B8] text-[#312B52] border-2 border-[#312B52] text-xs font-semibold shadow-xs">
               OPEN ✿
             </div>
             <div onclick="tapCuteNote(event)" class="sticky-note-card rounded-2xl p-5 cursor-pointer select-none rotate-[1.5deg]">
               <div class="flex items-center justify-between border-b border-dashed border-[#868AD7]/60 pb-2 mb-3">
-                <span class="text-xs font-extrabold text-[#868AD7] tracking-wide">✿ NOTE TOKO RISAA</span>
-                <span class="text-xs font-bold text-[#312B52]">(｡•̀ᴗ-)✧</span>
+                <span class="text-xs font-semibold text-[#868AD7] tracking-wide">✿ NOTE TOKO RISAA</span>
+                <span class="text-xs font-medium text-[#312B52]">(｡•̀ᴗ-)✧</span>
               </div>
-              <ul class="space-y-2 text-sm text-[#312B52] font-bold">
+              <ul class="space-y-2 text-sm text-[#312B52]">
                 <li class="flex items-center gap-2"><span class="w-4 h-4 rounded-md bg-[#CACE6F] border border-[#312B52] inline-flex items-center justify-center text-[10px] shrink-0">✓</span><span>Proses sat-set &amp; anti ribet</span></li>
                 <li class="flex items-center gap-2"><span class="w-4 h-4 rounded-md bg-[#79CFE4] border border-[#312B52] inline-flex items-center justify-center text-[10px] shrink-0">✓</span><span>Full garansi selama aktif</span></li>
                 <li class="flex items-center gap-2"><span class="w-4 h-4 rounded-md bg-[#FF92B8] border border-[#312B52] inline-flex items-center justify-center text-[10px] shrink-0">✓</span><span>Admin ramah &amp; fast respon</span></li>
               </ul>
               <div class="mt-3.5 pt-2.5 border-t border-dashed border-[#868AD7]/60 flex items-center justify-between gap-2">
-                <span id="cute-note-msg" class="text-xs font-bold text-[#645E87]">Yuk jajan app premium ♡</span>
-                <span class="px-2 py-0.5 rounded-full bg-[#F8DC62] text-[#312B52] text-[11px] font-bold shrink-0">tap me ↻</span>
+                <span id="cute-note-msg" class="text-xs text-[#645E87]">Yuk jajan app premium ♡</span>
+                <span class="px-2 py-0.5 rounded-full bg-[#F8DC62] text-[#312B52] text-[11px] font-medium shrink-0">tap me ↻</span>
               </div>
             </div>
           </div>
@@ -326,8 +345,8 @@
       <section id="cust-panel-catalog" class="space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
-            <div class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-[#868AD7]"><span>✿</span><span>Curated Collection</span></div>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#312B52] mt-0.5">Katalog Aplikasi</h2>
+            <div class="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-widest text-[#868AD7]"><span>✿</span><span>Curated Collection</span></div>
+            <h2 class="text-2xl sm:text-3xl font-semibold text-[#312B52] mt-0.5">Katalog Aplikasi</h2>
             <p class="text-xs sm:text-sm text-[#645E87] mt-0.5">Klik aplikasi untuk melihat pilihan paket, durasi, &amp; ulasan.</p>
           </div>
           <div class="relative w-full sm:w-72">
@@ -343,67 +362,69 @@
       <section id="cust-panel-status" class="hidden max-w-2xl mx-auto space-y-5">
         <div class="aurora-glass rounded-[30px] p-6 sm:p-8 space-y-4">
           <div>
-            <div class="text-[11px] font-bold uppercase tracking-widest text-[#868AD7]">Subscription Tracker</div>
-            <h2 class="text-2xl font-extrabold text-[#312B52] mt-0.5">Cek Sisa Masa Aktif</h2>
+            <div class="text-[11px] font-medium uppercase tracking-widest text-[#868AD7]">Subscription Tracker</div>
+            <h2 class="text-2xl font-semibold text-[#312B52] mt-0.5">Cek Sisa Masa Aktif</h2>
             <p class="text-xs sm:text-sm text-[#645E87] mt-1">Masukkan nomor WhatsApp, @username, atau email yang kamu gunakan saat transaksi.</p>
           </div>
           <form onsubmit="handleCustomerStatusCheck(event)" class="flex flex-col sm:flex-row gap-2.5">
             <input id="cust-status-query" type="text" required placeholder="Contoh: 0812..., @username, atau email" class="flex-1 px-4 py-2.5 text-sm rounded-2xl bg-white border border-[#868AD7]/35 focus:outline-none focus:ring-2 focus:ring-[#79CFE4]" />
-            <button type="submit" class="aurora-btn px-6 py-2.5 rounded-2xl text-sm font-bold shrink-0">Cek Sekarang</button>
+            <button type="submit" class="aurora-btn px-6 py-2.5 rounded-2xl text-sm font-medium shrink-0">Cek Sekarang</button>
           </form>
           <div id="cust-status-results" class="space-y-3 pt-2"></div>
         </div>
       </section>
 
-      <!-- TAB 3: WALL OF LOVE -->
+      <!-- TAB 3: WALL OF LOVE (SAMPINGAN DI LAYAR LEBAR) -->
       <section id="cust-panel-reviews" class="hidden space-y-6">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
           <div>
-            <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#FF92B8]"><span>♡</span><span>Real Feedback &amp; Proof</span></div>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#312B52] mt-0.5">Wall of Love ♡</h2>
+            <div class="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-widest text-[#FF92B8]"><span>♡</span><span>Real Feedback &amp; Proof</span></div>
+            <h2 class="text-2xl sm:text-3xl font-semibold text-[#312B52] mt-0.5">Wall of Love ♡</h2>
             <p class="text-xs sm:text-sm text-[#645E87] mt-0.5">Kumpulan bukti testimoni transaksi &amp; ulasan jujur dari customer Toko Risaa.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <div class="inline-flex items-center gap-1.5 bg-white p-1.5 rounded-full border border-[#E8E5F7] w-fit">
-              <button id="wall-sub-all" onclick="switchWallSubTab('all')" class="px-3.5 py-1.5 rounded-full text-xs font-bold aurora-btn transition">Semua</button>
-              <button id="wall-sub-testi" onclick="switchWallSubTab('testi')" class="px-3.5 py-1.5 rounded-full text-xs font-bold text-[#645E87] hover:text-[#312B52] transition">Testimoni Foto</button>
-              <button id="wall-sub-ulasan" onclick="switchWallSubTab('ulasan')" class="px-3.5 py-1.5 rounded-full text-xs font-bold text-[#645E87] hover:text-[#312B52] transition">Ulasan Pembeli</button>
+              <button id="wall-sub-all" onclick="switchWallSubTab('all')" class="px-3.5 py-1.5 rounded-full text-xs font-medium aurora-btn transition">Semua</button>
+              <button id="wall-sub-ulasan" onclick="switchWallSubTab('ulasan')" class="px-3.5 py-1.5 rounded-full text-xs font-medium text-[#645E87] hover:text-[#312B52] transition">Ulasan Pembeli</button>
+              <button id="wall-sub-testi" onclick="switchWallSubTab('testi')" class="px-3.5 py-1.5 rounded-full text-xs font-medium text-[#645E87] hover:text-[#312B52] transition">Testimoni Foto</button>
             </div>
-            <button type="button" onclick="openCustomerReviewModal()" class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#FF92B8] hover:bg-[#F57BA6] text-[#312B52] inline-flex items-center gap-1.5 transition">
+            <button type="button" onclick="openCustomerReviewModal()" class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-[#FF92B8] hover:bg-[#F57BA6] text-[#312B52] inline-flex items-center gap-1.5 transition">
               <i data-lucide="pen-line" class="w-4 h-4"></i>
               <span>Tulis Ulasan ♡</span>
             </button>
           </div>
         </div>
 
-        <div id="wall-section-testi" class="space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="text-lg font-extrabold text-[#312B52] flex items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-full text-xs badge-pink">✿ Testimoni</span>
-              <span>Bukti Transaksi &amp; Chat</span>
-            </h3>
-            <span id="wall-testi-count" class="text-xs font-bold text-[#645E87]">0 foto</span>
+        <div id="wall-columns-wrap" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div id="wall-section-ulasan" class="lg:col-span-7 space-y-3">
+            <div class="flex items-center justify-between gap-2.5">
+              <h3 class="text-lg font-semibold text-[#312B52] flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs badge-yellow">★ Ulasan</span>
+                <span>Ulasan Pembeli</span>
+              </h3>
+              <span id="wall-ulasan-count" class="text-xs text-[#645E87]">0 ulasan</span>
+            </div>
+            <div id="cust-reviews-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
           </div>
-          <div id="cust-testimonials-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"></div>
-        </div>
 
-        <div id="wall-section-ulasan" class="space-y-3 pt-2">
-          <div class="flex items-center justify-between gap-2.5">
-            <h3 class="text-lg font-extrabold text-[#312B52] flex items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-full text-xs badge-yellow">★ Ulasan</span>
-              <span>Ulasan Pembeli</span>
-            </h3>
-            <span id="wall-ulasan-count" class="text-xs font-bold text-[#645E87]">0 ulasan</span>
+          <div id="wall-section-testi" class="lg:col-span-5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base font-semibold text-[#312B52] flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-full text-[11px] badge-pink">✿ Testimoni</span>
+                <span>Bukti Foto</span>
+              </h3>
+              <span id="wall-testi-count" class="text-xs text-[#645E87]">0 foto</span>
+            </div>
+            <div id="cust-testimonials-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
           </div>
-          <div id="cust-reviews-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
         </div>
       </section>
 
       <!-- TAB 4: GARANSI & FAQ -->
       <section id="cust-panel-faq" class="hidden max-w-3xl mx-auto">
         <div class="aurora-glass rounded-[30px] p-6 sm:p-8 space-y-4">
-          <div class="text-[11px] font-bold uppercase tracking-widest text-[#868AD7]">Store Policy</div>
-          <h2 class="text-2xl font-extrabold text-[#312B52]">Garansi &amp; Informasi Order</h2>
+          <div class="text-[11px] font-medium uppercase tracking-widest text-[#868AD7]">Store Policy</div>
+          <h2 class="text-2xl font-semibold text-[#312B52]">Garansi &amp; Informasi Order</h2>
           <div id="cust-faq-list" class="space-y-3 text-xs sm:text-sm"></div>
         </div>
       </section>
@@ -412,10 +433,10 @@
     <footer class="mt-12 border-t border-[#E8E5F7] bg-white/80">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div class="text-xs text-[#645E87] text-center sm:text-left">
-          © <span id="footer-year">2026</span> <strong class="text-[#312B52]">Toko Risaa</strong>. Seluruh hak cipta dilindungi.
+          © <span id="footer-year">2026</span> <strong class="font-semibold text-[#312B52]">Toko Risaa</strong>. Seluruh hak cipta dilindungi.
         </div>
         <div id="customer-footer-socials" class="flex flex-wrap items-center justify-center gap-2"></div>
-        <button onclick="requestAdminAccess()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-[#645E87] hover:text-[#312B52] bg-white hover:bg-[#FFFDF6] border border-[#868AD7]/30 transition">
+        <button onclick="requestAdminAccess()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-[#645E87] hover:text-[#312B52] bg-white hover:bg-[#FFFDF6] border border-[#868AD7]/30 transition">
           <i data-lucide="lock" class="w-3.5 h-3.5"></i>
           <span>Admin</span>
         </button>
@@ -425,13 +446,13 @@
     <div id="floating-cart-bar" class="hidden fixed bottom-16 md:bottom-6 inset-x-4 md:left-auto md:right-6 z-30">
       <button type="button" onclick="openCartModal()" class="w-full md:w-auto min-w-[270px] bg-[#312B52] hover:bg-[#3F3768] text-white px-4 py-3 rounded-2xl shadow-lg border-2 border-[#FF92B8] flex items-center justify-between gap-4 transition">
         <div class="flex items-center gap-2.5 text-left">
-          <span class="w-8 h-8 rounded-xl bg-[#FF92B8] text-[#312B52] font-extrabold text-xs flex items-center justify-center shrink-0" id="floating-cart-count">0</span>
+          <span class="w-8 h-8 rounded-xl bg-[#FF92B8] text-[#312B52] font-semibold text-xs flex items-center justify-center shrink-0" id="floating-cart-count">0</span>
           <div>
-            <div class="text-xs font-extrabold leading-tight">Keranjang Belanja</div>
-            <div class="text-[11px] text-[#E8E5F7]" id="floating-cart-total">Rp 0</div>
+            <div class="text-xs font-semibold leading-tight">Keranjang Belanja</div>
+            <div class="text-[11px] text-[#E8E5F7] font-normal" id="floating-cart-total">Rp 0</div>
           </div>
         </div>
-        <span class="px-3 py-1.5 rounded-full bg-[#F8DC62] text-[#312B52] text-xs font-extrabold inline-flex items-center gap-1 shrink-0">
+        <span class="px-3 py-1.5 rounded-full bg-[#F8DC62] text-[#312B52] text-xs font-semibold inline-flex items-center gap-1 shrink-0">
           <span>Checkout</span>
           <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
         </span>
@@ -440,16 +461,16 @@
 
     <div class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-[#E8E5F7]">
       <div class="grid grid-cols-4 px-1 py-1.5">
-        <button id="cust-bnav-catalog" onclick="switchCustomerTab('catalog')" class="flex flex-col items-center py-1 rounded-xl text-[11px] font-bold text-[#312B52] bg-[#79CFE4]/25">
+        <button id="cust-bnav-catalog" onclick="switchCustomerTab('catalog')" class="flex flex-col items-center py-1 rounded-xl text-[11px] font-medium text-[#312B52] bg-[#79CFE4]/25">
           <i data-lucide="layout-grid" class="w-4 h-4 mb-0.5"></i><span>Katalog</span>
         </button>
-        <button id="cust-bnav-status" onclick="switchCustomerTab('status')" class="flex flex-col items-center py-1 rounded-xl text-[11px] font-bold text-[#645E87]">
+        <button id="cust-bnav-status" onclick="switchCustomerTab('status')" class="flex flex-col items-center py-1 rounded-xl text-[11px] font-medium text-[#645E87]">
           <i data-lucide="clock" class="w-4 h-4 mb-0.5"></i><span>Cek Aktif</span>
         </button>
-        <button id="cust-bnav-reviews" onclick="switchCustomerTab('reviews')" class="flex flex-col items-center py-1 rounded-xl text-[11px] font-bold text-[#645E87]">
+        <button id="cust-bnav-reviews" onclick="switchCustomerTab('reviews')" class="flex flex-col items-center py-1 rounded-xl text-[11px] font-medium text-[#645E87]">
           <i data-lucide="heart" class="w-4 h-4 mb-0.5"></i><span>Wall of Love</span>
         </button>
-        <button id="cust-bnav-faq" onclick="switchCustomerTab('faq')" class="flex flex-col items-center py-1 rounded-xl text-[11px] font-bold text-[#645E87]">
+        <button id="cust-bnav-faq" onclick="switchCustomerTab('faq')" class="flex flex-col items-center py-1 rounded-xl text-[11px] font-medium text-[#645E87]">
           <i data-lucide="shield-check" class="w-4 h-4 mb-0.5"></i><span>Garansi</span>
         </button>
       </div>
@@ -465,9 +486,9 @@
         <button onclick="toggleMobileSidebar()" class="p-2 rounded-xl bg-[#FFFDF6] border border-[#868AD7]/30 text-[#312B52]">
           <i data-lucide="menu" class="w-4 h-4"></i>
         </button>
-        <span class="font-bold text-sm text-[#312B52]">Toko Risaa • Admin</span>
+        <span class="font-semibold text-sm text-[#312B52]">Toko Risaa • Admin</span>
       </div>
-      <button onclick="openOrderModal()" class="aurora-btn px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1">
+      <button onclick="openOrderModal()" class="aurora-btn px-3 py-1.5 rounded-xl text-xs font-medium flex items-center gap-1">
         <i data-lucide="plus" class="w-3.5 h-3.5"></i><span>Order</span>
       </button>
     </div>
@@ -478,9 +499,9 @@
       <div class="p-4 space-y-5 overflow-y-auto custom-scroll">
         <div class="flex items-center justify-between px-1">
           <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-xl aurora-btn flex items-center justify-center font-extrabold text-sm">TR</div>
+            <div class="w-9 h-9 rounded-xl aurora-btn flex items-center justify-center font-semibold text-sm">TR</div>
             <div>
-              <div class="font-extrabold text-sm text-[#312B52]">Toko Risaa</div>
+              <div class="font-semibold text-sm text-[#312B52]">Toko Risaa</div>
               <div id="sidebar-firebase-status" class="text-[11px] text-[#645E87]">Mode Lokal</div>
             </div>
           </div>
@@ -489,60 +510,60 @@
           </button>
         </div>
 
-        <button onclick="openOrderModal()" class="w-full aurora-btn py-2.5 px-3.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+        <button onclick="openOrderModal()" class="w-full aurora-btn py-2.5 px-3.5 rounded-xl text-xs font-medium flex items-center justify-center gap-1.5">
           <i data-lucide="plus-circle" class="w-4 h-4"></i><span>Catat Order Baru</span>
         </button>
 
         <nav class="space-y-1 text-sm">
-          <button data-admin-tab="dashboard" onclick="switchAdminTab('dashboard')" class="admin-nav-item w-full flex items-center justify-between px-3 py-2 rounded-xl font-bold aurora-pill-active">
+          <button data-admin-tab="dashboard" onclick="switchAdminTab('dashboard')" class="admin-nav-item w-full flex items-center justify-between px-3 py-2 rounded-xl font-medium aurora-pill-active">
             <span class="flex items-center gap-2.5"><i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>Dashboard</span></span>
           </button>
-          <button data-admin-tab="expired" onclick="switchAdminTab('expired')" class="admin-nav-item w-full flex items-center justify-between px-3 py-2 rounded-xl font-bold text-[#645E87] hover:bg-[#FFFDF6]">
+          <button data-admin-tab="expired" onclick="switchAdminTab('expired')" class="admin-nav-item w-full flex items-center justify-between px-3 py-2 rounded-xl font-medium text-[#645E87] hover:bg-[#FFFDF6]">
             <span class="flex items-center gap-2.5"><i data-lucide="clock-alert" class="w-4 h-4"></i><span>Pantau Expired</span></span>
-            <span id="admin-expired-badge" class="px-2 py-0.5 text-[11px] font-bold rounded-full badge-pink">0</span>
+            <span id="admin-expired-badge" class="px-2 py-0.5 text-[11px] font-semibold rounded-full badge-pink">0</span>
           </button>
-          <button data-admin-tab="customers" onclick="switchAdminTab('customers')" class="admin-nav-item w-full flex items-center justify-between px-3 py-2 rounded-xl font-bold text-[#645E87] hover:bg-[#FFFDF6]">
+          <button data-admin-tab="customers" onclick="switchAdminTab('customers')" class="admin-nav-item w-full flex items-center justify-between px-3 py-2 rounded-xl font-medium text-[#645E87] hover:bg-[#FFFDF6]">
             <span class="flex items-center gap-2.5"><i data-lucide="users" class="w-4 h-4"></i><span>Data Customer</span></span>
           </button>
-          <button data-admin-tab="sales" onclick="switchAdminTab('sales')" class="admin-nav-item w-full flex items-center justify-between px-3 py-2 rounded-xl font-bold text-[#645E87] hover:bg-[#FFFDF6]">
+          <button data-admin-tab="sales" onclick="switchAdminTab('sales')" class="admin-nav-item w-full flex items-center justify-between px-3 py-2 rounded-xl font-medium text-[#645E87] hover:bg-[#FFFDF6]">
             <span class="flex items-center gap-2.5"><i data-lucide="receipt-text" class="w-4 h-4"></i><span>Rekap Penjualan</span></span>
           </button>
-          <button data-admin-tab="catalog" onclick="switchAdminTab('catalog')" class="admin-nav-item w-full flex items-center justify-between px-3 py-2 rounded-xl font-bold text-[#645E87] hover:bg-[#FFFDF6]">
+          <button data-admin-tab="catalog" onclick="switchAdminTab('catalog')" class="admin-nav-item w-full flex items-center justify-between px-3 py-2 rounded-xl font-medium text-[#645E87] hover:bg-[#FFFDF6]">
             <span class="flex items-center gap-2.5"><i data-lucide="package" class="w-4 h-4"></i><span>Katalog Aplikasi</span></span>
           </button>
-          <button data-admin-tab="suppliers" onclick="switchAdminTab('suppliers')" class="admin-nav-item w-full flex items-center justify-between px-3 py-2 rounded-xl font-bold text-[#645E87] hover:bg-[#FFFDF6]">
+          <button data-admin-tab="suppliers" onclick="switchAdminTab('suppliers')" class="admin-nav-item w-full flex items-center justify-between px-3 py-2 rounded-xl font-medium text-[#645E87] hover:bg-[#FFFDF6]">
             <span class="flex items-center gap-2.5"><i data-lucide="truck" class="w-4 h-4"></i><span>Data Supplier</span></span>
           </button>
-          <button data-admin-tab="reviews" onclick="switchAdminTab('reviews')" class="admin-nav-item w-full flex items-center justify-between px-3 py-2 rounded-xl font-bold text-[#645E87] hover:bg-[#FFFDF6]">
+          <button data-admin-tab="reviews" onclick="switchAdminTab('reviews')" class="admin-nav-item w-full flex items-center justify-between px-3 py-2 rounded-xl font-medium text-[#645E87] hover:bg-[#FFFDF6]">
             <span class="flex items-center gap-2.5"><i data-lucide="heart" class="w-4 h-4"></i><span>Wall of Love</span></span>
           </button>
-          <button data-admin-tab="settings" onclick="switchAdminTab('settings')" class="admin-nav-item w-full flex items-center justify-between px-3 py-2 rounded-xl font-bold text-[#645E87] hover:bg-[#FFFDF6]">
+          <button data-admin-tab="settings" onclick="switchAdminTab('settings')" class="admin-nav-item w-full flex items-center justify-between px-3 py-2 rounded-xl font-medium text-[#645E87] hover:bg-[#FFFDF6]">
             <span class="flex items-center gap-2.5"><i data-lucide="settings" class="w-4 h-4"></i><span>Pengaturan &amp; Pesan</span></span>
           </button>
         </nav>
       </div>
 
       <div class="p-3 border-t border-[#E8E5F7] space-y-2">
-        <button onclick="uploadLocalDataToFirebase()" class="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-[11px] font-bold bg-[#F8DC62]/60 hover:bg-[#F8DC62] text-[#312B52] border border-[#312B52]/15 transition">
+        <button onclick="uploadLocalDataToFirebase()" class="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-[11px] font-medium bg-[#F8DC62]/60 hover:bg-[#F8DC62] text-[#312B52] border border-[#312B52]/15 transition">
           <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i><span>Upload Data ke Firebase</span>
         </button>
         <div class="grid grid-cols-2 gap-1.5">
-          <button onclick="saveStoreDataBackup()" class="flex items-center justify-center gap-1 px-2 py-2 rounded-xl text-[11px] font-bold bg-[#79CFE4]/25 hover:bg-[#79CFE4]/40 text-[#1D3E4A] border border-[#79CFE4]/50">
+          <button onclick="saveStoreDataBackup()" class="flex items-center justify-center gap-1 px-2 py-2 rounded-xl text-[11px] font-medium bg-[#79CFE4]/25 hover:bg-[#79CFE4]/40 text-[#1D3E4A] border border-[#79CFE4]/50">
             <i data-lucide="download" class="w-3.5 h-3.5"></i><span>Simpan CSV</span>
           </button>
-          <button onclick="triggerRestoreStoreData()" class="flex items-center justify-center gap-1 px-2 py-2 rounded-xl text-[11px] font-bold bg-[#CACE6F]/25 hover:bg-[#CACE6F]/40 text-[#312B52] border border-[#CACE6F]/50">
+          <button onclick="triggerRestoreStoreData()" class="flex items-center justify-center gap-1 px-2 py-2 rounded-xl text-[11px] font-medium bg-[#CACE6F]/25 hover:bg-[#CACE6F]/40 text-[#312B52] border border-[#CACE6F]/50">
             <i data-lucide="upload" class="w-3.5 h-3.5"></i><span>Muat Data</span>
           </button>
           <input id="restore-data-file-input" type="file" accept=".json,application/json" onchange="handleRestoreStoreDataFile(event)" class="hidden" />
         </div>
-        <button onclick="switchToCustomerView()" class="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-[#FFFDF6] hover:bg-white text-[#312B52] border border-[#868AD7]/30">
+        <button onclick="switchToCustomerView()" class="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-[#FFFDF6] hover:bg-white text-[#312B52] border border-[#868AD7]/30">
           <i data-lucide="store" class="w-3.5 h-3.5"></i><span>Lihat Etalase</span>
         </button>
         <div class="grid grid-cols-2 gap-1.5">
-          <button onclick="openResetConfirmModal()" class="flex items-center justify-center gap-1 px-2 py-2 rounded-xl text-[11px] font-bold text-[#645E87] hover:text-rose-600 bg-[#FFFDF6] border border-[#868AD7]/25">
+          <button onclick="openResetConfirmModal()" class="flex items-center justify-center gap-1 px-2 py-2 rounded-xl text-[11px] font-medium text-[#645E87] hover:text-rose-600 bg-[#FFFDF6] border border-[#868AD7]/25">
             <i data-lucide="trash-2" class="w-3.5 h-3.5"></i><span>Kosongkan</span>
           </button>
-          <button onclick="lockAdminAndExit()" class="flex items-center justify-center gap-1 px-2 py-2 rounded-xl text-[11px] font-bold text-[#312B52] hover:text-rose-600 bg-[#FFFDF6] border border-[#868AD7]/25">
+          <button onclick="lockAdminAndExit()" class="flex items-center justify-center gap-1 px-2 py-2 rounded-xl text-[11px] font-medium text-[#312B52] hover:text-rose-600 bg-[#FFFDF6] border border-[#868AD7]/25">
             <i data-lucide="lock" class="w-3.5 h-3.5"></i><span>Kunci</span>
           </button>
         </div>
@@ -554,40 +575,40 @@
       <section id="admin-panel-dashboard" class="space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h1 class="text-xl sm:text-2xl font-extrabold text-[#312B52]">Ringkasan Toko Risaa</h1>
-            <p class="text-xs sm:text-sm text-[#645E87]">Tanggal hari ini: <strong id="today-display-label"></strong></p>
+            <h1 class="text-xl sm:text-2xl font-semibold text-[#312B52]">Ringkasan Toko Risaa</h1>
+            <p class="text-xs sm:text-sm text-[#645E87]">Tanggal hari ini: <strong id="today-display-label" class="font-semibold"></strong></p>
           </div>
-          <div id="dashboard-firebase-pill" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white border border-[#E8E5F7] text-xs font-bold text-[#645E87] w-fit">
+          <div id="dashboard-firebase-pill" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white border border-[#E8E5F7] text-xs font-medium text-[#645E87] w-fit">
             <span>Status Cloud: Mengecek...</span>
           </div>
         </div>
 
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <div class="aurora-glass rounded-2xl p-4">
-            <div class="text-xs font-bold text-[#645E87]">Total Omzet</div>
-            <div id="kpi-omzet" class="text-lg sm:text-2xl font-extrabold text-[#312B52] mt-1">Rp 0</div>
+            <div class="text-xs font-medium text-[#645E87]">Total Omzet</div>
+            <div id="kpi-omzet" class="text-lg sm:text-2xl font-semibold text-[#312B52] mt-1">Rp 0</div>
           </div>
           <div class="aurora-glass rounded-2xl p-4">
-            <div class="text-xs font-bold text-[#645E87]">Estimasi Profit</div>
-            <div id="kpi-profit" class="text-lg sm:text-2xl font-extrabold text-[#312B52] mt-1">Rp 0</div>
+            <div class="text-xs font-medium text-[#645E87]">Estimasi Profit</div>
+            <div id="kpi-profit" class="text-lg sm:text-2xl font-semibold text-[#312B52] mt-1">Rp 0</div>
           </div>
           <div class="aurora-glass rounded-2xl p-4">
-            <div class="text-xs font-bold text-[#645E87]">Langganan Aktif</div>
-            <div id="kpi-active" class="text-lg sm:text-2xl font-extrabold text-[#312B52] mt-1">0</div>
+            <div class="text-xs font-medium text-[#645E87]">Langganan Aktif</div>
+            <div id="kpi-active" class="text-lg sm:text-2xl font-semibold text-[#312B52] mt-1">0</div>
           </div>
           <div class="aurora-glass rounded-2xl p-4">
-            <div class="text-xs font-bold text-[#645E87]">Segera / Expired</div>
-            <div id="kpi-expiring" class="text-lg sm:text-2xl font-extrabold text-rose-600 mt-1">0</div>
+            <div class="text-xs font-medium text-[#645E87]">Segera / Expired</div>
+            <div id="kpi-expiring" class="text-lg sm:text-2xl font-semibold text-rose-600 mt-1">0</div>
           </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
           <div class="lg:col-span-2 aurora-glass rounded-2xl p-4 sm:p-5 space-y-3">
-            <h2 class="text-sm font-bold text-[#312B52]">Tren Omzet Penjualan</h2>
+            <h2 class="text-sm font-semibold text-[#312B52]">Tren Omzet Penjualan</h2>
             <div class="h-60 relative"><canvas id="salesTrendChart"></canvas></div>
           </div>
           <div class="aurora-glass rounded-2xl p-4 sm:p-5 space-y-3">
-            <h2 class="text-sm font-bold text-[#312B52]">Produk Terlaris</h2>
+            <h2 class="text-sm font-semibold text-[#312B52]">Produk Terlaris</h2>
             <div class="h-60 relative"><canvas id="topProductsChart"></canvas></div>
           </div>
         </div>
@@ -597,17 +618,17 @@
       <section id="admin-panel-expired" class="hidden space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h1 class="text-xl font-extrabold text-[#312B52]">Pantau Masa Aktif &amp; Expired</h1>
+            <h1 class="text-xl font-semibold text-[#312B52]">Pantau Masa Aktif &amp; Expired</h1>
             <p class="text-xs sm:text-sm text-[#645E87]">Pantau langganan yang segera habis dan kirim pengingat otomatis.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <select id="expired-filter-status" onchange="renderExpiredTable()" class="px-3 py-2 text-xs font-bold rounded-xl bg-white border border-[#868AD7]/30">
+            <select id="expired-filter-status" onchange="renderExpiredTable()" class="px-3 py-2 text-xs font-medium rounded-xl bg-white border border-[#868AD7]/30">
               <option value="all">Semua Status</option>
               <option value="urgent">Segera / Sudah Expired (≤ 3 hari)</option>
               <option value="soon">Hampir Habis (4–7 hari)</option>
               <option value="active">Masih Aman (&gt; 7 hari)</option>
             </select>
-            <button onclick="switchAdminTab('settings')" class="px-3 py-2 text-xs font-bold rounded-xl bg-white hover:bg-[#FFFDF6] text-[#312B52] border border-[#868AD7]/30">Atur Pesan Pengingat</button>
+            <button onclick="switchAdminTab('settings')" class="px-3 py-2 text-xs font-medium rounded-xl bg-white hover:bg-[#FFFDF6] text-[#312B52] border border-[#868AD7]/30">Atur Pesan Pengingat</button>
           </div>
         </div>
 
@@ -616,11 +637,11 @@
             <table class="w-full text-left text-xs sm:text-sm">
               <thead class="bg-[#FFFDF6] text-[#645E87] border-b border-[#868AD7]/25">
                 <tr>
-                  <th class="py-3 px-4 font-bold">Customer</th>
-                  <th class="py-3 px-4 font-bold">Produk &amp; Paket</th>
-                  <th class="py-3 px-4 font-bold">Tanggal Expired</th>
-                  <th class="py-3 px-4 font-bold">Status</th>
-                  <th class="py-3 px-4 font-bold text-right">Aksi</th>
+                  <th class="py-3 px-4 font-semibold">Customer</th>
+                  <th class="py-3 px-4 font-semibold">Produk &amp; Paket</th>
+                  <th class="py-3 px-4 font-semibold">Tanggal Expired</th>
+                  <th class="py-3 px-4 font-semibold">Status</th>
+                  <th class="py-3 px-4 font-semibold text-right">Aksi</th>
                 </tr>
               </thead>
               <tbody id="expired-table-body" class="divide-y divide-[#868AD7]/20"></tbody>
@@ -633,12 +654,12 @@
       <section id="admin-panel-customers" class="hidden space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h1 class="text-xl font-extrabold text-[#312B52]">Data Customer</h1>
+            <h1 class="text-xl font-semibold text-[#312B52]">Data Customer</h1>
             <p class="text-xs sm:text-sm text-[#645E87]">Rekap pelanggan, jumlah transaksi, dan riwayat pembelian.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <input id="customer-search-input" type="text" oninput="renderCustomersView()" placeholder="Cari nama / @user / WA..." class="px-3 py-2 text-xs rounded-xl bg-white border border-[#868AD7]/30" />
-            <select id="customer-sort-select" onchange="renderCustomersView()" class="px-3 py-2 text-xs font-bold rounded-xl bg-white border border-[#868AD7]/30">
+            <select id="customer-sort-select" onchange="renderCustomersView()" class="px-3 py-2 text-xs font-medium rounded-xl bg-white border border-[#868AD7]/30">
               <option value="orders">Urutkan: Order Terbanyak</option>
               <option value="spent">Urutkan: Total Belanja</option>
             </select>
@@ -650,11 +671,11 @@
             <table class="w-full text-left text-xs sm:text-sm">
               <thead class="bg-[#FFFDF6] text-[#645E87] border-b border-[#868AD7]/25">
                 <tr>
-                  <th class="py-3 px-4 font-bold">Customer</th>
-                  <th class="py-3 px-4 font-bold">Channel &amp; Kontak</th>
-                  <th class="py-3 px-4 font-bold">Order</th>
-                  <th class="py-3 px-4 font-bold">Total Belanja</th>
-                  <th class="py-3 px-4 font-bold text-right">Aksi</th>
+                  <th class="py-3 px-4 font-semibold">Customer</th>
+                  <th class="py-3 px-4 font-semibold">Channel &amp; Kontak</th>
+                  <th class="py-3 px-4 font-semibold">Order</th>
+                  <th class="py-3 px-4 font-semibold">Total Belanja</th>
+                  <th class="py-3 px-4 font-semibold text-right">Aksi</th>
                 </tr>
               </thead>
               <tbody id="customers-table-body" class="divide-y divide-[#868AD7]/20"></tbody>
@@ -667,17 +688,17 @@
       <section id="admin-panel-sales" class="hidden space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h1 class="text-xl font-extrabold text-[#312B52]">Rekap Penjualan</h1>
+            <h1 class="text-xl font-semibold text-[#312B52]">Rekap Penjualan</h1>
             <p class="text-xs sm:text-sm text-[#645E87]">Catatan seluruh transaksi beserta harga jual, modal, dan profit.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <select id="sales-supplier-filter" onchange="renderSalesTable()" class="px-3 py-2 text-xs font-bold rounded-xl bg-white border border-[#868AD7]/30">
+            <select id="sales-supplier-filter" onchange="renderSalesTable()" class="px-3 py-2 text-xs font-medium rounded-xl bg-white border border-[#868AD7]/30">
               <option value="all">Semua Supplier</option>
             </select>
-            <button onclick="exportSalesCsv()" class="px-3 py-2 text-xs font-bold rounded-xl bg-white hover:bg-[#FFFDF6] text-[#312B52] border border-[#868AD7]/30 flex items-center gap-1.5">
+            <button onclick="exportSalesCsv()" class="px-3 py-2 text-xs font-medium rounded-xl bg-white hover:bg-[#FFFDF6] text-[#312B52] border border-[#868AD7]/30 flex items-center gap-1.5">
               <i data-lucide="download" class="w-3.5 h-3.5"></i><span>Export CSV</span>
             </button>
-            <button onclick="openOrderModal()" class="aurora-btn px-3.5 py-2 text-xs font-bold rounded-xl flex items-center gap-1.5">
+            <button onclick="openOrderModal()" class="aurora-btn px-3.5 py-2 text-xs font-medium rounded-xl flex items-center gap-1.5">
               <i data-lucide="plus" class="w-3.5 h-3.5"></i><span>Catat Order</span>
             </button>
           </div>
@@ -688,12 +709,12 @@
             <table class="w-full text-left text-xs sm:text-sm">
               <thead class="bg-[#FFFDF6] text-[#645E87] border-b border-[#868AD7]/25">
                 <tr>
-                  <th class="py-3 px-4 font-bold">Tanggal</th>
-                  <th class="py-3 px-4 font-bold">Customer</th>
-                  <th class="py-3 px-4 font-bold">Produk &amp; Paket</th>
-                  <th class="py-3 px-4 font-bold">Supplier</th>
-                  <th class="py-3 px-4 font-bold">Jual / Modal / Profit</th>
-                  <th class="py-3 px-4 font-bold text-right">Aksi</th>
+                  <th class="py-3 px-4 font-semibold">Tanggal</th>
+                  <th class="py-3 px-4 font-semibold">Customer</th>
+                  <th class="py-3 px-4 font-semibold">Produk &amp; Paket</th>
+                  <th class="py-3 px-4 font-semibold">Supplier</th>
+                  <th class="py-3 px-4 font-semibold">Jual / Modal / Profit</th>
+                  <th class="py-3 px-4 font-semibold text-right">Aksi</th>
                 </tr>
               </thead>
               <tbody id="sales-table-body" class="divide-y divide-[#868AD7]/20"></tbody>
@@ -706,15 +727,15 @@
       <section id="admin-panel-catalog" class="hidden space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h1 class="text-xl font-extrabold text-[#312B52]">Katalog Aplikasi</h1>
+            <h1 class="text-xl font-semibold text-[#312B52]">Katalog Aplikasi</h1>
             <p class="text-xs sm:text-sm text-[#645E87]">Tambah/edit aplikasi, kategori, plan, durasi, dan harga jual.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <button onclick="openCategoryModal()" class="px-3 py-2 text-xs font-bold rounded-xl bg-white hover:bg-[#FFFDF6] text-[#312B52] border border-[#868AD7]/30">Kelola Kategori</button>
-            <button onclick="copyAllCatalogPrices()" class="px-3 py-2 text-xs font-bold rounded-xl bg-white hover:bg-[#FFFDF6] text-[#312B52] border border-[#868AD7]/30 flex items-center gap-1.5">
+            <button onclick="openCategoryModal()" class="px-3 py-2 text-xs font-medium rounded-xl bg-white hover:bg-[#FFFDF6] text-[#312B52] border border-[#868AD7]/30">Kelola Kategori</button>
+            <button onclick="copyAllCatalogPrices()" class="px-3 py-2 text-xs font-medium rounded-xl bg-white hover:bg-[#FFFDF6] text-[#312B52] border border-[#868AD7]/30 flex items-center gap-1.5">
               <i data-lucide="copy" class="w-3.5 h-3.5"></i><span>Salin Semua Harga</span>
             </button>
-            <button onclick="openProductModal()" class="aurora-btn px-3.5 py-2 text-xs font-bold rounded-xl flex items-center gap-1.5">
+            <button onclick="openProductModal()" class="aurora-btn px-3.5 py-2 text-xs font-medium rounded-xl flex items-center gap-1.5">
               <i data-lucide="plus" class="w-3.5 h-3.5"></i><span>Tambah Aplikasi</span>
             </button>
           </div>
@@ -727,10 +748,10 @@
       <section id="admin-panel-suppliers" class="hidden space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h1 class="text-xl font-extrabold text-[#312B52]">Data Supplier</h1>
+            <h1 class="text-xl font-semibold text-[#312B52]">Data Supplier</h1>
             <p class="text-xs sm:text-sm text-[#645E87]">Catat daftar supplier beserta total order dan modalnya.</p>
           </div>
-          <button onclick="openSupplierModal()" class="aurora-btn px-4 py-2 text-xs font-bold rounded-xl flex items-center gap-1.5 w-fit">
+          <button onclick="openSupplierModal()" class="aurora-btn px-4 py-2 text-xs font-medium rounded-xl flex items-center gap-1.5 w-fit">
             <i data-lucide="plus" class="w-4 h-4"></i><span>Tambah Supplier</span>
           </button>
         </div>
@@ -740,11 +761,11 @@
             <table class="w-full text-left text-xs sm:text-sm">
               <thead class="bg-[#FFFDF6] text-[#645E87] border-b border-[#868AD7]/25">
                 <tr>
-                  <th class="py-3 px-4 font-bold">Nama Supplier</th>
-                  <th class="py-3 px-4 font-bold">Kontak &amp; Catatan</th>
-                  <th class="py-3 px-4 font-bold">Total Order</th>
-                  <th class="py-3 px-4 font-bold">Total Modal</th>
-                  <th class="py-3 px-4 font-bold text-right">Aksi</th>
+                  <th class="py-3 px-4 font-semibold">Nama Supplier</th>
+                  <th class="py-3 px-4 font-semibold">Kontak &amp; Catatan</th>
+                  <th class="py-3 px-4 font-semibold">Total Order</th>
+                  <th class="py-3 px-4 font-semibold">Total Modal</th>
+                  <th class="py-3 px-4 font-semibold text-right">Aksi</th>
                 </tr>
               </thead>
               <tbody id="suppliers-table-body" class="divide-y divide-[#868AD7]/20"></tbody>
@@ -757,19 +778,19 @@
       <section id="admin-panel-reviews" class="hidden space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h1 class="text-xl font-extrabold text-[#312B52]">Wall of Love</h1>
+            <h1 class="text-xl font-semibold text-[#312B52]">Wall of Love</h1>
             <p class="text-xs sm:text-sm text-[#645E87]">Kelola foto testimoni dari admin dan pantau ulasan yang masuk dari customer.</p>
           </div>
-          <button onclick="openTestimonialModal()" class="aurora-btn px-4 py-2 text-xs font-bold rounded-xl flex items-center gap-1.5 w-fit">
+          <button onclick="openTestimonialModal()" class="aurora-btn px-4 py-2 text-xs font-medium rounded-xl flex items-center gap-1.5 w-fit">
             <i data-lucide="image-plus" class="w-4 h-4"></i><span>Tambah Testimoni Foto</span>
           </button>
         </div>
         <div class="space-y-3">
-          <h2 class="text-sm font-bold text-[#312B52]">Galeri Testimoni Foto</h2>
+          <h2 class="text-sm font-semibold text-[#312B52]">Galeri Testimoni Foto</h2>
           <div id="admin-testimonials-list" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"></div>
         </div>
         <div class="space-y-3 pt-2 border-t border-[#868AD7]/25">
-          <h2 class="text-sm font-bold text-[#312B52]">Ulasan dari Customer</h2>
+          <h2 class="text-sm font-semibold text-[#312B52]">Ulasan dari Customer</h2>
           <div id="admin-reviews-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         </div>
       </section>
@@ -777,178 +798,180 @@
       <!-- 8. PENGATURAN & PESAN -->
       <section id="admin-panel-settings" class="hidden space-y-6 max-w-4xl">
         <div>
-          <h1 class="text-xl font-extrabold text-[#312B52]">Pengaturan Toko Risaa</h1>
+          <h1 class="text-xl font-semibold text-[#312B52]">Pengaturan Toko Risaa</h1>
           <p class="text-xs sm:text-sm text-[#645E87]">Atur kontak admin, sosmed, FAQ, status toko, QRIS, template pesan, dan PIN admin.</p>
         </div>
 
         <div class="aurora-glass rounded-2xl p-5 space-y-3 border-l-4 border-l-[#79CFE4]">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h2 class="text-sm font-extrabold text-[#312B52]">Sinkronisasi Real-Time (Firebase)</h2>
+              <h2 class="text-sm font-semibold text-[#312B52]">Sinkronisasi Real-Time (Firebase)</h2>
               <p id="settings-firebase-desc" class="text-xs text-[#645E87]">Mengecek koneksi database Firebase...</p>
             </div>
             <div class="flex flex-wrap gap-2">
-              <button type="button" onclick="uploadLocalDataToFirebase()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#F8DC62] hover:bg-[#F3D146] text-[#312B52] transition">Upload Data Lokal ke Firebase</button>
-              <button type="button" onclick="syncFromFirebase(true)" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#79CFE4]/35 hover:bg-[#79CFE4]/55 text-[#1D3E4A] transition">Tarik Data dari Firebase</button>
+              <button type="button" onclick="uploadLocalDataToFirebase()" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-[#F8DC62] hover:bg-[#F3D146] text-[#312B52] transition">Upload Data Lokal ke Firebase</button>
+              <button type="button" onclick="syncFromFirebase(true)" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-[#79CFE4]/35 hover:bg-[#79CFE4]/55 text-[#1D3E4A] transition">Tarik Data dari Firebase</button>
             </div>
           </div>
         </div>
 
         <form onsubmit="handleSaveSettings(event)" class="space-y-5">
           <div class="aurora-glass rounded-2xl p-5 space-y-4">
-            <h2 class="text-sm font-bold text-[#312B52]">Kontak Admin &amp; Keamanan</h2>
+            <h2 class="text-sm font-semibold text-[#312B52]">Kontak Admin &amp; Keamanan</h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-bold text-[#312B52] mb-1">Nomor WhatsApp Admin (contoh: 081234567890)</label>
+                <label class="block text-xs font-medium text-[#312B52] mb-1">Nomor WhatsApp Admin (contoh: 081234567890)</label>
                 <input id="set-admin-wa" type="text" placeholder="0812..." class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/30" />
               </div>
               <div>
-                <label class="block text-xs font-bold text-[#312B52] mb-1">PIN Panel Admin</label>
+                <label class="block text-xs font-medium text-[#312B52] mb-1">PIN Panel Admin</label>
                 <input id="set-admin-pin" type="text" placeholder="123456" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/30" />
               </div>
             </div>
           </div>
 
           <div class="aurora-glass rounded-2xl p-5 space-y-4">
-            <h2 class="text-sm font-bold text-[#312B52]">Teks &amp; Logo Header (Halaman Customer)</h2>
+            <h2 class="text-sm font-semibold text-[#312B52]">Teks &amp; Logo Header (Halaman Customer)</h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-bold text-[#312B52] mb-1">URL Foto Banner Header (Opsional)</label>
+                <label class="block text-xs font-medium text-[#312B52] mb-1">URL Foto Banner Header (Opsional)</label>
                 <input id="set-hero-image" type="url" placeholder="https://..." class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/30" />
               </div>
               <div>
-                <label class="block text-xs font-bold text-[#312B52] mb-1">URL Foto Logo Pojok Kiri Atas &amp; Favicon Tab (Opsional)</label>
+                <label class="block text-xs font-medium text-[#312B52] mb-1">URL Foto Logo Pojok Kiri Atas &amp; Favicon Tab (Opsional)</label>
                 <input id="set-logo-image" type="url" placeholder="https://... (kosongkan untuk logo TR bawaan)" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/30" />
               </div>
             </div>
             <div>
-              <label class="block text-xs font-bold text-[#312B52] mb-1">Badge / Tagline</label>
+              <label class="block text-xs font-medium text-[#312B52] mb-1">Badge / Tagline</label>
               <input id="set-hero-badge" type="text" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/30" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-[#312B52] mb-1">Judul Utama Hero</label>
+              <label class="block text-xs font-medium text-[#312B52] mb-1">Judul Utama Hero</label>
               <input id="set-hero-title" type="text" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/30" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-[#312B52] mb-1">Deskripsi Hero</label>
+              <label class="block text-xs font-medium text-[#312B52] mb-1">Deskripsi Hero</label>
               <textarea id="set-hero-desc" rows="2" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/30"></textarea>
             </div>
           </div>
 
           <div class="aurora-glass rounded-2xl p-5 space-y-4">
-            <h2 class="text-sm font-bold text-[#312B52]">Media Sosial Footer (Opsional)</h2>
+            <h2 class="text-sm font-semibold text-[#312B52]">Media Sosial Footer (Opsional)</h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-bold text-[#312B52] mb-1">Instagram (username atau URL)</label>
+                <label class="block text-xs font-medium text-[#312B52] mb-1">Instagram (username atau URL)</label>
                 <input id="set-social-ig" type="text" placeholder="@tokorisaa" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/30" />
               </div>
               <div>
-                <label class="block text-xs font-bold text-[#312B52] mb-1">X / Twitter (username atau URL)</label>
+                <label class="block text-xs font-medium text-[#312B52] mb-1">X / Twitter (username atau URL)</label>
                 <input id="set-social-x" type="text" placeholder="@tokorisaa" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/30" />
               </div>
               <div>
-                <label class="block text-xs font-bold text-[#312B52] mb-1">Telegram (username atau URL)</label>
+                <label class="block text-xs font-medium text-[#312B52] mb-1">Telegram (username atau URL)</label>
                 <input id="set-social-tele" type="text" placeholder="@tokorisaa" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/30" />
               </div>
               <div>
-                <label class="block text-xs font-bold text-[#312B52] mb-1">TikTok (username atau URL)</label>
+                <label class="block text-xs font-medium text-[#312B52] mb-1">TikTok (username atau URL)</label>
                 <input id="set-social-tiktok" type="text" placeholder="@tokorisaa" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/30" />
               </div>
             </div>
           </div>
 
           <div class="aurora-glass rounded-2xl p-5 space-y-4">
-            <h2 class="text-sm font-bold text-[#312B52]">Garansi &amp; FAQ (Bisa Diubah Sewaktu-Waktu)</h2>
+            <h2 class="text-sm font-semibold text-[#312B52]">Garansi &amp; FAQ (Bisa Diubah Sewaktu-Waktu)</h2>
             <p class="text-[11px] text-[#645E87]">Format setiap blok: pisahkan baris pertama sebagai pertanyaan/judul, lalu baris berikutnya isi jawaban. Pisahkan antar poin dengan baris kosong.</p>
             <div>
-              <label class="block text-xs font-bold text-[#312B52] mb-1">Isi Garansi &amp; FAQ</label>
+              <label class="block text-xs font-medium text-[#312B52] mb-1">Isi Garansi &amp; FAQ</label>
               <textarea id="set-faq-text" rows="8" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/30"></textarea>
             </div>
           </div>
 
           <div class="aurora-glass rounded-2xl p-5 space-y-4">
-            <h2 class="text-sm font-bold text-[#312B52]">Status Toko, QRIS &amp; Template Pesan</h2>
+            <h2 class="text-sm font-semibold text-[#312B52]">Status Toko, QRIS &amp; Template Pesan</h2>
             <div class="p-3.5 rounded-2xl bg-[#FFFDF6] border border-[#E8E5F7] space-y-3">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <div class="text-xs font-extrabold text-[#312B52]">Status Toko (Open / Tutup)</div>
+                  <div class="text-xs font-semibold text-[#312B52]">Status Toko (Open / Tutup)</div>
                   <p class="text-[11px] text-[#645E87]">Jika status Tutup, label di bawah Toko Risaa jadi Tutup, namun customer tetap bisa pesan &amp; bayar via QRIS.</p>
                 </div>
-                <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white border border-[#868AD7]/35 text-xs font-bold text-[#312B52] cursor-pointer select-none shrink-0">
+                <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white border border-[#868AD7]/35 text-xs font-medium text-[#312B52] cursor-pointer select-none shrink-0">
                   <input id="set-store-closed" type="checkbox" class="rounded border-[#868AD7]/45 accent-[#FF92B8]" />
                   <span>Tutup Toko</span>
                 </label>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 border-t border-dashed border-[#E8E5F7]">
                 <div>
-                  <label class="block text-xs font-bold text-[#312B52] mb-1">URL Gambar QRIS (Opsional)</label>
+                  <label class="block text-xs font-medium text-[#312B52] mb-1">URL Gambar QRIS (Opsional)</label>
                   <input id="set-qris-image" type="url" placeholder="https://..." class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-white border border-[#868AD7]/30" />
                 </div>
                 <div>
-                  <label class="block text-xs font-bold text-[#312B52] mb-1">Catatan / Keterangan QRIS</label>
+                  <label class="block text-xs font-medium text-[#312B52] mb-1">Catatan / Keterangan QRIS</label>
                   <input id="set-qris-note" type="text" placeholder="Pembayaran QRIS support semua E-Wallet & Mobile Banking." class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-white border border-[#868AD7]/30" />
                 </div>
               </div>
             </div>
 
             <div class="space-y-2">
-              <label class="block text-xs font-bold text-[#312B52]">Template Pesan Pengingat Expired</label>
+              <label class="block text-xs font-medium text-[#312B52]">Template Pesan Pengingat Expired</label>
               <textarea id="set-reminder-template" rows="4" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/30"></textarea>
               <details class="rounded-2xl bg-[#FFFDF6] border border-[#E8E5F7] p-3 text-xs text-[#645E87]">
-                <summary class="cursor-pointer font-extrabold text-[#868AD7] select-none flex items-center justify-between">
+                <summary class="cursor-pointer font-semibold text-[#868AD7] select-none flex items-center justify-between">
                   <span>✿ Panduan Kode Template Pengingat Expired (klik untuk lihat / salin kode)</span>
                   <span class="text-[10px] px-2 py-0.5 rounded-full badge-yellow">Info</span>
                 </summary>
                 <div class="mt-2.5 pt-2.5 border-t border-dashed border-[#E8E5F7] space-y-2">
-                  <p class="text-[11px]">Bebas ubah kalimatnya, asalkan kode <strong class="text-[#312B52]">{...}</strong> tetap huruf kecil tanpa spasi. Tanda bintang <strong class="text-[#312B52]">*teks*</strong> membuat tulisan <strong>tebal</strong> di WhatsApp. Klik kode untuk menyalin:</p>
+                  <p class="text-[11px]">Bebas ubah kalimatnya, asalkan kode <strong class="text-[#312B52] font-semibold">{...}</strong> tetap huruf kecil tanpa spasi. Tanda bintang <strong class="text-[#312B52] font-semibold">*teks*</strong> membuat tulisan <strong>tebal</strong> di WhatsApp. Klik kode untuk menyalin:</p>
                   <div class="flex flex-wrap gap-1.5">
-                    <button type="button" onclick="copyTextToClipboard('{sapaan}', 'Kode {sapaan} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-bold text-[#312B52] hover:bg-[#F8DC62]/40 transition">{sapaan}</button>
-                    <button type="button" onclick="copyTextToClipboard('{produk}', 'Kode {produk} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-bold text-[#312B52] hover:bg-[#F8DC62]/40 transition">{produk}</button>
-                    <button type="button" onclick="copyTextToClipboard('{variasi}', 'Kode {variasi} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-bold text-[#312B52] hover:bg-[#F8DC62]/40 transition">{variasi}</button>
-                    <button type="button" onclick="copyTextToClipboard('{email}', 'Kode {email} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-bold text-[#312B52] hover:bg-[#F8DC62]/40 transition">{email}</button>
-                    <button type="button" onclick="copyTextToClipboard('{toko}', 'Kode {toko} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-bold text-[#312B52] hover:bg-[#F8DC62]/40 transition">{toko}</button>
-                    <button type="button" onclick="copyTextToClipboard('{status_waktu}', 'Kode {status_waktu} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-bold text-[#312B52] hover:bg-[#F8DC62]/40 transition">{status_waktu}</button>
+                    <button type="button" onclick="copyTextToClipboard('{sapaan}', 'Kode {sapaan} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-medium text-[#312B52] hover:bg-[#F8DC62]/40 transition">{sapaan}</button>
+                    <button type="button" onclick="copyTextToClipboard('{produk}', 'Kode {produk} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-medium text-[#312B52] hover:bg-[#F8DC62]/40 transition">{produk}</button>
+                    <button type="button" onclick="copyTextToClipboard('{variasi}', 'Kode {variasi} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-medium text-[#312B52] hover:bg-[#F8DC62]/40 transition">{variasi}</button>
+                    <button type="button" onclick="copyTextToClipboard('{email}', 'Kode {email} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-medium text-[#312B52] hover:bg-[#F8DC62]/40 transition">{email}</button>
+                    <button type="button" onclick="copyTextToClipboard('{toko}', 'Kode {toko} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-medium text-[#312B52] hover:bg-[#F8DC62]/40 transition">{toko}</button>
+                    <button type="button" onclick="copyTextToClipboard('{status_waktu}', 'Kode {status_waktu} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-medium text-[#312B52] hover:bg-[#F8DC62]/40 transition">{status_waktu}</button>
                   </div>
                 </div>
               </details>
             </div>
 
             <div class="space-y-2">
-              <label class="block text-xs font-bold text-[#312B52]">Template Form Order Customer</label>
+              <label class="block text-xs font-medium text-[#312B52]">Template Form Order Customer</label>
               <textarea id="set-order-template" rows="5" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/30"></textarea>
               <details class="rounded-2xl bg-[#FFFDF6] border border-[#E8E5F7] p-3 text-xs text-[#645E87]">
-                <summary class="cursor-pointer font-extrabold text-[#868AD7] select-none flex items-center justify-between">
+                <summary class="cursor-pointer font-semibold text-[#868AD7] select-none flex items-center justify-between">
                   <span>✿ Panduan Kode Form Order Customer (klik untuk lihat / salin kode)</span>
                   <span class="text-[10px] px-2 py-0.5 rounded-full badge-sky">Info</span>
                 </summary>
                 <div class="mt-2.5 pt-2.5 border-t border-dashed border-[#E8E5F7] space-y-2">
-                  <p class="text-[11px]">Klik kode di bawah untuk menyalin. Baris <strong class="text-[#312B52]">• Pembayaran : *...*</strong> otomatis ditambahkan sistem di bagian paling bawah pesan:</p>
+                  <p class="text-[11px]">Klik kode di bawah untuk menyalin. Data <strong class="text-[#312B52] font-semibold">Nama, WhatsApp &amp; Pembayaran</strong> otomatis ditambahkan sistem di bagian bawah pesan:</p>
                   <div class="flex flex-wrap gap-1.5">
-                    <button type="button" onclick="copyTextToClipboard('{toko}', 'Kode {toko} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-bold text-[#312B52] hover:bg-[#F8DC62]/40 transition">{toko}</button>
-                    <button type="button" onclick="copyTextToClipboard('{produk}', 'Kode {produk} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-bold text-[#312B52] hover:bg-[#F8DC62]/40 transition">{produk}</button>
-                    <button type="button" onclick="copyTextToClipboard('{variasi}', 'Kode {variasi} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-bold text-[#312B52] hover:bg-[#F8DC62]/40 transition">{variasi}</button>
-                    <button type="button" onclick="copyTextToClipboard('{durasi}', 'Kode {durasi} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-bold text-[#312B52] hover:bg-[#F8DC62]/40 transition">{durasi}</button>
-                    <button type="button" onclick="copyTextToClipboard('{harga}', 'Kode {harga} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-bold text-[#312B52] hover:bg-[#F8DC62]/40 transition">{harga}</button>
-                    <button type="button" onclick="copyTextToClipboard('{device}', 'Kode {device} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-bold text-[#312B52] hover:bg-[#F8DC62]/40 transition">{device}</button>
-                    <button type="button" onclick="copyTextToClipboard('{domisili}', 'Kode {domisili} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-bold text-[#312B52] hover:bg-[#F8DC62]/40 transition">{domisili}</button>
+                    <button type="button" onclick="copyTextToClipboard('{toko}', 'Kode {toko} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-medium text-[#312B52] hover:bg-[#F8DC62]/40 transition">{toko}</button>
+                    <button type="button" onclick="copyTextToClipboard('{nama}', 'Kode {nama} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-medium text-[#312B52] hover:bg-[#F8DC62]/40 transition">{nama}</button>
+                    <button type="button" onclick="copyTextToClipboard('{whatsapp}', 'Kode {whatsapp} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-medium text-[#312B52] hover:bg-[#F8DC62]/40 transition">{whatsapp}</button>
+                    <button type="button" onclick="copyTextToClipboard('{produk}', 'Kode {produk} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-medium text-[#312B52] hover:bg-[#F8DC62]/40 transition">{produk}</button>
+                    <button type="button" onclick="copyTextToClipboard('{variasi}', 'Kode {variasi} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-medium text-[#312B52] hover:bg-[#F8DC62]/40 transition">{variasi}</button>
+                    <button type="button" onclick="copyTextToClipboard('{durasi}', 'Kode {durasi} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-medium text-[#312B52] hover:bg-[#F8DC62]/40 transition">{durasi}</button>
+                    <button type="button" onclick="copyTextToClipboard('{harga}', 'Kode {harga} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-medium text-[#312B52] hover:bg-[#F8DC62]/40 transition">{harga}</button>
+                    <button type="button" onclick="copyTextToClipboard('{device}', 'Kode {device} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-medium text-[#312B52] hover:bg-[#F8DC62]/40 transition">{device}</button>
+                    <button type="button" onclick="copyTextToClipboard('{domisili}', 'Kode {domisili} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-medium text-[#312B52] hover:bg-[#F8DC62]/40 transition">{domisili}</button>
                   </div>
                 </div>
               </details>
             </div>
           </div>
 
-          <button type="submit" class="aurora-btn px-6 py-2.5 rounded-xl text-sm font-bold">Simpan Pengaturan</button>
+          <button type="submit" class="aurora-btn px-6 py-2.5 rounded-xl text-sm font-medium">Simpan Pengaturan</button>
         </form>
       </section>
     </main>
 
     <div class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-[#E8E5F7]">
       <div class="grid grid-cols-5 px-1 py-1.5">
-        <button onclick="switchAdminTab('dashboard')" class="flex flex-col items-center py-1 rounded-xl text-[10px] font-bold text-[#312B52]"><i data-lucide="layout-dashboard" class="w-4 h-4 mb-0.5"></i><span>Home</span></button>
-        <button onclick="switchAdminTab('expired')" class="flex flex-col items-center py-1 rounded-xl text-[10px] font-bold text-[#645E87]"><i data-lucide="clock-alert" class="w-4 h-4 mb-0.5"></i><span>Expired</span></button>
-        <button onclick="switchAdminTab('customers')" class="flex flex-col items-center py-1 rounded-xl text-[10px] font-bold text-[#645E87]"><i data-lucide="users" class="w-4 h-4 mb-0.5"></i><span>Customer</span></button>
-        <button onclick="switchAdminTab('sales')" class="flex flex-col items-center py-1 rounded-xl text-[10px] font-bold text-[#645E87]"><i data-lucide="receipt-text" class="w-4 h-4 mb-0.5"></i><span>Rekap</span></button>
-        <button onclick="switchAdminTab('catalog')" class="flex flex-col items-center py-1 rounded-xl text-[10px] font-bold text-[#645E87]"><i data-lucide="package" class="w-4 h-4 mb-0.5"></i><span>Katalog</span></button>
+        <button onclick="switchAdminTab('dashboard')" class="flex flex-col items-center py-1 rounded-xl text-[10px] font-medium text-[#312B52]"><i data-lucide="layout-dashboard" class="w-4 h-4 mb-0.5"></i><span>Home</span></button>
+        <button onclick="switchAdminTab('expired')" class="flex flex-col items-center py-1 rounded-xl text-[10px] font-medium text-[#645E87]"><i data-lucide="clock-alert" class="w-4 h-4 mb-0.5"></i><span>Expired</span></button>
+        <button onclick="switchAdminTab('customers')" class="flex flex-col items-center py-1 rounded-xl text-[10px] font-medium text-[#645E87]"><i data-lucide="users" class="w-4 h-4 mb-0.5"></i><span>Customer</span></button>
+        <button onclick="switchAdminTab('sales')" class="flex flex-col items-center py-1 rounded-xl text-[10px] font-medium text-[#645E87]"><i data-lucide="receipt-text" class="w-4 h-4 mb-0.5"></i><span>Rekap</span></button>
+        <button onclick="switchAdminTab('catalog')" class="flex flex-col items-center py-1 rounded-xl text-[10px] font-medium text-[#645E87]"><i data-lucide="package" class="w-4 h-4 mb-0.5"></i><span>Katalog</span></button>
       </div>
     </div>
   </div>
@@ -957,7 +980,7 @@
   <div id="app-modal" class="hidden fixed inset-0 z-50 bg-[#312B52]/40 flex items-center justify-center p-4">
     <div id="app-modal-card" class="aurora-glass w-full max-w-lg rounded-3xl p-5 sm:p-6 max-h-[90vh] overflow-y-auto custom-scroll space-y-4">
       <div class="flex items-center justify-between border-b border-[#868AD7]/25 pb-3">
-        <h3 id="app-modal-title" class="text-base sm:text-lg font-extrabold text-[#312B52]"></h3>
+        <h3 id="app-modal-title" class="text-base sm:text-lg font-semibold text-[#312B52]"></h3>
         <button onclick="closeModal()" class="p-1.5 rounded-xl text-[#645E87] hover:text-[#312B52] hover:bg-[#FFFDF6]">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
@@ -1013,9 +1036,9 @@
       defaultWmPos: 'tiled_diagonal',
       defaultWmOpacity: 50,
       defaultWmSize: 100,
-      faqText: '1. Bagaimana cara ordernya?\nPilih aplikasi dan paket yang diinginkan, isi Device serta Domisili, lalu kamu akan diarahkan ke WhatsApp Admin Toko Risaa.\n\n2. Bagaimana ketentuan garansinya?\nGaransi berlaku selama masa aktif paket sesuai ketentuan masing-masing aplikasi. Simpan bukti/riwayat order dan jangan mengubah data akun sharing.\n\n3. Bagaimana cara cek sisa masa aktif?\nBuka menu Cek Masa Aktif dan masukkan nomor WhatsApp, @username, atau email yang tercatat saat transaksi.',
+      faqText: '1. Bagaimana cara ordernya?\nPilih aplikasi dan paket yang diinginkan, isi data dirimu, lalu kamu akan diarahkan ke WhatsApp Admin Toko Risaa.\n\n2. Bagaimana ketentuan garansinya?\nGaransi berlaku selama masa aktif paket sesuai ketentuan masing-masing aplikasi. Simpan bukti/riwayat order dan jangan mengubah data akun sharing.\n\n3. Bagaimana cara cek sisa masa aktif?\nBuka menu Cek Masa Aktif dan masukkan nomor WhatsApp, @username, atau email yang tercatat saat transaksi.',
       reminderTemplate: 'Halo {sapaan} ✨\nLangganan *{produk} - {variasi}*{email} kamu di *{toko}* {status_waktu}.\nKalau mau perpanjang langsung balas pesan ini ya Kak! 💖',
-      orderTemplate: 'Halo Admin *{toko}* ✨\nSaya mau order aplikasi premium:\n\n• Aplikasi : *{produk}*\n• Paket : *{variasi} ({durasi})*\n• Harga : *{harga}*\n• Device : *{device}*\n• Domisili : *{domisili}*\n\nMohon info pembayarannya ya Kak! 💖'
+      orderTemplate: 'Halo Admin *{toko}* ✨\nSaya mau order aplikasi premium:\n\n• Nama : *{nama}*\n• WhatsApp : *{whatsapp}*\n• Aplikasi : *{produk}*\n• Paket : *{variasi} ({durasi})*\n• Harga : *{harga}*\n• Device : *{device}*\n• Domisili : *{domisili}*\n\nMohon info pembayarannya ya Kak! 💖'
     };
 
     const DEFAULT_CATEGORIES = ['Streaming', 'Editing', 'Edukasi & AI', 'Other App'];
@@ -1374,7 +1397,7 @@
       const container = document.getElementById('toast-container');
       if (!container) return;
       const toast = document.createElement('div');
-      toast.className = 'toast-animate pointer-events-auto px-4 py-2.5 rounded-2xl bg-[#312B52] text-white text-xs sm:text-sm font-bold shadow-lg border border-[#868AD7]/40';
+      toast.className = 'toast-animate pointer-events-auto px-4 py-2.5 rounded-2xl bg-[#312B52] text-white text-xs sm:text-sm font-medium shadow-lg border border-[#868AD7]/40';
       toast.textContent = message;
       container.appendChild(toast);
       setTimeout(() => {
@@ -1547,8 +1570,8 @@
         <div class="space-y-4">
           <p class="text-xs sm:text-sm text-[#645E87]">${escapeHtml(message)}</p>
           <div class="flex justify-end gap-2">
-            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-white text-[#312B52] border border-[#868AD7]/30">Batal</button>
-            <button type="button" onclick="runPendingConfirm()" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-500 hover:bg-rose-600 text-white">Ya, Lanjutkan</button>
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-medium bg-white text-[#312B52] border border-[#868AD7]/30">Batal</button>
+            <button type="button" onclick="runPendingConfirm()" class="px-4 py-2 rounded-xl text-xs font-medium bg-rose-500 hover:bg-rose-600 text-white">Ya, Lanjutkan</button>
           </div>
         </div>
       `, 'max-w-sm');
@@ -1643,8 +1666,8 @@
       return `
         <div class="p-3.5 rounded-2xl bg-[#FFFDF6] border-2 border-[#79CFE4] space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-extrabold text-[#312B52]">Pembayaran QRIS</span>
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold badge-sky">QRIS Ready</span>
+            <span class="text-xs font-semibold text-[#312B52]">Pembayaran QRIS</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-medium badge-sky">QRIS Ready</span>
           </div>
           ${
             qrisUrl
@@ -1667,7 +1690,7 @@
         openModal('Keranjang Belanja', `
           <div class="text-center py-6 space-y-3">
             <p class="text-xs sm:text-sm text-[#645E87]">Keranjangmu masih kosong nih Kak.</p>
-            <button type="button" onclick="closeModal(); switchCustomerTab('catalog');" class="aurora-btn px-4 py-2 rounded-full text-xs font-bold">Pilih Aplikasi</button>
+            <button type="button" onclick="closeModal(); switchCustomerTab('catalog');" class="aurora-btn px-4 py-2 rounded-full text-xs font-medium">Pilih Aplikasi</button>
           </div>
         `, 'max-w-md');
         return;
@@ -1679,14 +1702,14 @@
         return `
           <div class="p-3 rounded-2xl bg-[#FFFDF6] border border-[#E8E5F7] flex items-center justify-between gap-2">
             <div class="min-w-0">
-              <div class="text-xs sm:text-sm font-extrabold text-[#312B52] truncate">${escapeHtml(item.productName)}</div>
+              <div class="text-xs sm:text-sm font-semibold text-[#312B52] truncate">${escapeHtml(item.productName)}</div>
               <div class="text-[11px] text-[#645E87] truncate">${escapeHtml(item.planName)} • ${escapeHtml(item.duration)}</div>
-              <div class="text-xs font-bold text-[#868AD7] mt-0.5">${formatRupiah((Number(item.price) || 0) * qty)}</div>
+              <div class="text-xs font-medium text-[#868AD7] mt-0.5">${formatRupiah((Number(item.price) || 0) * qty)}</div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" onclick="updateCartQty('${escapeHtml(item.key)}', -1)" class="w-7 h-7 rounded-lg bg-white border border-[#868AD7]/35 font-bold text-xs text-[#312B52]">−</button>
-              <span class="w-5 text-center text-xs font-extrabold text-[#312B52]">${qty}</span>
-              <button type="button" onclick="updateCartQty('${escapeHtml(item.key)}', 1)" class="w-7 h-7 rounded-lg bg-white border border-[#868AD7]/35 font-bold text-xs text-[#312B52]">+</button>
+              <button type="button" onclick="updateCartQty('${escapeHtml(item.key)}', -1)" class="w-7 h-7 rounded-lg bg-white border border-[#868AD7]/35 font-medium text-xs text-[#312B52]">−</button>
+              <span class="w-5 text-center text-xs font-semibold text-[#312B52]">${qty}</span>
+              <button type="button" onclick="updateCartQty('${escapeHtml(item.key)}', 1)" class="w-7 h-7 rounded-lg bg-white border border-[#868AD7]/35 font-medium text-xs text-[#312B52]">+</button>
             </div>
           </div>
         `;
@@ -1696,13 +1719,19 @@
         <form onsubmit="handleCartCheckoutSubmit(event)" class="space-y-3.5">
           <div class="space-y-2">${itemsHtml}</div>
           <div class="p-3 rounded-2xl bg-white border border-[#868AD7]/30 flex items-center justify-between text-xs sm:text-sm">
-            <span class="font-bold text-[#645E87]">Total Belanja</span>
-            <span class="font-extrabold text-[#312B52] text-base">${formatRupiah(totalPrice)}</span>
+            <span class="font-medium text-[#645E87]">Total Belanja</span>
+            <span class="font-semibold text-[#312B52] text-base">${formatRupiah(totalPrice)}</span>
           </div>
-          <div><label class="block text-xs font-bold text-[#312B52] mb-1">Device yang digunakan</label><input id="cart-order-device" type="text" required placeholder="Contoh: Android / iPhone / Laptop" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/40" /></div>
-          <div><label class="block text-xs font-bold text-[#312B52] mb-1">Domisili</label><input id="cart-order-domisili" type="text" required placeholder="Contoh: Madiun / Surabaya" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/40" /></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label class="block text-xs font-medium text-[#312B52] mb-1">Nama Pemesan</label><input id="cart-order-name" type="text" required placeholder="Contoh: Risa" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/40" /></div>
+            <div><label class="block text-xs font-medium text-[#312B52] mb-1">Nomor WhatsApp</label><input id="cart-order-wa" type="tel" required placeholder="Contoh: 081234567890" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/40" /></div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label class="block text-xs font-medium text-[#312B52] mb-1">Device yang digunakan</label><input id="cart-order-device" type="text" required placeholder="Android / iPhone / Laptop" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/40" /></div>
+            <div><label class="block text-xs font-medium text-[#312B52] mb-1">Domisili</label><input id="cart-order-domisili" type="text" required placeholder="Contoh: Madiun / Surabaya" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/40" /></div>
+          </div>
           <div>
-            <label class="block text-xs font-bold text-[#312B52] mb-1">Metode Pembayaran</label>
+            <label class="block text-xs font-medium text-[#312B52] mb-1">Metode Pembayaran</label>
             <select id="cart-order-payment" onchange="toggleOrderPaymentPreview('cart')" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/40">
               <option value="wa">Chat &amp; Bayar via Admin WA</option>
               <option value="qris">Bayar pakai QRIS</option>
@@ -1710,8 +1739,8 @@
           </div>
           <div id="cart-qris-box" class="hidden">${buildQrisBoxHtml()}</div>
           <div class="flex justify-end gap-2 pt-2">
-            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-white text-[#312B52] border border-[#868AD7]/30">Tutup</button>
-            <button type="submit" class="aurora-btn px-5 py-2 rounded-xl text-xs font-bold">Checkout via WA</button>
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-medium bg-white text-[#312B52] border border-[#868AD7]/30">Tutup</button>
+            <button type="submit" class="aurora-btn px-5 py-2 rounded-xl text-xs font-medium">Checkout via WA</button>
           </div>
         </form>
       `, 'max-w-md');
@@ -1720,6 +1749,8 @@
     function handleCartCheckoutSubmit(e) {
       e.preventDefault();
       if (!cart.length) return;
+      const buyerName = document.getElementById('cart-order-name').value.trim();
+      const buyerWa = document.getElementById('cart-order-wa').value.trim();
       const device = document.getElementById('cart-order-device').value.trim();
       const domisili = document.getElementById('cart-order-domisili').value.trim();
       const payment = document.getElementById('cart-order-payment')?.value || 'wa';
@@ -1730,7 +1761,7 @@
         return `${idx + 1}. *${item.productName}* — ${item.planName} (${item.duration}) x${qty} = ${formatRupiah((Number(item.price) || 0) * qty)}`;
       }).join('\n');
 
-      const msg = `Halo Admin *${STORE_NAME}* ✨\nSaya mau order beberapa aplikasi premium:\n\n${itemsText}\n\n• Total : *${formatRupiah(totalPrice)}*\n• Device : *${device}*\n• Domisili : *${domisili}*\n• Pembayaran : *${paymentLabel}*\n\nMohon info pembayarannya ya Kak! 💖`;
+      const msg = `Halo Admin *${STORE_NAME}* ✨\nSaya mau order beberapa aplikasi premium:\n\n• Nama : *${buyerName}*\n• WhatsApp : *${buyerWa}*\n\n${itemsText}\n\n• Total : *${formatRupiah(totalPrice)}*\n• Device : *${device}*\n• Domisili : *${domisili}*\n• Pembayaran : *${paymentLabel}*\n\nMohon info pembayarannya ya Kak! 💖`;
       cart = [];
       saveCart();
       closeModal();
@@ -1742,9 +1773,9 @@
       ['catalog', 'status', 'reviews', 'faq'].forEach(t => {
         document.getElementById(`cust-panel-${t}`)?.classList.toggle('hidden', t !== tab);
         const navBtn = document.getElementById(`cust-nav-${t}`);
-        if (navBtn) navBtn.className = t === tab ? 'px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold aurora-pill-active transition' : 'px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold text-[#645E87] hover:text-[#312B52] transition';
+        if (navBtn) navBtn.className = t === tab ? 'px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium aurora-pill-active transition' : 'px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-[#645E87] hover:text-[#312B52] transition';
         const bNavBtn = document.getElementById(`cust-bnav-${t}`);
-        if (bNavBtn) bNavBtn.className = t === tab ? 'flex flex-col items-center py-1 rounded-xl text-[11px] font-bold text-[#312B52] bg-[#79CFE4]/25' : 'flex flex-col items-center py-1 rounded-xl text-[11px] font-bold text-[#645E87]';
+        if (bNavBtn) bNavBtn.className = t === tab ? 'flex flex-col items-center py-1 rounded-xl text-[11px] font-medium text-[#312B52] bg-[#79CFE4]/25' : 'flex flex-col items-center py-1 rounded-xl text-[11px] font-medium text-[#645E87]';
       });
       if (tab === 'reviews') renderCustomerReviewsTab();
       safeCreateIcons();
@@ -1791,10 +1822,10 @@
       openModal('Masuk Panel Admin', `
         <form onsubmit="handleAdminPinSubmit(event)" class="space-y-3.5">
           <p class="text-xs text-[#645E87]">Masukkan PIN Admin Toko Risaa untuk membuka dashboard.</p>
-          <div><label class="block text-xs font-bold text-[#312B52] mb-1">PIN Admin</label><input id="admin-pin-input" type="password" required autofocus placeholder="Masukkan PIN..." class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/40" /></div>
+          <div><label class="block text-xs font-medium text-[#312B52] mb-1">PIN Admin</label><input id="admin-pin-input" type="password" required autofocus placeholder="Masukkan PIN..." class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/40" /></div>
           <div class="flex justify-end gap-2 pt-1">
-            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-white text-[#312B52] border border-[#868AD7]/30">Batal</button>
-            <button type="submit" class="aurora-btn px-5 py-2 rounded-xl text-xs font-bold">Buka Admin</button>
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-medium bg-white text-[#312B52] border border-[#868AD7]/30">Batal</button>
+            <button type="submit" class="aurora-btn px-5 py-2 rounded-xl text-xs font-medium">Buka Admin</button>
           </div>
         </form>
       `, 'max-w-sm');
@@ -1841,7 +1872,7 @@
       });
       document.querySelectorAll('.admin-nav-item').forEach(btn => {
         const isCurrent = btn.getAttribute('data-admin-tab') === tab;
-        btn.className = isCurrent ? 'admin-nav-item w-full flex items-center justify-between px-3 py-2 rounded-xl font-bold aurora-pill-active' : 'admin-nav-item w-full flex items-center justify-between px-3 py-2 rounded-xl font-bold text-[#645E87] hover:bg-[#FFFDF6]';
+        btn.className = isCurrent ? 'admin-nav-item w-full flex items-center justify-between px-3 py-2 rounded-xl font-medium aurora-pill-active' : 'admin-nav-item w-full flex items-center justify-between px-3 py-2 rounded-xl font-medium text-[#645E87] hover:bg-[#FFFDF6]';
       });
       toggleMobileSidebar(false);
       renderAdminCurrentTab();
@@ -1879,7 +1910,7 @@
           const aText = lines.slice(1).join(' ');
           return `
             <div class="p-4 rounded-2xl bg-[#FFFDF6] border border-[#E8E5F7]">
-              <div class="font-extrabold text-[#312B52]">${escapeHtml(qText)}</div>
+              <div class="font-semibold text-[#312B52]">${escapeHtml(qText)}</div>
               ${aText ? `<p class="mt-1 text-[#645E87]">${escapeHtml(aText)}</p>` : ''}
             </div>
           `;
@@ -1894,7 +1925,7 @@
           { key: 'tele', label: 'Telegram', val: state.settings.socialTele },
           { key: 'tiktok', label: 'TikTok', val: state.settings.socialTiktok }
         ].filter(x => String(x.val || '').trim());
-        footerSoc.innerHTML = items.map(x => `<button type="button" onclick="openSocialLink('${x.key}')" class="px-3 py-1 rounded-full text-xs font-bold bg-white text-[#312B52] border border-[#868AD7]/30 hover:bg-[#F8DC62]/40 transition">${escapeHtml(x.label)}</button>`).join('');
+        footerSoc.innerHTML = items.map(x => `<button type="button" onclick="openSocialLink('${x.key}')" class="px-3 py-1 rounded-full text-xs font-medium bg-white text-[#312B52] border border-[#868AD7]/30 hover:bg-[#F8DC62]/40 transition">${escapeHtml(x.label)}</button>`).join('');
       }
     }
 
@@ -1919,7 +1950,7 @@
       const allCats = ['all', ...state.categories];
       pillsEl.innerHTML = allCats.map(cat => {
         const active = selectedCustomerCategory === cat;
-        return `<button type="button" onclick="setCustomerCategory('${escapeHtml(cat)}')" class="px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 transition ${active ? 'aurora-btn' : 'bg-white text-[#645E87] border border-[#E8E5F7] hover:text-[#312B52]'}">${escapeHtml(cat === 'all' ? 'Semua' : cat)}</button>`;
+        return `<button type="button" onclick="setCustomerCategory('${escapeHtml(cat)}')" class="px-3.5 py-1.5 rounded-full text-xs font-medium shrink-0 transition ${active ? 'aurora-btn' : 'bg-white text-[#645E87] border border-[#E8E5F7] hover:text-[#312B52]'}">${escapeHtml(cat === 'all' ? 'Semua' : cat)}</button>`;
       }).join('');
 
       const q = String(document.getElementById('cust-search-input')?.value || '').trim().toLowerCase();
@@ -1939,16 +1970,16 @@
 
         return `
           <div onclick="openProductDetailModal('${escapeHtml(prod.id)}')" class="boutique-card rounded-3xl p-3.5 sm:p-4 border-t-4 ${acc.border} cursor-pointer flex flex-col justify-between space-y-3">
-            <div class="space-y-2">
+            <div class="space-y-1.5">
               <div class="flex items-center justify-between gap-1.5">
-                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${acc.badge} truncate">${escapeHtml(prod.category || 'Apps')}</span>
-                <span class="text-[11px] font-bold text-amber-500 shrink-0">★ ${avgRating}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-medium ${acc.badge} truncate">${escapeHtml(prod.category || 'Apps')}</span>
+                <span class="text-[11px] font-medium text-amber-500 shrink-0">★ ${avgRating}</span>
               </div>
-              <div class="font-extrabold text-sm sm:text-base text-[#312B52] leading-snug line-clamp-1">${escapeHtml(prod.name)}</div>
+              <div class="font-semibold text-sm sm:text-base text-[#312B52] leading-snug line-clamp-1">${escapeHtml(prod.name)}</div>
               <div class="text-[11px] text-[#645E87]">Mulai dari</div>
-              <div class="font-extrabold text-sm sm:text-base text-[#312B52]">${formatRupiah(minPrice)}</div>
+              <div class="font-semibold text-sm sm:text-base text-[#312B52]">${formatRupiah(minPrice)}</div>
             </div>
-            <button type="button" class="w-full py-2 rounded-2xl text-xs font-bold aurora-btn text-center">Pilih Paket</button>
+            <button type="button" class="w-full py-2 rounded-2xl text-xs font-medium aurora-btn text-center">Pilih Paket</button>
           </div>
         `;
       }).join('');
@@ -1963,8 +1994,8 @@
       const plansHtml = plans.length ? plans.map((pl, pIdx) => {
         const durList = (pl.durations || []).map((d, dIdx) => `
           <button type="button" id="dur-btn-${pIdx}-${dIdx}" onclick="selectPlanDuration('${escapeHtml(prod.id)}', ${pIdx}, ${dIdx})" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFDF6] hover:bg-[#F8DC62]/35 border border-[#E8E5F7] flex items-center justify-between gap-2 text-left transition">
-            <span class="text-xs sm:text-sm font-bold text-[#312B52]">${escapeHtml(d.duration || '-')}</span>
-            <span class="text-xs sm:text-sm font-extrabold text-[#868AD7]">${formatRupiah(d.price)}</span>
+            <span class="text-xs sm:text-sm font-medium text-[#312B52]">${escapeHtml(d.duration || '-')}</span>
+            <span class="text-xs sm:text-sm font-semibold text-[#868AD7]">${formatRupiah(d.price)}</span>
           </button>
         `).join('');
 
@@ -1972,7 +2003,7 @@
           <div class="rounded-2xl border-2 border-[#E8E5F7] bg-white overflow-hidden">
             <button type="button" onclick="togglePlanAccordion(${pIdx})" class="w-full px-4 py-3 flex items-center justify-between gap-2 text-left hover:bg-[#FFFDF6] transition">
               <div>
-                <div class="text-xs sm:text-sm font-extrabold text-[#312B52]">${escapeHtml(pl.name)}</div>
+                <div class="text-xs sm:text-sm font-semibold text-[#312B52]">${escapeHtml(pl.name)}</div>
                 <div class="text-[11px] text-[#645E87]">${(pl.durations || []).length} pilihan durasi</div>
               </div>
               <i id="plan-chevron-${pIdx}" data-lucide="chevron-down" class="w-4 h-4 text-[#868AD7] transition-transform"></i>
@@ -1987,7 +2018,7 @@
       const prodReviews = state.reviews.filter(r => r.productId === prod.id || (r.productName && r.productName.toLowerCase() === String(prod.name || '').toLowerCase()));
       const reviewsHtml = prodReviews.length ? prodReviews.slice(0, 4).map(r => `
         <div class="p-3 rounded-2xl bg-[#FFFDF6] border border-[#E8E5F7] space-y-1">
-          <div class="flex items-center justify-between text-xs"><span class="font-bold text-[#312B52]">${escapeHtml(r.displayName)}</span><span class="text-amber-400 font-bold">${'★'.repeat(Number(r.rating) || 5)}</span></div>
+          <div class="flex items-center justify-between text-xs"><span class="font-semibold text-[#312B52]">${escapeHtml(r.displayName)}</span><span class="text-amber-400 font-medium">${'★'.repeat(Number(r.rating) || 5)}</span></div>
           <p class="text-xs text-[#645E87]">${escapeHtml(r.comment)}</p>
         </div>
       `).join('') : `<p class="text-xs text-[#645E87]">Belum ada ulasan untuk ${escapeHtml(prod.name)}.</p>`;
@@ -1996,33 +2027,33 @@
         <div class="space-y-4">
           <div class="rounded-2xl bg-[#FFFDF6] border border-[#E8E5F7] overflow-hidden">
             <button type="button" onclick="toggleInfoSnkDropdown()" class="w-full px-4 py-3 flex items-center justify-between gap-2 text-left">
-              <span class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-[#312B52]"><span class="px-2 py-0.5 rounded-full text-[11px] badge-yellow">✿</span><span>Info &amp; S&amp;K Aplikasi</span></span>
+              <span class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#312B52]"><span class="px-2 py-0.5 rounded-full text-[11px] badge-yellow">✿</span><span>Info &amp; S&amp;K Aplikasi</span></span>
               <i id="info-snk-chevron" data-lucide="chevron-down" class="w-4 h-4 text-[#868AD7] transition-transform"></i>
             </button>
             <div id="info-snk-body" class="hidden px-4 pb-3.5 pt-1 border-t border-dashed border-[#E8E5F7] space-y-2 text-xs text-[#645E87]">
-              ${prod.description ? `<p class="text-[#312B52] font-bold leading-relaxed">${escapeHtml(prod.description)}</p>` : ''}
+              ${prod.description ? `<p class="text-[#312B52] font-medium leading-relaxed">${escapeHtml(prod.description)}</p>` : ''}
               ${snkLines.length ? `<ul class="list-disc pl-4 space-y-1">${snkLines.map(line => `<li>${escapeHtml(line)}</li>`).join('')}</ul>` : `<p>Ikuti aturan pakai sesuai instruksi admin.</p>`}
             </div>
           </div>
 
           <div class="space-y-2">
-            <div class="text-xs font-extrabold text-[#868AD7] uppercase tracking-wider">1. Pilih Plan &amp; Durasi</div>
+            <div class="text-xs font-semibold text-[#868AD7] uppercase tracking-wider">1. Pilih Plan &amp; Durasi</div>
             <div class="space-y-2">${plansHtml}</div>
           </div>
 
           <div id="selected-package-summary" class="hidden p-4 rounded-2xl bg-[#FFFDF6] border-2 border-[#FF92B8] space-y-3">
             <div class="flex items-start justify-between gap-2">
-              <div><div id="sum-plan-name" class="text-sm font-extrabold text-[#312B52]"></div><div id="sum-dur-name" class="text-xs text-[#645E87]"></div></div>
-              <div class="text-right"><div class="text-[11px] text-[#645E87]">Total Harga</div><div id="sum-price-val" class="text-base font-extrabold text-[#312B52]"></div></div>
+              <div><div id="sum-plan-name" class="text-sm font-semibold text-[#312B52]"></div><div id="sum-dur-name" class="text-xs text-[#645E87]"></div></div>
+              <div class="text-right"><div class="text-[11px] text-[#645E87]">Total Harga</div><div id="sum-price-val" class="text-base font-semibold text-[#312B52]"></div></div>
             </div>
             <div class="grid grid-cols-2 gap-2">
-              <button type="button" id="btn-add-to-cart" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-white hover:bg-[#F8DC62]/30 text-[#312B52] border-2 border-[#868AD7]/40 transition">+ Keranjang</button>
-              <button type="button" id="btn-buy-now" class="aurora-btn py-2.5 px-3 rounded-xl text-xs font-bold transition">Beli Sekarang</button>
+              <button type="button" id="btn-add-to-cart" class="py-2.5 px-3 rounded-xl text-xs font-medium bg-white hover:bg-[#F8DC62]/30 text-[#312B52] border-2 border-[#868AD7]/40 transition">+ Keranjang</button>
+              <button type="button" id="btn-buy-now" class="aurora-btn py-2.5 px-3 rounded-xl text-xs font-medium transition">Beli Sekarang</button>
             </div>
           </div>
 
           <div class="space-y-2 pt-2 border-t border-[#868AD7]/20">
-            <div class="text-xs font-extrabold text-[#312B52] uppercase tracking-wider">Ulasan Pembeli</div>
+            <div class="text-xs font-semibold text-[#312B52] uppercase tracking-wider">Ulasan Pembeli</div>
             <div class="space-y-2">${reviewsHtml}</div>
           </div>
         </div>
@@ -2080,14 +2111,20 @@
       openModal('Form Order Toko Risaa', `
         <form onsubmit="handleCustomerOrderSubmit(event, '${escapeHtml(productId)}', ${planIndex}, ${durationIndex})" class="space-y-3.5">
           <div class="p-3.5 rounded-2xl bg-[#FFFDF6] border border-[#E8E5F7] space-y-1">
-            <div class="text-sm font-extrabold text-[#312B52]">${escapeHtml(prod.name)}</div>
+            <div class="text-sm font-semibold text-[#312B52]">${escapeHtml(prod.name)}</div>
             <div class="text-xs text-[#645E87]">${escapeHtml(plan.name)} • ${escapeHtml(dur.duration || '-')}</div>
-            <div class="text-sm font-extrabold text-[#868AD7]">${formatRupiah(dur.price)}</div>
+            <div class="text-sm font-semibold text-[#868AD7]">${formatRupiah(dur.price)}</div>
           </div>
-          <div><label class="block text-xs font-bold text-[#312B52] mb-1">Device yang digunakan</label><input id="cust-order-device" type="text" required placeholder="Contoh: Android / iPhone / Laptop" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/40" /></div>
-          <div><label class="block text-xs font-bold text-[#312B52] mb-1">Domisili</label><input id="cust-order-domisili" type="text" required placeholder="Contoh: Madiun / Jakarta" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/40" /></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label class="block text-xs font-medium text-[#312B52] mb-1">Nama Pemesan</label><input id="cust-order-name" type="text" required placeholder="Contoh: Risa" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/40" /></div>
+            <div><label class="block text-xs font-medium text-[#312B52] mb-1">Nomor WhatsApp</label><input id="cust-order-wa" type="tel" required placeholder="Contoh: 081234567890" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/40" /></div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label class="block text-xs font-medium text-[#312B52] mb-1">Device yang digunakan</label><input id="cust-order-device" type="text" required placeholder="Android / iPhone / Laptop" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/40" /></div>
+            <div><label class="block text-xs font-medium text-[#312B52] mb-1">Domisili</label><input id="cust-order-domisili" type="text" required placeholder="Contoh: Madiun / Jakarta" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/40" /></div>
+          </div>
           <div>
-            <label class="block text-xs font-bold text-[#312B52] mb-1">Metode Pembayaran</label>
+            <label class="block text-xs font-medium text-[#312B52] mb-1">Metode Pembayaran</label>
             <select id="cust-order-payment" onchange="toggleOrderPaymentPreview('cust')" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/40">
               <option value="wa">Chat &amp; Bayar via Admin WA</option>
               <option value="qris">Bayar pakai QRIS</option>
@@ -2095,8 +2132,8 @@
           </div>
           <div id="cust-qris-box" class="hidden">${buildQrisBoxHtml()}</div>
           <div class="flex justify-end gap-2 pt-2">
-            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-white text-[#312B52] border border-[#868AD7]/30">Batal</button>
-            <button type="submit" class="aurora-btn px-5 py-2 rounded-xl text-xs font-bold">Lanjut ke WhatsApp</button>
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-medium bg-white text-[#312B52] border border-[#868AD7]/30">Batal</button>
+            <button type="submit" class="aurora-btn px-5 py-2 rounded-xl text-xs font-medium">Lanjut ke WhatsApp</button>
           </div>
         </form>
       `, 'max-w-md');
@@ -2107,11 +2144,31 @@
       const prod = state.products.find(p => p.id === productId);
       const plan = getProductPlans(prod)[planIndex] || { name: 'Plan', durations: [] };
       const dur = (plan.durations || [])[durationIndex] || { duration: '-', price: 0 };
+      const buyerName = document.getElementById('cust-order-name').value.trim();
+      const buyerWa = document.getElementById('cust-order-wa').value.trim();
       const device = document.getElementById('cust-order-device').value.trim();
       const domisili = document.getElementById('cust-order-domisili').value.trim();
       const paymentLabel = document.getElementById('cust-order-payment')?.value === 'qris' ? 'QRIS' : 'Konfirmasi Admin WA';
       const tpl = state.settings.orderTemplate || DEFAULT_SETTINGS.orderTemplate;
-      const msg = tpl.replace(/\{toko\}/g, STORE_NAME).replace(/\{produk\}/g, prod.name).replace(/\{variasi\}/g, plan.name).replace(/\{durasi\}/g, dur.duration || '-').replace(/\{harga\}/g, formatRupiah(dur.price)).replace(/\{device\}/g, device).replace(/\{domisili\}/g, domisili) + `\n• Pembayaran : *${paymentLabel}*`;
+      let msg = tpl
+        .replace(/\{toko\}/g, STORE_NAME)
+        .replace(/\{nama\}/g, buyerName)
+        .replace(/\{whatsapp\}/g, buyerWa)
+        .replace(/\{produk\}/g, prod.name)
+        .replace(/\{variasi\}/g, plan.name)
+        .replace(/\{durasi\}/g, dur.duration || '-')
+        .replace(/\{harga\}/g, formatRupiah(dur.price))
+        .replace(/\{device\}/g, device)
+        .replace(/\{domisili\}/g, domisili);
+
+      if (!tpl.includes('{nama}')) {
+        msg += `\n• Nama : *${buyerName}*`;
+      }
+      if (!tpl.includes('{whatsapp}')) {
+        msg += `\n• WhatsApp : *${buyerWa}*`;
+      }
+      msg += `\n• Pembayaran : *${paymentLabel}*`;
+
       closeModal();
       openAdminWaChat(msg);
     }
@@ -2121,22 +2178,31 @@
       const testiCount = document.getElementById('wall-testi-count');
       const reviewsList = document.getElementById('cust-reviews-list');
       const ulasanCount = document.getElementById('wall-ulasan-count');
+      const secTesti = document.getElementById('wall-section-testi');
+      const secUlasan = document.getElementById('wall-section-ulasan');
       if (testiCount) testiCount.textContent = `${state.testimonials.length} foto`;
       if (ulasanCount) ulasanCount.textContent = `${state.reviews.length} ulasan`;
 
-      document.getElementById('wall-section-testi')?.classList.toggle('hidden', activeWallSubTab === 'ulasan');
-      document.getElementById('wall-section-ulasan')?.classList.toggle('hidden', activeWallSubTab === 'testi');
+      if (secTesti && secUlasan) {
+        secTesti.classList.toggle('hidden', activeWallSubTab === 'ulasan');
+        secUlasan.classList.toggle('hidden', activeWallSubTab === 'testi');
+        secUlasan.className = activeWallSubTab === 'ulasan' ? 'lg:col-span-12 space-y-3' : 'lg:col-span-7 space-y-3';
+        secTesti.className = activeWallSubTab === 'testi' ? 'lg:col-span-12 space-y-3' : 'lg:col-span-5 space-y-3';
+      }
 
       if (testiGrid) {
+        testiGrid.className = activeWallSubTab === 'testi'
+          ? 'grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3'
+          : 'grid grid-cols-2 sm:grid-cols-3 gap-2.5';
         testiGrid.innerHTML = state.testimonials.length ? state.testimonials.map(t => `
-          <div onclick="openTestimonialLightbox('${escapeHtml(t.id)}')" class="boutique-card rounded-2xl p-2 cursor-pointer space-y-2">
+          <div onclick="openTestimonialLightbox('${escapeHtml(t.id)}')" class="boutique-card rounded-2xl p-1.5 cursor-pointer space-y-1.5">
             <div class="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-[#FFFDF6] border border-[#E8E5F7]">
               <img src="${escapeHtml(t.imageUrl)}" alt="${escapeHtml(t.caption || 'Testimoni')}" onerror="this.onerror=null;this.src='https://placehold.co/400x500/FFFDF6/312B52?text=Testimoni'" class="w-full h-full object-cover" />
               ${renderTestimonialWatermarkBadge(t)}
             </div>
-            <div class="px-1 pb-1">
-              ${t.appName ? `<div class="text-[10px] font-bold text-[#868AD7] truncate">${escapeHtml(t.appName)}</div>` : ''}
-              ${t.caption ? `<div class="text-xs text-[#312B52] font-bold line-clamp-2">${escapeHtml(t.caption)}</div>` : ''}
+            <div class="px-1 pb-0.5">
+              ${t.appName ? `<div class="text-[10px] font-medium text-[#868AD7] truncate">${escapeHtml(t.appName)}</div>` : ''}
+              ${t.caption ? `<div class="text-xs text-[#312B52] line-clamp-2">${escapeHtml(t.caption)}</div>` : ''}
             </div>
           </div>
         `).join('') : `<div class="col-span-full aurora-glass rounded-2xl p-6 text-center text-xs text-[#645E87]">Belum ada foto testimoni.</div>`;
@@ -2146,10 +2212,10 @@
         reviewsList.innerHTML = state.reviews.length ? state.reviews.map(r => `
           <div class="aurora-glass rounded-2xl p-4 space-y-1.5">
             <div class="flex items-center justify-between gap-2">
-              <div class="text-xs sm:text-sm font-extrabold text-[#312B52]">${escapeHtml(r.displayName)}</div>
-              <span class="text-amber-400 text-xs font-bold">${'★'.repeat(Number(r.rating) || 5)}</span>
+              <div class="text-xs sm:text-sm font-semibold text-[#312B52]">${escapeHtml(r.displayName)}</div>
+              <span class="text-amber-400 text-xs font-medium">${'★'.repeat(Number(r.rating) || 5)}</span>
             </div>
-            ${r.productName ? `<div class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold badge-lime">${escapeHtml(r.productName)}</div>` : ''}
+            ${r.productName ? `<div class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-medium badge-lime">${escapeHtml(r.productName)}</div>` : ''}
             <p class="text-xs sm:text-sm text-[#4D3F6B] leading-relaxed">${escapeHtml(r.comment)}</p>
           </div>
         `).join('') : `<div class="col-span-full aurora-glass rounded-2xl p-6 text-center text-xs text-[#645E87]">Belum ada ulasan pembeli.</div>`;
@@ -2158,9 +2224,9 @@
 
     function switchWallSubTab(sub) {
       activeWallSubTab = sub;
-      ['all', 'testi', 'ulasan'].forEach(key => {
+      ['all', 'ulasan', 'testi'].forEach(key => {
         const btn = document.getElementById(`wall-sub-${key}`);
-        if (btn) btn.className = key === sub ? 'px-3.5 py-1.5 rounded-full text-xs font-bold aurora-btn transition' : 'px-3.5 py-1.5 rounded-full text-xs font-bold text-[#645E87] hover:text-[#312B52] transition';
+        if (btn) btn.className = key === sub ? 'px-3.5 py-1.5 rounded-full text-xs font-medium aurora-btn transition' : 'px-3.5 py-1.5 rounded-full text-xs font-medium text-[#645E87] hover:text-[#312B52] transition';
       });
       renderCustomerReviewsTab();
     }
@@ -2174,7 +2240,7 @@
             <img src="${escapeHtml(item.imageUrl)}" alt="${escapeHtml(item.caption || 'Testimoni')}" class="max-h-[65vh] object-contain" />
             ${renderTestimonialWatermarkBadge(item)}
           </div>
-          ${item.caption ? `<p class="text-xs sm:text-sm font-bold text-[#312B52] text-center">${escapeHtml(item.caption)}</p>` : ''}
+          ${item.caption ? `<p class="text-xs sm:text-sm font-medium text-[#312B52] text-center">${escapeHtml(item.caption)}</p>` : ''}
         </div>
       `, 'max-w-lg');
     }
@@ -2205,7 +2271,7 @@
         const txtSize = Math.round(10 * scaleFactor);
         const itemHtml = wmType === 'image'
           ? `<img src="${escapeHtml(wmImg)}" alt="Watermark" onerror="this.onerror=null;this.style.display='none'" style="width:${imgW}px;max-height:${imgH}px;" class="object-contain select-none drop-shadow-xs" />`
-          : `<span style="font-size:${txtSize}px;" class="px-2 py-0.5 rounded-full bg-[#312B52]/75 text-white font-extrabold tracking-wide border border-white/40 whitespace-nowrap select-none">${escapeHtml(wmText)}</span>`;
+          : `<span style="font-size:${txtSize}px;" class="px-2 py-0.5 rounded-full bg-[#312B52]/75 text-white font-semibold tracking-wide border border-white/40 whitespace-nowrap select-none">${escapeHtml(wmText)}</span>`;
         const cells = Array.from({ length: 9 }, () => `<div class="flex items-center justify-center">${itemHtml}</div>`).join('');
         return `
           <div class="pointer-events-none absolute inset-0 z-10 overflow-hidden flex items-center justify-center">
@@ -2237,7 +2303,7 @@
       const singleTxtSize = Math.round(12 * scaleFactor);
       return `
         <div class="pointer-events-none absolute inset-0 z-10 flex ${posClass}">
-          <span style="opacity:${opacityVal};${rotateStyle}font-size:${singleTxtSize}px;" class="px-3 py-1 rounded-full bg-[#312B52]/80 text-white font-extrabold tracking-wide border border-white/50 shadow-sm select-none truncate max-w-[92%]">
+          <span style="opacity:${opacityVal};${rotateStyle}font-size:${singleTxtSize}px;" class="px-3 py-1 rounded-full bg-[#312B52]/80 text-white font-semibold tracking-wide border border-white/50 shadow-sm select-none truncate max-w-[92%]">
             ${escapeHtml(wmText)}
           </span>
         </div>
@@ -2321,23 +2387,23 @@
       openModal('Tambah Testimoni Foto', `
         <form onsubmit="handleTestimonialFormSubmit(event)" class="space-y-3.5">
           <div>
-            <label class="block text-xs font-bold text-[#312B52] mb-1">Upload Foto Testimoni dari HP / Laptop</label>
+            <label class="block text-xs font-medium text-[#312B52] mb-1">Upload Foto Testimoni dari HP / Laptop</label>
             <input id="testi-img-file" type="file" accept="image/*" onchange="updateTestimonialPreview()" class="w-full px-3 py-1.5 text-xs rounded-xl bg-white border border-[#868AD7]/35" />
           </div>
           <div>
-            <label class="block text-xs font-bold text-[#312B52] mb-1">Atau Tempel URL Foto Testimoni</label>
+            <label class="block text-xs font-medium text-[#312B52] mb-1">Atau Tempel URL Foto Testimoni</label>
             <input id="testi-img-url" type="url" oninput="updateTestimonialPreview()" placeholder="https://..." class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/35" />
           </div>
           <div class="p-3.5 rounded-2xl bg-[#FFFDF6] border border-[#E8E5F7] space-y-2.5">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-extrabold text-[#312B52]">Pengaturan Watermark</span>
-              <button type="button" onclick="saveDefaultWatermarkSettings()" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#CACE6F]/45 hover:bg-[#CACE6F]/70 text-[#312B52] border border-[#312B52]/20 transition">
+              <span class="text-xs font-semibold text-[#312B52]">Pengaturan Watermark</span>
+              <button type="button" onclick="saveDefaultWatermarkSettings()" class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-[#CACE6F]/45 hover:bg-[#CACE6F]/70 text-[#312B52] border border-[#312B52]/20 transition">
                 Simpan Default
               </button>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
-                <label class="block text-xs font-bold text-[#312B52] mb-1">Jenis Watermark</label>
+                <label class="block text-xs font-medium text-[#312B52] mb-1">Jenis Watermark</label>
                 <select id="testi-wm-type" onchange="toggleTestimonialWatermarkFields(); updateTestimonialPreview();" class="w-full px-3 py-1.5 text-xs sm:text-sm rounded-xl bg-white border border-[#868AD7]/35">
                   <option value="text" ${defType === 'text' ? 'selected' : ''}>Watermark Teks</option>
                   <option value="image" ${defType === 'image' ? 'selected' : ''}>Watermark Foto / Logo</option>
@@ -2345,7 +2411,7 @@
                 </select>
               </div>
               <div id="testi-wm-pos-wrap">
-                <label class="block text-xs font-bold text-[#312B52] mb-1">Bentuk &amp; Posisi</label>
+                <label class="block text-xs font-medium text-[#312B52] mb-1">Bentuk &amp; Posisi</label>
                 <select id="testi-wm-pos" onchange="updateTestimonialPreview()" class="w-full px-3 py-1.5 text-xs sm:text-sm rounded-xl bg-white border border-[#868AD7]/35">
                   <option value="center" ${defPos === 'center' ? 'selected' : ''}>Tengah (1x)</option>
                   <option value="diagonal" ${defPos === 'diagonal' ? 'selected' : ''}>Tengah Miring (1x)</option>
@@ -2358,14 +2424,14 @@
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div id="testi-wm-opacity-wrap">
-                <div class="flex items-center justify-between text-xs font-bold text-[#312B52] mb-1">
+                <div class="flex items-center justify-between text-xs font-medium text-[#312B52] mb-1">
                   <label for="testi-wm-opacity">Transparansi</label>
                   <span id="testi-wm-opacity-val" class="text-[#868AD7]">${defOpacity}%</span>
                 </div>
                 <input id="testi-wm-opacity" type="range" min="15" max="100" step="5" value="${defOpacity}" oninput="document.getElementById('testi-wm-opacity-val').textContent = this.value + '%'; updateTestimonialPreview();" class="w-full accent-[#868AD7]" />
               </div>
               <div id="testi-wm-size-wrap">
-                <div class="flex items-center justify-between text-xs font-bold text-[#312B52] mb-1">
+                <div class="flex items-center justify-between text-xs font-medium text-[#312B52] mb-1">
                   <label for="testi-wm-size">Ukuran Watermark</label>
                   <span id="testi-wm-size-val" class="text-[#868AD7]">${defSize}%</span>
                 </div>
@@ -2373,30 +2439,30 @@
               </div>
             </div>
             <div id="testi-wm-text-wrap">
-              <label class="block text-xs font-bold text-[#312B52] mb-1">Teks Watermark</label>
+              <label class="block text-xs font-medium text-[#312B52] mb-1">Teks Watermark</label>
               <input id="testi-wm-text" type="text" oninput="updateTestimonialPreview()" value="${escapeHtml(defText)}" placeholder="Contoh: @tokorisaa • Real Testi" class="w-full px-3 py-1.5 text-xs sm:text-sm rounded-xl bg-white border border-[#868AD7]/35" />
             </div>
             <div id="testi-wm-img-wrap" class="hidden space-y-2">
               <div>
-                <label class="block text-xs font-bold text-[#312B52] mb-1">Upload Foto / Logo Watermark</label>
+                <label class="block text-xs font-medium text-[#312B52] mb-1">Upload Foto / Logo Watermark</label>
                 <input id="testi-wm-file" type="file" accept="image/*" onchange="updateTestimonialPreview()" class="w-full px-3 py-1.5 text-xs rounded-xl bg-white border border-[#868AD7]/35" />
               </div>
               <div>
-                <label class="block text-xs font-bold text-[#312B52] mb-1">Atau URL Foto / Logo Watermark</label>
+                <label class="block text-xs font-medium text-[#312B52] mb-1">Atau URL Foto / Logo Watermark</label>
                 <input id="testi-wm-img-url" type="url" oninput="updateTestimonialPreview()" value="${escapeHtml(urlFieldVal)}" placeholder="https://..." class="w-full px-3 py-1.5 text-xs sm:text-sm rounded-xl bg-white border border-[#868AD7]/35" />
               </div>
-              ${savedImg && !urlFieldVal ? `<div class="text-[11px] font-bold text-emerald-700">✓ Logo watermark tersimpan otomatis dari perangkat.</div>` : ''}
+              ${savedImg && !urlFieldVal ? `<div class="text-[11px] font-medium text-emerald-700">✓ Logo watermark tersimpan otomatis dari perangkat.</div>` : ''}
             </div>
             <div class="space-y-1 pt-1">
-              <div class="text-[11px] font-bold text-[#645E87]">Preview Hasil Watermark:</div>
+              <div class="text-[11px] font-medium text-[#645E87]">Preview Hasil Watermark:</div>
               <div id="testi-wm-preview" class="relative h-44 rounded-xl overflow-hidden bg-white border border-[#E8E5F7] flex items-center justify-center">
                 <img src="https://placehold.co/400x300/FFFDF6/868AD7?text=Preview+Testimoni" alt="Preview" class="w-full h-full object-cover" />
               </div>
             </div>
           </div>
-          <div><label class="block text-xs font-bold text-[#312B52] mb-1">Nama Aplikasi (Opsional)</label><input id="testi-app-name" type="text" placeholder="Contoh: Canva Pro" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/35" /></div>
-          <div><label class="block text-xs font-bold text-[#312B52] mb-1">Keterangan Singkat (Opsional)</label><input id="testi-caption" type="text" placeholder="Contoh: Proses 2 menit langsung aktif ♡" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/35" /></div>
-          <div class="flex justify-end gap-2 pt-2"><button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-white text-[#312B52] border border-[#868AD7]/30">Batal</button><button type="submit" class="aurora-btn px-5 py-2 rounded-xl text-xs font-bold">Simpan Testimoni</button></div>
+          <div><label class="block text-xs font-medium text-[#312B52] mb-1">Nama Aplikasi (Opsional)</label><input id="testi-app-name" type="text" placeholder="Contoh: Canva Pro" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/35" /></div>
+          <div><label class="block text-xs font-medium text-[#312B52] mb-1">Keterangan Singkat (Opsional)</label><input id="testi-caption" type="text" placeholder="Contoh: Proses 2 menit langsung aktif ♡" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/35" /></div>
+          <div class="flex justify-end gap-2 pt-2"><button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-medium bg-white text-[#312B52] border border-[#868AD7]/30">Batal</button><button type="submit" class="aurora-btn px-5 py-2 rounded-xl text-xs font-medium">Simpan Testimoni</button></div>
         </form>
       `, 'max-w-md');
       toggleTestimonialWatermarkFields();
@@ -2471,17 +2537,17 @@
       const prodOpts = `<option value="">-- Pilih Aplikasi (Opsional) --</option>` + state.products.map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join('');
       openModal('Tulis Ulasan Pembeli ♡', `
         <form onsubmit="handleCustomerReviewSubmit(event)" class="space-y-3.5">
-          <div><label class="block text-xs font-bold text-[#312B52] mb-1">Nama / Panggilan</label><input id="rev-name" type="text" required placeholder="Contoh: Risa / @username" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/40" /></div>
+          <div><label class="block text-xs font-medium text-[#312B52] mb-1">Nama / Panggilan</label><input id="rev-name" type="text" required placeholder="Contoh: Risa / @username" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/40" /></div>
           <label class="inline-flex items-center gap-2 text-xs text-[#645E87] cursor-pointer select-none"><input id="rev-anon" type="checkbox" checked class="rounded border-[#868AD7]/45" /><span>Samarkan nama demi privasi</span></label>
-          <div><label class="block text-xs font-bold text-[#312B52] mb-1">Aplikasi yang Dibeli (Opsional)</label><select id="rev-product" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/40">${prodOpts}</select></div>
+          <div><label class="block text-xs font-medium text-[#312B52] mb-1">Aplikasi yang Dibeli (Opsional)</label><select id="rev-product" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/40">${prodOpts}</select></div>
           <div>
-            <label class="block text-xs font-bold text-[#312B52] mb-1">Rating</label>
+            <label class="block text-xs font-medium text-[#312B52] mb-1">Rating</label>
             <div id="rev-star-picker" class="flex items-center gap-1.5">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-star="${n}" onclick="setReviewRating(${n})" class="text-xl text-amber-400">★</button>`).join('')}</div>
           </div>
-          <div><label class="block text-xs font-bold text-[#312B52] mb-1">Ulasan Kamu</label><textarea id="rev-comment" rows="3" required placeholder="Ceritakan pengalaman belanja di Toko Risaa..." class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/40"></textarea></div>
+          <div><label class="block text-xs font-medium text-[#312B52] mb-1">Ulasan Kamu</label><textarea id="rev-comment" rows="3" required placeholder="Ceritakan pengalaman belanja di Toko Risaa..." class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/40"></textarea></div>
           <div class="flex justify-end gap-2 pt-2">
-            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-white text-[#312B52] border border-[#868AD7]/30">Batal</button>
-            <button type="submit" class="aurora-btn px-5 py-2 rounded-xl text-xs font-bold">Kirim Ulasan</button>
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-medium bg-white text-[#312B52] border border-[#868AD7]/30">Batal</button>
+            <button type="submit" class="aurora-btn px-5 py-2 rounded-xl text-xs font-medium">Kirim Ulasan</button>
           </div>
         </form>
       `, 'max-w-md');
@@ -2540,10 +2606,10 @@
         return `
           <div class="p-4 rounded-2xl bg-white border border-[#E8E5F7] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="space-y-1">
-              <div class="text-sm font-extrabold text-[#312B52]">${escapeHtml(o.productName)} — ${escapeHtml(o.variantName)}</div>
-              <div class="text-xs text-[#645E87]">Atas nama: <strong>${escapeHtml(anonymizeName(getCustomerDisplayName(o)))}</strong> • Berakhir: <strong>${formatDateIndo(o.expiryDate)}</strong></div>
+              <div class="text-sm font-semibold text-[#312B52]">${escapeHtml(o.productName)} — ${escapeHtml(o.variantName)}</div>
+              <div class="text-xs text-[#645E87]">Atas nama: <strong class="font-semibold">${escapeHtml(anonymizeName(getCustomerDisplayName(o)))}</strong> • Berakhir: <strong class="font-semibold">${formatDateIndo(o.expiryDate)}</strong></div>
             </div>
-            <span class="px-3 py-1 rounded-full text-xs font-bold ${exp.badgeClass} w-fit shrink-0">${escapeHtml(exp.label)}</span>
+            <span class="px-3 py-1 rounded-full text-xs font-medium ${exp.badgeClass} w-fit shrink-0">${escapeHtml(exp.label)}</span>
           </div>
         `;
       }).join('') : `<div class="p-4 rounded-2xl bg-[#FFFDF6] border border-[#E8E5F7] text-xs sm:text-sm text-[#645E87] text-center">Data langganan tidak ditemukan.</div>`;
@@ -2559,37 +2625,37 @@
       const allCats = ['all', ...state.categories];
       pillsEl.innerHTML = allCats.map(cat => {
         const active = selectedAdminCategory === cat;
-        return `<button type="button" onclick="setAdminCategory('${escapeHtml(cat)}')" class="px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 transition ${active ? 'aurora-btn' : 'bg-white text-[#645E87] border border-[#E8E5F7]'}">${escapeHtml(cat === 'all' ? 'Semua' : cat)}</button>`;
+        return `<button type="button" onclick="setAdminCategory('${escapeHtml(cat)}')" class="px-3.5 py-1.5 rounded-full text-xs font-medium shrink-0 transition ${active ? 'aurora-btn' : 'bg-white text-[#645E87] border border-[#E8E5F7]'}">${escapeHtml(cat === 'all' ? 'Semua' : cat)}</button>`;
       }).join('');
 
       const list = state.products.filter(p => selectedAdminCategory === 'all' || (p.category || '') === selectedAdminCategory);
       gridEl.innerHTML = list.length ? list.map(prod => {
         const plans = getProductPlans(prod);
-        const planSummary = plans.map(pl => `<div class="text-[11px] text-[#645E87]">• <strong>${escapeHtml(pl.name)}</strong>: ${(pl.durations || []).map(d => `${escapeHtml(d.duration)} (${formatRupiah(d.price)})`).join(', ')}</div>`).join('');
+        const planSummary = plans.map(pl => `<div class="text-[11px] text-[#645E87]">• <strong class="font-semibold">${escapeHtml(pl.name)}</strong>: ${(pl.durations || []).map(d => `${escapeHtml(d.duration)} (${formatRupiah(d.price)})`).join(', ')}</div>`).join('');
         return `
           <div class="aurora-glass rounded-2xl p-4 flex flex-col justify-between space-y-3">
             <div class="space-y-1.5">
               <div class="flex items-center justify-between gap-2">
-                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold badge-sky">${escapeHtml(prod.category || 'Apps')}</span>
-                <button type="button" onclick="copySingleProductPrice('${escapeHtml(prod.id)}')" class="text-[11px] font-bold text-[#868AD7] hover:underline">Salin Harga</button>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-medium badge-sky">${escapeHtml(prod.category || 'Apps')}</span>
+                <button type="button" onclick="copySingleProductPrice('${escapeHtml(prod.id)}')" class="text-[11px] font-medium text-[#868AD7] hover:underline">Salin Harga</button>
               </div>
-              <div class="text-sm sm:text-base font-extrabold text-[#312B52]">${escapeHtml(prod.name)}</div>
+              <div class="text-sm sm:text-base font-semibold text-[#312B52]">${escapeHtml(prod.name)}</div>
               <div class="space-y-1 pt-1">${planSummary}</div>
             </div>
             <div class="flex items-center justify-end gap-2 pt-2 border-t border-[#E8E5F7]">
-              <button type="button" onclick="openProductModal('${escapeHtml(prod.id)}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#FFFDF6] text-[#312B52] border border-[#868AD7]/30">Edit</button>
-              <button type="button" onclick="deleteProduct('${escapeHtml(prod.id)}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-50 text-rose-600 border border-rose-200">Hapus</button>
+              <button type="button" onclick="openProductModal('${escapeHtml(prod.id)}')" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-[#FFFDF6] text-[#312B52] border border-[#868AD7]/30">Edit</button>
+              <button type="button" onclick="deleteProduct('${escapeHtml(prod.id)}')" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-rose-50 text-rose-600 border border-rose-200">Hapus</button>
             </div>
           </div>
         `;
-      }).join('') : `<div class="col-span-full aurora-glass rounded-2xl p-6 text-center text-xs text-[#645E87]">Belum ada aplikasi di katalog. Klik tombol <strong>+ Tambah Aplikasi</strong> di kanan atas untuk mulai mengisi katalog.</div>`;
+      }).join('') : `<div class="col-span-full aurora-glass rounded-2xl p-6 text-center text-xs text-[#645E87]">Belum ada aplikasi di katalog. Klik tombol <strong class="font-semibold">+ Tambah Aplikasi</strong> di kanan atas untuk mulai mengisi katalog.</div>`;
     }
 
     function openCategoryModal() {
       const listHtml = state.categories.length ? state.categories.map((cat, idx) => `
         <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-[#FFFDF6] border border-[#E8E5F7]">
-          <span class="text-xs font-bold text-[#312B52]">${escapeHtml(cat)}</span>
-          <button type="button" onclick="deleteCategory(${idx})" class="text-xs font-bold text-rose-600 hover:underline">Hapus</button>
+          <span class="text-xs font-medium text-[#312B52]">${escapeHtml(cat)}</span>
+          <button type="button" onclick="deleteCategory(${idx})" class="text-xs font-medium text-rose-600 hover:underline">Hapus</button>
         </div>
       `).join('') : `<p class="text-xs text-[#645E87]">Belum ada kategori.</p>`;
 
@@ -2597,7 +2663,7 @@
         <div class="space-y-4">
           <form onsubmit="handleAddCategory(event)" class="flex gap-2">
             <input id="new-category-name" type="text" required placeholder="Nama kategori baru..." class="flex-1 px-3.5 py-2 text-xs sm:text-sm rounded-xl bg-white border border-[#868AD7]/35" />
-            <button type="submit" class="aurora-btn px-4 py-2 rounded-xl text-xs font-bold shrink-0">Tambah</button>
+            <button type="submit" class="aurora-btn px-4 py-2 rounded-xl text-xs font-medium shrink-0">Tambah</button>
           </form>
           <div class="space-y-2">${listHtml}</div>
         </div>
@@ -2632,18 +2698,18 @@
           <div class="grid grid-cols-12 gap-2 items-center dur-row">
             <input type="text" value="${escapeHtml(d.duration || '')}" placeholder="Durasi (cth: 30 Hari)" class="col-span-6 dur-label px-3 py-1.5 text-xs rounded-xl bg-white border border-[#868AD7]/30" />
             <input type="number" min="0" value="${Number(d.price) || 0}" placeholder="Harga jual" class="col-span-4 dur-price px-3 py-1.5 text-xs rounded-xl bg-white border border-[#868AD7]/30" />
-            <button type="button" onclick="removeDurationRow(${pIdx}, ${dIdx})" class="col-span-2 py-1.5 rounded-xl text-xs font-bold bg-rose-50 text-rose-600 border border-rose-200">✕</button>
+            <button type="button" onclick="removeDurationRow(${pIdx}, ${dIdx})" class="col-span-2 py-1.5 rounded-xl text-xs font-medium bg-rose-50 text-rose-600 border border-rose-200">✕</button>
           </div>
         `).join('');
 
         return `
           <div class="p-3.5 rounded-2xl bg-[#FFFDF6] border border-[#E8E5F7] space-y-2.5 plan-block">
             <div class="flex items-center justify-between gap-2">
-              <input type="text" value="${escapeHtml(pl.name || '')}" placeholder="Nama Plan (cth: Sharing 1P2U / Private)" class="flex-1 plan-name px-3 py-1.5 text-xs sm:text-sm font-bold rounded-xl bg-white border border-[#868AD7]/35" />
-              <button type="button" onclick="removePlanBlock(${pIdx})" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-rose-50 text-rose-600 border border-rose-200">Hapus Plan</button>
+              <input type="text" value="${escapeHtml(pl.name || '')}" placeholder="Nama Plan (cth: Sharing 1P2U / Private)" class="flex-1 plan-name px-3 py-1.5 text-xs sm:text-sm font-medium rounded-xl bg-white border border-[#868AD7]/35" />
+              <button type="button" onclick="removePlanBlock(${pIdx})" class="px-2.5 py-1.5 rounded-xl text-xs font-medium bg-rose-50 text-rose-600 border border-rose-200">Hapus Plan</button>
             </div>
             <div class="space-y-2 dur-list">${durRows}</div>
-            <button type="button" onclick="addDurationRow(${pIdx})" class="px-3 py-1 rounded-xl text-xs font-bold bg-white text-[#868AD7] border border-[#868AD7]/35">+ Tambah Durasi</button>
+            <button type="button" onclick="addDurationRow(${pIdx})" class="px-3 py-1 rounded-xl text-xs font-medium bg-white text-[#868AD7] border border-[#868AD7]/35">+ Tambah Durasi</button>
           </div>
         `;
       }).join('');
@@ -2700,21 +2766,21 @@
       openModal(existing ? 'Edit Aplikasi' : 'Tambah Aplikasi Baru', `
         <form onsubmit="handleProductFormSubmit(event, ${existing ? `'${escapeHtml(existing.id)}'` : 'null'})" class="space-y-3.5">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div><label class="block text-xs font-bold text-[#312B52] mb-1">Nama Aplikasi</label><input id="prod-name" type="text" required value="${escapeHtml(existing?.name || '')}" placeholder="Contoh: CapCut Pro" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/35" /></div>
-            <div><label class="block text-xs font-bold text-[#312B52] mb-1">Kategori</label><select id="prod-category" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/35">${catSelectHtml}</select></div>
+            <div><label class="block text-xs font-medium text-[#312B52] mb-1">Nama Aplikasi</label><input id="prod-name" type="text" required value="${escapeHtml(existing?.name || '')}" placeholder="Contoh: CapCut Pro" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/35" /></div>
+            <div><label class="block text-xs font-medium text-[#312B52] mb-1">Kategori</label><select id="prod-category" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/35">${catSelectHtml}</select></div>
           </div>
-          <div><label class="block text-xs font-bold text-[#312B52] mb-1">Deskripsi Aplikasi (Opsional)</label><textarea id="prod-desc" rows="2" class="w-full px-3.5 py-2 text-xs sm:text-sm rounded-xl bg-white border border-[#868AD7]/35">${escapeHtml(existing?.description || '')}</textarea></div>
-          <div><label class="block text-xs font-bold text-[#312B52] mb-1">Syarat &amp; Ketentuan / S&amp;K (1 baris = 1 poin)</label><textarea id="prod-snk" rows="3" class="w-full px-3.5 py-2 text-xs sm:text-sm rounded-xl bg-white border border-[#868AD7]/35">${escapeHtml(existing?.snk || '')}</textarea></div>
+          <div><label class="block text-xs font-medium text-[#312B52] mb-1">Deskripsi Aplikasi (Opsional)</label><textarea id="prod-desc" rows="2" class="w-full px-3.5 py-2 text-xs sm:text-sm rounded-xl bg-white border border-[#868AD7]/35">${escapeHtml(existing?.description || '')}</textarea></div>
+          <div><label class="block text-xs font-medium text-[#312B52] mb-1">Syarat &amp; Ketentuan / S&amp;K (1 baris = 1 poin)</label><textarea id="prod-snk" rows="3" class="w-full px-3.5 py-2 text-xs sm:text-sm rounded-xl bg-white border border-[#868AD7]/35">${escapeHtml(existing?.snk || '')}</textarea></div>
           <div class="space-y-2">
             <div class="flex items-center justify-between">
-              <label class="text-xs font-bold text-[#312B52]">Plan, Durasi &amp; Harga Jual</label>
-              <button type="button" onclick="addPlanBlock()" class="px-3 py-1 rounded-xl text-xs font-bold bg-[#79CFE4]/30 text-[#1D3E4A]">+ Tambah Plan</button>
+              <label class="text-xs font-medium text-[#312B52]">Plan, Durasi &amp; Harga Jual</label>
+              <button type="button" onclick="addPlanBlock()" class="px-3 py-1 rounded-xl text-xs font-medium bg-[#79CFE4]/30 text-[#1D3E4A]">+ Tambah Plan</button>
             </div>
             <div id="prod-plans-container" class="space-y-2.5">${buildPlanBuilderHtml(getProductPlans(existing))}</div>
           </div>
           <div class="flex justify-end gap-2 pt-2">
-            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-white text-[#312B52] border border-[#868AD7]/30">Batal</button>
-            <button type="submit" class="aurora-btn px-5 py-2 rounded-xl text-xs font-bold">Simpan Aplikasi</button>
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-medium bg-white text-[#312B52] border border-[#868AD7]/30">Batal</button>
+            <button type="submit" class="aurora-btn px-5 py-2 rounded-xl text-xs font-medium">Simpan Aplikasi</button>
           </div>
         </form>
       `, 'max-w-xl');
@@ -2784,10 +2850,10 @@
       const existing = editId ? state.suppliers.find(s => s.id === editId) : null;
       openModal(existing ? 'Edit Supplier' : 'Tambah Supplier', `
         <form onsubmit="handleSupplierFormSubmit(event, ${existing ? `'${escapeHtml(existing.id)}'` : 'null'})" class="space-y-3.5">
-          <div><label class="block text-xs font-bold text-[#312B52] mb-1">Nama Supplier</label><input id="sup-name" type="text" required value="${escapeHtml(existing?.name || '')}" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/35" /></div>
-          <div><label class="block text-xs font-bold text-[#312B52] mb-1">Kontak</label><input id="sup-contact" type="text" value="${escapeHtml(existing?.contact || '')}" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/35" /></div>
-          <div><label class="block text-xs font-bold text-[#312B52] mb-1">Catatan</label><input id="sup-note" type="text" value="${escapeHtml(existing?.note || '')}" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/35" /></div>
-          <div class="flex justify-end gap-2 pt-2"><button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-white text-[#312B52] border border-[#868AD7]/30">Batal</button><button type="submit" class="aurora-btn px-5 py-2 rounded-xl text-xs font-bold">Simpan Supplier</button></div>
+          <div><label class="block text-xs font-medium text-[#312B52] mb-1">Nama Supplier</label><input id="sup-name" type="text" required value="${escapeHtml(existing?.name || '')}" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/35" /></div>
+          <div><label class="block text-xs font-medium text-[#312B52] mb-1">Kontak</label><input id="sup-contact" type="text" value="${escapeHtml(existing?.contact || '')}" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/35" /></div>
+          <div><label class="block text-xs font-medium text-[#312B52] mb-1">Catatan</label><input id="sup-note" type="text" value="${escapeHtml(existing?.note || '')}" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/35" /></div>
+          <div class="flex justify-end gap-2 pt-2"><button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-medium bg-white text-[#312B52] border border-[#868AD7]/30">Batal</button><button type="submit" class="aurora-btn px-5 py-2 rounded-xl text-xs font-medium">Simpan Supplier</button></div>
         </form>
       `, 'max-w-md');
     }
@@ -2832,11 +2898,11 @@
       const rows = Object.values(supMap);
       tbody.innerHTML = rows.length ? rows.map(s => `
         <tr class="hover:bg-[#FFFDF6]">
-          <td class="py-3 px-4 font-bold text-[#312B52]">${escapeHtml(s.name)}</td>
+          <td class="py-3 px-4 font-semibold text-[#312B52]">${escapeHtml(s.name)}</td>
           <td class="py-3 px-4 text-xs text-[#645E87]">${escapeHtml([s.contact, s.note].filter(Boolean).join(' • ') || '-')}</td>
-          <td class="py-3 px-4 font-bold">${s.ordersCount}x</td>
-          <td class="py-3 px-4 font-bold text-[#312B52]">${formatRupiah(s.totalCost)}</td>
-          <td class="py-3 px-4 text-right space-x-1">${s.id ? `<button onclick="openSupplierModal('${escapeHtml(s.id)}')" class="px-2.5 py-1 rounded-xl text-xs font-bold bg-white text-[#312B52] border border-[#868AD7]/30">Edit</button><button onclick="deleteSupplier('${escapeHtml(s.id)}')" class="px-2.5 py-1 rounded-xl text-xs font-bold bg-rose-50 text-rose-600 border border-rose-200">Hapus</button>` : `<span class="text-xs text-[#645E87]">Dari Rekap</span>`}</td>
+          <td class="py-3 px-4 font-medium">${s.ordersCount}x</td>
+          <td class="py-3 px-4 font-semibold text-[#312B52]">${formatRupiah(s.totalCost)}</td>
+          <td class="py-3 px-4 text-right space-x-1">${s.id ? `<button onclick="openSupplierModal('${escapeHtml(s.id)}')" class="px-2.5 py-1 rounded-xl text-xs font-medium bg-white text-[#312B52] border border-[#868AD7]/30">Edit</button><button onclick="deleteSupplier('${escapeHtml(s.id)}')" class="px-2.5 py-1 rounded-xl text-xs font-medium bg-rose-50 text-rose-600 border border-rose-200">Hapus</button>` : `<span class="text-xs text-[#645E87]">Dari Rekap</span>`}</td>
         </tr>
       `).join('') : `<tr><td colspan="5" class="py-6 px-4 text-center text-xs text-[#645E87]">Belum ada data supplier.</td></tr>`;
     }
@@ -2871,9 +2937,9 @@
               ${renderTestimonialWatermarkBadge(t)}
             </div>
             <div class="px-1 space-y-1">
-              ${t.appName ? `<div class="text-[11px] font-bold text-[#868AD7] truncate">${escapeHtml(t.appName)}</div>` : ''}
+              ${t.appName ? `<div class="text-[11px] font-medium text-[#868AD7] truncate">${escapeHtml(t.appName)}</div>` : ''}
               ${t.caption ? `<div class="text-xs text-[#312B52] line-clamp-2">${escapeHtml(t.caption)}</div>` : ''}
-              <button type="button" onclick="deleteTestimonial('${escapeHtml(t.id)}')" class="w-full mt-1 py-1 rounded-xl text-xs font-bold bg-rose-50 text-rose-600 border border-rose-200">Hapus</button>
+              <button type="button" onclick="deleteTestimonial('${escapeHtml(t.id)}')" class="w-full mt-1 py-1 rounded-xl text-xs font-medium bg-rose-50 text-rose-600 border border-rose-200">Hapus</button>
             </div>
           </div>
         `).join('') : `<div class="col-span-full aurora-glass rounded-2xl p-5 text-center text-xs text-[#645E87]">Belum ada foto testimoni.</div>`;
@@ -2881,10 +2947,10 @@
       if (revBox) {
         revBox.innerHTML = state.reviews.length ? state.reviews.map(r => `
           <div class="aurora-glass rounded-2xl p-4 space-y-2">
-            <div class="flex items-center justify-between gap-2"><div class="text-xs sm:text-sm font-extrabold text-[#312B52]">${escapeHtml(r.displayName)}</div><span class="text-amber-400 text-xs font-bold">${'★'.repeat(Number(r.rating) || 5)}</span></div>
-            ${r.productName ? `<div class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold badge-lime">${escapeHtml(r.productName)}</div>` : ''}
+            <div class="flex items-center justify-between gap-2"><div class="text-xs sm:text-sm font-semibold text-[#312B52]">${escapeHtml(r.displayName)}</div><span class="text-amber-400 text-xs font-medium">${'★'.repeat(Number(r.rating) || 5)}</span></div>
+            ${r.productName ? `<div class="inline-block px-2 py-0.5 rounded-full text-[10px] font-medium badge-lime">${escapeHtml(r.productName)}</div>` : ''}
             <p class="text-xs sm:text-sm text-[#4D3F6B]">${escapeHtml(r.comment)}</p>
-            <div class="flex justify-end pt-1"><button type="button" onclick="deleteCustomerReview('${escapeHtml(r.id)}')" class="px-2.5 py-1 rounded-xl text-xs font-bold bg-rose-50 text-rose-600 border border-rose-200">Hapus</button></div>
+            <div class="flex justify-end pt-1"><button type="button" onclick="deleteCustomerReview('${escapeHtml(r.id)}')" class="px-2.5 py-1 rounded-xl text-xs font-medium bg-rose-50 text-rose-600 border border-rose-200">Hapus</button></div>
           </div>
         `).join('') : `<div class="col-span-full aurora-glass rounded-2xl p-5 text-center text-xs text-[#645E87]">Belum ada ulasan dari customer.</div>`;
       }
@@ -2900,39 +2966,39 @@
       openModal(existing ? 'Edit Order' : 'Catat Order Baru', `
         <form onsubmit="handleOrderFormSubmit(event, ${existing ? `'${escapeHtml(existing.id)}'` : 'null'})" class="space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div><label class="block text-xs font-bold text-[#312B52] mb-1">Channel</label><select id="ord-channel" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-white border border-[#868AD7]/30">${chanOpts}</select></div>
-            <div><label class="block text-xs font-bold text-[#312B52] mb-1">Nama Customer</label><input id="ord-name" type="text" value="${escapeHtml(existing?.customerName || '')}" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-white border border-[#868AD7]/30" /></div>
+            <div><label class="block text-xs font-medium text-[#312B52] mb-1">Channel</label><select id="ord-channel" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-white border border-[#868AD7]/30">${chanOpts}</select></div>
+            <div><label class="block text-xs font-medium text-[#312B52] mb-1">Nama Customer</label><input id="ord-name" type="text" value="${escapeHtml(existing?.customerName || '')}" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-white border border-[#868AD7]/30" /></div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div><label class="block text-xs font-bold text-[#312B52] mb-1">@Username</label><input id="ord-handle" type="text" value="${escapeHtml(existing?.customerHandle || '')}" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-white border border-[#868AD7]/30" /></div>
-            <div><label class="block text-xs font-bold text-[#312B52] mb-1">No. WhatsApp</label><input id="ord-wa" type="text" value="${escapeHtml(existing?.customerWa || '')}" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-white border border-[#868AD7]/30" /></div>
-            <div><label class="block text-xs font-bold text-[#312B52] mb-1">Email (Opsional)</label><input id="ord-email" type="text" value="${escapeHtml(existing?.customerEmail || '')}" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-white border border-[#868AD7]/30" /></div>
+            <div><label class="block text-xs font-medium text-[#312B52] mb-1">@Username</label><input id="ord-handle" type="text" value="${escapeHtml(existing?.customerHandle || '')}" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-white border border-[#868AD7]/30" /></div>
+            <div><label class="block text-xs font-medium text-[#312B52] mb-1">No. WhatsApp</label><input id="ord-wa" type="text" value="${escapeHtml(existing?.customerWa || '')}" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-white border border-[#868AD7]/30" /></div>
+            <div><label class="block text-xs font-medium text-[#312B52] mb-1">Email (Opsional)</label><input id="ord-email" type="text" value="${escapeHtml(existing?.customerEmail || '')}" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-white border border-[#868AD7]/30" /></div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div><label class="block text-xs font-bold text-[#312B52] mb-1">Pilih dari Katalog</label><select id="ord-product" onchange="syncOrderVariants()" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-white border border-[#868AD7]/30">${prodOpts}</select></div>
-            <div><label class="block text-xs font-bold text-[#312B52] mb-1">Pilih Paket / Durasi</label><select id="ord-variant-select" onchange="applySelectedVariant(true)" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-white border border-[#868AD7]/30"></select></div>
+            <div><label class="block text-xs font-medium text-[#312B52] mb-1">Pilih dari Katalog</label><select id="ord-product" onchange="syncOrderVariants()" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-white border border-[#868AD7]/30">${prodOpts}</select></div>
+            <div><label class="block text-xs font-medium text-[#312B52] mb-1">Pilih Paket / Durasi</label><select id="ord-variant-select" onchange="applySelectedVariant(true)" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-white border border-[#868AD7]/30"></select></div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div><label class="block text-xs font-bold text-[#312B52] mb-1">Nama Aplikasi</label><input id="ord-product-manual" type="text" required value="${escapeHtml(existing?.productName || '')}" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-white border border-[#868AD7]/30" /></div>
-            <div><label class="block text-xs font-bold text-[#312B52] mb-1">Detail Plan &amp; Durasi</label><input id="ord-variant-manual" type="text" required value="${escapeHtml(existing?.variantName || '')}" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-white border border-[#868AD7]/30" /></div>
+            <div><label class="block text-xs font-medium text-[#312B52] mb-1">Nama Aplikasi</label><input id="ord-product-manual" type="text" required value="${escapeHtml(existing?.productName || '')}" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-white border border-[#868AD7]/30" /></div>
+            <div><label class="block text-xs font-medium text-[#312B52] mb-1">Detail Plan &amp; Durasi</label><input id="ord-variant-manual" type="text" required value="${escapeHtml(existing?.variantName || '')}" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-white border border-[#868AD7]/30" /></div>
           </div>
           <div class="grid grid-cols-3 gap-3">
-            <div><label class="block text-xs font-bold text-[#312B52] mb-1">Tgl Order</label><input id="ord-date" type="date" onchange="recalcOrderExpiry()" value="${escapeHtml(existing?.orderDate || SYSTEM_TODAY_STR)}" class="w-full px-2.5 py-2 text-xs rounded-xl bg-white border border-[#868AD7]/30" /></div>
-            <div><label class="block text-xs font-bold text-[#312B52] mb-1">Durasi (Hari)</label><input id="ord-days" type="number" min="1" onchange="recalcOrderExpiry()" value="${Number(existing?.durationDays) || 30}" class="w-full px-2.5 py-2 text-xs rounded-xl bg-white border border-[#868AD7]/30" /></div>
-            <div><label class="block text-xs font-bold text-[#312B52] mb-1">Tgl Expired</label><input id="ord-expiry" type="date" value="${escapeHtml(existing?.expiryDate || addDaysToDateStr(SYSTEM_TODAY_STR, 30))}" class="w-full px-2.5 py-2 text-xs rounded-xl bg-white border border-[#868AD7]/30" /></div>
+            <div><label class="block text-xs font-medium text-[#312B52] mb-1">Tgl Order</label><input id="ord-date" type="date" onchange="recalcOrderExpiry()" value="${escapeHtml(existing?.orderDate || SYSTEM_TODAY_STR)}" class="w-full px-2.5 py-2 text-xs rounded-xl bg-white border border-[#868AD7]/30" /></div>
+            <div><label class="block text-xs font-medium text-[#312B52] mb-1">Durasi (Hari)</label><input id="ord-days" type="number" min="1" onchange="recalcOrderExpiry()" value="${Number(existing?.durationDays) || 30}" class="w-full px-2.5 py-2 text-xs rounded-xl bg-white border border-[#868AD7]/30" /></div>
+            <div><label class="block text-xs font-medium text-[#312B52] mb-1">Tgl Expired</label><input id="ord-expiry" type="date" value="${escapeHtml(existing?.expiryDate || addDaysToDateStr(SYSTEM_TODAY_STR, 30))}" class="w-full px-2.5 py-2 text-xs rounded-xl bg-white border border-[#868AD7]/30" /></div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label class="block text-xs font-bold text-[#312B52] mb-1">Supplier</label>
+              <label class="block text-xs font-medium text-[#312B52] mb-1">Supplier</label>
               <select id="ord-supplier-select" onchange="toggleNewSupplierInput()" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-white border border-[#868AD7]/30">${supOpts}</select>
               <input id="ord-supplier-new" type="text" placeholder="Nama supplier baru..." class="hidden mt-1.5 w-full px-3 py-1.5 text-xs rounded-xl bg-white border border-[#868AD7]/30" />
             </div>
-            <div><label class="block text-xs font-bold text-[#312B52] mb-1">Harga Jual (Rp)</label><input id="ord-sell" type="number" min="0" required value="${Number(existing?.sellPrice) || 0}" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-white border border-[#868AD7]/30" /></div>
-            <div><label class="block text-xs font-bold text-[#312B52] mb-1">Harga Modal (Rp)</label><input id="ord-cost" type="number" min="0" required value="${Number(existing?.costPrice) || 0}" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-white border border-[#868AD7]/30" /></div>
+            <div><label class="block text-xs font-medium text-[#312B52] mb-1">Harga Jual (Rp)</label><input id="ord-sell" type="number" min="0" required value="${Number(existing?.sellPrice) || 0}" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-white border border-[#868AD7]/30" /></div>
+            <div><label class="block text-xs font-medium text-[#312B52] mb-1">Harga Modal (Rp)</label><input id="ord-cost" type="number" min="0" required value="${Number(existing?.costPrice) || 0}" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-white border border-[#868AD7]/30" /></div>
           </div>
           <div class="flex justify-end gap-2 pt-2">
-            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-white text-[#312B52] border border-[#868AD7]/30">Batal</button>
-            <button type="submit" class="aurora-btn px-5 py-2 rounded-xl text-xs font-bold">Simpan Order</button>
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-medium bg-white text-[#312B52] border border-[#868AD7]/30">Batal</button>
+            <button type="submit" class="aurora-btn px-5 py-2 rounded-xl text-xs font-medium">Simpan Order</button>
           </div>
         </form>
       `, 'max-w-xl');
@@ -3219,11 +3285,11 @@
       const rows = state.orders.map(o => ({ order: o, exp: getExpiryInfo(o.expiryDate) })).filter(item => filterVal === 'all' || item.exp.bucket === filterVal).sort((a, b) => a.exp.diff - b.exp.diff);
       tbody.innerHTML = rows.length ? rows.map(({ order, exp }) => `
         <tr class="hover:bg-[#FFFDF6]">
-          <td class="py-3 px-4 font-bold text-[#312B52]">${escapeHtml(getCustomerDisplayName(order))}</td>
+          <td class="py-3 px-4 font-semibold text-[#312B52]">${escapeHtml(getCustomerDisplayName(order))}</td>
           <td class="py-3 px-4 text-xs">${escapeHtml(order.productName)} — ${escapeHtml(order.variantName)}</td>
           <td class="py-3 px-4 text-xs">${formatDateIndo(order.expiryDate)}</td>
-          <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${exp.badgeClass}">${escapeHtml(exp.label)}</span></td>
-          <td class="py-3 px-4 text-right"><button onclick="sendReminderToOrder('${escapeHtml(order.id)}')" class="px-2.5 py-1 rounded-xl text-xs font-bold bg-white text-[#312B52] border border-[#868AD7]/30">Ingatkan</button></td>
+          <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium ${exp.badgeClass}">${escapeHtml(exp.label)}</span></td>
+          <td class="py-3 px-4 text-right"><button onclick="sendReminderToOrder('${escapeHtml(order.id)}')" class="px-2.5 py-1 rounded-xl text-xs font-medium bg-white text-[#312B52] border border-[#868AD7]/30">Ingatkan</button></td>
         </tr>
       `).join('') : `<tr><td colspan="5" class="py-6 px-4 text-center text-xs text-[#645E87]">Tidak ada data langganan.</td></tr>`;
     }
@@ -3247,8 +3313,8 @@
       if (topCards) {
         topCards.innerHTML = list.slice(0, 3).map((c, idx) => `
           <div class="aurora-glass rounded-2xl p-3.5 space-y-1">
-            <div class="text-[11px] font-bold text-[#868AD7]">TOP #${idx + 1} CUSTOMER</div>
-            <div class="text-sm font-extrabold text-[#312B52] truncate">${escapeHtml(c.name)}</div>
+            <div class="text-[11px] font-medium text-[#868AD7]">TOP #${idx + 1} CUSTOMER</div>
+            <div class="text-sm font-semibold text-[#312B52] truncate">${escapeHtml(c.name)}</div>
             <div class="text-xs text-[#645E87]">${c.ordersCount}x order • ${formatRupiah(c.totalSpent)}</div>
           </div>
         `).join('');
@@ -3257,10 +3323,10 @@
         const ch = CHANNEL_META[c.channel] || CHANNEL_META.other;
         return `
           <tr class="hover:bg-[#FFFDF6]">
-            <td class="py-3 px-4 font-bold text-[#312B52]">${escapeHtml(c.name)}</td>
-            <td class="py-3 px-4 text-xs"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${ch.badgeClass} mr-1">${escapeHtml(ch.label)}</span>${escapeHtml(c.contact)}</td>
-            <td class="py-3 px-4 font-bold">${c.ordersCount}x</td>
-            <td class="py-3 px-4 font-bold text-[#312B52]">${formatRupiah(c.totalSpent)}</td>
+            <td class="py-3 px-4 font-semibold text-[#312B52]">${escapeHtml(c.name)}</td>
+            <td class="py-3 px-4 text-xs"><span class="px-2 py-0.5 rounded-full text-[10px] font-medium ${ch.badgeClass} mr-1">${escapeHtml(ch.label)}</span>${escapeHtml(c.contact)}</td>
+            <td class="py-3 px-4 font-medium">${c.ordersCount}x</td>
+            <td class="py-3 px-4 font-semibold text-[#312B52]">${formatRupiah(c.totalSpent)}</td>
             <td class="py-3 px-4 text-right text-xs text-[#645E87]">Aktif</td>
           </tr>
         `;
@@ -3285,16 +3351,16 @@
         return `
           <tr class="hover:bg-[#FFFDF6]">
             <td class="py-3 px-4 text-xs whitespace-nowrap">${formatDateIndo(o.orderDate)}</td>
-            <td class="py-3 px-4 font-bold text-[#312B52]">${escapeHtml(getCustomerDisplayName(o))}</td>
+            <td class="py-3 px-4 font-semibold text-[#312B52]">${escapeHtml(getCustomerDisplayName(o))}</td>
             <td class="py-3 px-4 text-xs">${escapeHtml(o.productName)} — ${escapeHtml(o.variantName)}</td>
             <td class="py-3 px-4 text-xs text-[#645E87]">${escapeHtml(o.supplierName || '-')}</td>
             <td class="py-3 px-4 text-xs whitespace-nowrap">
-              <div class="font-bold text-[#312B52]">${formatRupiah(sell)}</div>
-              <div class="text-[11px] text-[#645E87]">Modal: ${formatRupiah(cost)} • Profit: <span class="font-bold text-emerald-700">${formatRupiah(sell - cost)}</span></div>
+              <div class="font-semibold text-[#312B52]">${formatRupiah(sell)}</div>
+              <div class="text-[11px] text-[#645E87]">Modal: ${formatRupiah(cost)} • Profit: <span class="font-semibold text-emerald-700">${formatRupiah(sell - cost)}</span></div>
             </td>
             <td class="py-3 px-4 text-right space-x-1 whitespace-nowrap">
-              <button onclick="openOrderModal('${escapeHtml(o.id)}')" class="px-2.5 py-1 rounded-xl text-xs font-bold bg-white text-[#312B52] border border-[#868AD7]/30">Edit</button>
-              <button onclick="deleteOrder('${escapeHtml(o.id)}')" class="px-2.5 py-1 rounded-xl text-xs font-bold bg-rose-50 text-rose-600 border border-rose-200">Hapus</button>
+              <button onclick="openOrderModal('${escapeHtml(o.id)}')" class="px-2.5 py-1 rounded-xl text-xs font-medium bg-white text-[#312B52] border border-[#868AD7]/30">Edit</button>
+              <button onclick="deleteOrder('${escapeHtml(o.id)}')" class="px-2.5 py-1 rounded-xl text-xs font-medium bg-rose-50 text-rose-600 border border-rose-200">Hapus</button>
             </td>
           </tr>
         `;
