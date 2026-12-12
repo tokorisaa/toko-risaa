@@ -279,6 +279,10 @@
     <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-6 sm:pt-8 space-y-8">
       <!-- Hero Banner -->
       <section class="aurora-glass rounded-3xl p-6 sm:p-8 border-t-4 border-t-[#FF92B8] relative overflow-hidden">
+        <div id="hero-banner-wrap" class="hidden mb-6 rounded-2xl overflow-hidden border border-[#E8E5F7] bg-[#FFFDF6]">
+          <img id="hero-banner-img" alt="Banner Toko Risaa" onerror="document.getElementById('hero-banner-wrap').classList.add('hidden')" class="w-full max-h-56 sm:max-h-72 object-cover" />
+        </div>
+
         <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
           <div class="max-w-xl space-y-4">
             <span id="hero-badge-text" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-medium badge-lime cute-sticker-pill">
@@ -319,7 +323,7 @@
 
           <div class="relative shrink-0 w-full max-w-[270px] pt-3">
             <div class="washi-tape w-24 h-5 rounded-sm mx-auto -mb-2.5 relative z-20 opacity-95"></div>
-            <div class="swing-tag absolute -top-1 -right-2 z-20 px-3 py-1 rounded-full bg-[#FF92B8] text-[#312B52] border-2 border-[#312B52] text-xs font-semibold shadow-xs">
+            <div class="swing-tag absolute -top-1 -right-2 z-20 px-3 py-1 rounded-full bg-[#FF92B8] text-[#312B52] border-2 border-[#312B52] text-xs font-semibold shadow-sm">
               OPEN ✿
             </div>
             <div onclick="tapCuteNote(event)" class="sticky-note-card rounded-2xl p-5 cursor-pointer select-none rotate-[1.5deg]">
@@ -435,7 +439,6 @@
         <div class="text-xs text-[#645E87] text-center sm:text-left">
           © <span id="footer-year">2026</span> <strong class="font-semibold text-[#312B52]">Toko Risaa</strong>. Seluruh hak cipta dilindungi.
         </div>
-        <div id="customer-footer-socials" class="flex flex-wrap items-center justify-center gap-2"></div>
         <button onclick="requestAdminAccess()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-[#645E87] hover:text-[#312B52] bg-white hover:bg-[#FFFDF6] border border-[#868AD7]/30 transition">
           <i data-lucide="lock" class="w-3.5 h-3.5"></i>
           <span>Admin</span>
@@ -549,7 +552,7 @@
         </button>
         <div class="grid grid-cols-2 gap-1.5">
           <button onclick="saveStoreDataBackup()" class="flex items-center justify-center gap-1 px-2 py-2 rounded-xl text-[11px] font-medium bg-[#79CFE4]/25 hover:bg-[#79CFE4]/40 text-[#1D3E4A] border border-[#79CFE4]/50">
-            <i data-lucide="download" class="w-3.5 h-3.5"></i><span>Simpan CSV</span>
+            <i data-lucide="download" class="w-3.5 h-3.5"></i><span>Backup JSON</span>
           </button>
           <button onclick="triggerRestoreStoreData()" class="flex items-center justify-center gap-1 px-2 py-2 rounded-xl text-[11px] font-medium bg-[#CACE6F]/25 hover:bg-[#CACE6F]/40 text-[#312B52] border border-[#CACE6F]/50">
             <i data-lucide="upload" class="w-3.5 h-3.5"></i><span>Muat Data</span>
@@ -857,7 +860,7 @@
           </div>
 
           <div class="aurora-glass rounded-2xl p-5 space-y-4">
-            <h2 class="text-sm font-semibold text-[#312B52]">Media Sosial Footer (Opsional)</h2>
+            <h2 class="text-sm font-semibold text-[#312B52]">Media Sosial (Opsional)</h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-xs font-medium text-[#312B52] mb-1">Instagram (username atau URL)</label>
@@ -991,7 +994,7 @@
 
   <div id="toast-container" class="fixed bottom-20 md:bottom-5 right-4 z-50 space-y-2 pointer-events-none"></div>
 
-  <script>
+<script>
     // =========================================================================
     // KONFIGURASI FIREBASE REALTIME DATABASE
     // =========================================================================
@@ -1331,6 +1334,10 @@
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
+    }
+
+    function escapeJsAttr(str) {
+      return escapeHtml(String(str ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'"));
     }
 
     function normalizeWaNumber(raw) {
@@ -1707,9 +1714,9 @@
               <div class="text-xs font-medium text-[#868AD7] mt-0.5">${formatRupiah((Number(item.price) || 0) * qty)}</div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" onclick="updateCartQty('${escapeHtml(item.key)}', -1)" class="w-7 h-7 rounded-lg bg-white border border-[#868AD7]/35 font-medium text-xs text-[#312B52]">−</button>
+              <button type="button" onclick="updateCartQty('${escapeJsAttr(item.key)}', -1)" class="w-7 h-7 rounded-lg bg-white border border-[#868AD7]/35 font-medium text-xs text-[#312B52]">−</button>
               <span class="w-5 text-center text-xs font-semibold text-[#312B52]">${qty}</span>
-              <button type="button" onclick="updateCartQty('${escapeHtml(item.key)}', 1)" class="w-7 h-7 rounded-lg bg-white border border-[#868AD7]/35 font-medium text-xs text-[#312B52]">+</button>
+              <button type="button" onclick="updateCartQty('${escapeJsAttr(item.key)}', 1)" class="w-7 h-7 rounded-lg bg-white border border-[#868AD7]/35 font-medium text-xs text-[#312B52]">+</button>
             </div>
           </div>
         `;
@@ -1895,10 +1902,24 @@
       const titleEl = document.getElementById('hero-title-text');
       const descEl = document.getElementById('hero-desc-text');
       const yearEl = document.getElementById('footer-year');
+      const bannerWrap = document.getElementById('hero-banner-wrap');
+      const bannerImg = document.getElementById('hero-banner-img');
+
       if (badgeEl) badgeEl.textContent = state.settings.heroBadge || DEFAULT_SETTINGS.heroBadge;
       if (titleEl) titleEl.textContent = state.settings.heroTitle || DEFAULT_SETTINGS.heroTitle;
       if (descEl) descEl.textContent = state.settings.heroDesc || DEFAULT_SETTINGS.heroDesc;
       if (yearEl) yearEl.textContent = String(_todayDateObj.getFullYear());
+
+      const heroImgUrl = String(state.settings.heroImage || '').trim();
+      if (bannerWrap && bannerImg) {
+        if (heroImgUrl) {
+          if (bannerImg.getAttribute('src') !== heroImgUrl) bannerImg.setAttribute('src', heroImgUrl);
+          bannerWrap.classList.remove('hidden');
+        } else {
+          bannerImg.removeAttribute('src');
+          bannerWrap.classList.add('hidden');
+        }
+      }
 
       const faqListEl = document.getElementById('cust-faq-list');
       if (faqListEl) {
@@ -1915,17 +1936,6 @@
             </div>
           `;
         }).join('');
-      }
-
-      const footerSoc = document.getElementById('customer-footer-socials');
-      if (footerSoc) {
-        const items = [
-          { key: 'ig', label: 'Instagram', val: state.settings.socialIg },
-          { key: 'x', label: 'X', val: state.settings.socialX },
-          { key: 'tele', label: 'Telegram', val: state.settings.socialTele },
-          { key: 'tiktok', label: 'TikTok', val: state.settings.socialTiktok }
-        ].filter(x => String(x.val || '').trim());
-        footerSoc.innerHTML = items.map(x => `<button type="button" onclick="openSocialLink('${x.key}')" class="px-3 py-1 rounded-full text-xs font-medium bg-white text-[#312B52] border border-[#868AD7]/30 hover:bg-[#F8DC62]/40 transition">${escapeHtml(x.label)}</button>`).join('');
       }
     }
 
@@ -1950,7 +1960,7 @@
       const allCats = ['all', ...state.categories];
       pillsEl.innerHTML = allCats.map(cat => {
         const active = selectedCustomerCategory === cat;
-        return `<button type="button" onclick="setCustomerCategory('${escapeHtml(cat)}')" class="px-3.5 py-1.5 rounded-full text-xs font-medium shrink-0 transition ${active ? 'aurora-btn' : 'bg-white text-[#645E87] border border-[#E8E5F7] hover:text-[#312B52]'}">${escapeHtml(cat === 'all' ? 'Semua' : cat)}</button>`;
+        return `<button type="button" onclick="setCustomerCategory('${escapeJsAttr(cat)}')" class="px-3.5 py-1.5 rounded-full text-xs font-medium shrink-0 transition ${active ? 'aurora-btn' : 'bg-white text-[#645E87] border border-[#E8E5F7] hover:text-[#312B52]'}">${escapeHtml(cat === 'all' ? 'Semua' : cat)}</button>`;
       }).join('');
 
       const q = String(document.getElementById('cust-search-input')?.value || '').trim().toLowerCase();
@@ -1969,7 +1979,7 @@
         const avgRating = prodReviews.length ? (prodReviews.reduce((s, r) => s + (Number(r.rating) || 5), 0) / prodReviews.length).toFixed(1) : '5.0';
 
         return `
-          <div onclick="openProductDetailModal('${escapeHtml(prod.id)}')" class="boutique-card rounded-3xl p-3.5 sm:p-4 border-t-4 ${acc.border} cursor-pointer flex flex-col justify-between space-y-3">
+          <div onclick="openProductDetailModal('${escapeJsAttr(prod.id)}')" class="boutique-card rounded-3xl p-3.5 sm:p-4 border-t-4 ${acc.border} cursor-pointer flex flex-col justify-between space-y-3">
             <div class="space-y-1.5">
               <div class="flex items-center justify-between gap-1.5">
                 <span class="px-2.5 py-0.5 rounded-full text-[10px] font-medium ${acc.badge} truncate">${escapeHtml(prod.category || 'Apps')}</span>
@@ -1993,7 +2003,7 @@
 
       const plansHtml = plans.length ? plans.map((pl, pIdx) => {
         const durList = (pl.durations || []).map((d, dIdx) => `
-          <button type="button" id="dur-btn-${pIdx}-${dIdx}" onclick="selectPlanDuration('${escapeHtml(prod.id)}', ${pIdx}, ${dIdx})" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFDF6] hover:bg-[#F8DC62]/35 border border-[#E8E5F7] flex items-center justify-between gap-2 text-left transition">
+          <button type="button" id="dur-btn-${pIdx}-${dIdx}" onclick="selectPlanDuration('${escapeJsAttr(prod.id)}', ${pIdx}, ${dIdx})" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFDF6] hover:bg-[#F8DC62]/35 border border-[#E8E5F7] flex items-center justify-between gap-2 text-left transition">
             <span class="text-xs sm:text-sm font-medium text-[#312B52]">${escapeHtml(d.duration || '-')}</span>
             <span class="text-xs sm:text-sm font-semibold text-[#868AD7]">${formatRupiah(d.price)}</span>
           </button>
@@ -2109,7 +2119,7 @@
       if (!prod) return;
 
       openModal('Form Order Toko Risaa', `
-        <form onsubmit="handleCustomerOrderSubmit(event, '${escapeHtml(productId)}', ${planIndex}, ${durationIndex})" class="space-y-3.5">
+        <form onsubmit="handleCustomerOrderSubmit(event, '${escapeJsAttr(productId)}', ${planIndex}, ${durationIndex})" class="space-y-3.5">
           <div class="p-3.5 rounded-2xl bg-[#FFFDF6] border border-[#E8E5F7] space-y-1">
             <div class="text-sm font-semibold text-[#312B52]">${escapeHtml(prod.name)}</div>
             <div class="text-xs text-[#645E87]">${escapeHtml(plan.name)} • ${escapeHtml(dur.duration || '-')}</div>
@@ -2195,7 +2205,7 @@
           ? 'grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3'
           : 'grid grid-cols-2 sm:grid-cols-3 gap-2.5';
         testiGrid.innerHTML = state.testimonials.length ? state.testimonials.map(t => `
-          <div onclick="openTestimonialLightbox('${escapeHtml(t.id)}')" class="boutique-card rounded-2xl p-1.5 cursor-pointer space-y-1.5">
+          <div onclick="openTestimonialLightbox('${escapeJsAttr(t.id)}')" class="boutique-card rounded-2xl p-1.5 cursor-pointer space-y-1.5">
             <div class="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-[#FFFDF6] border border-[#E8E5F7]">
               <img src="${escapeHtml(t.imageUrl)}" alt="${escapeHtml(t.caption || 'Testimoni')}" onerror="this.onerror=null;this.src='https://placehold.co/400x500/FFFDF6/312B52?text=Testimoni'" class="w-full h-full object-cover" />
               ${renderTestimonialWatermarkBadge(t)}
@@ -2270,7 +2280,7 @@
         const imgH = Math.round(42 * scaleFactor);
         const txtSize = Math.round(10 * scaleFactor);
         const itemHtml = wmType === 'image'
-          ? `<img src="${escapeHtml(wmImg)}" alt="Watermark" onerror="this.onerror=null;this.style.display='none'" style="width:${imgW}px;max-height:${imgH}px;" class="object-contain select-none drop-shadow-xs" />`
+          ? `<img src="${escapeHtml(wmImg)}" alt="Watermark" onerror="this.onerror=null;this.style.display='none'" style="width:${imgW}px;max-height:${imgH}px;" class="object-contain select-none drop-shadow-sm" />`
           : `<span style="font-size:${txtSize}px;" class="px-2 py-0.5 rounded-full bg-[#312B52]/75 text-white font-semibold tracking-wide border border-white/40 whitespace-nowrap select-none">${escapeHtml(wmText)}</span>`;
         const cells = Array.from({ length: 9 }, () => `<div class="flex items-center justify-center">${itemHtml}</div>`).join('');
         return `
@@ -2625,7 +2635,7 @@
       const allCats = ['all', ...state.categories];
       pillsEl.innerHTML = allCats.map(cat => {
         const active = selectedAdminCategory === cat;
-        return `<button type="button" onclick="setAdminCategory('${escapeHtml(cat)}')" class="px-3.5 py-1.5 rounded-full text-xs font-medium shrink-0 transition ${active ? 'aurora-btn' : 'bg-white text-[#645E87] border border-[#E8E5F7]'}">${escapeHtml(cat === 'all' ? 'Semua' : cat)}</button>`;
+        return `<button type="button" onclick="setAdminCategory('${escapeJsAttr(cat)}')" class="px-3.5 py-1.5 rounded-full text-xs font-medium shrink-0 transition ${active ? 'aurora-btn' : 'bg-white text-[#645E87] border border-[#E8E5F7]'}">${escapeHtml(cat === 'all' ? 'Semua' : cat)}</button>`;
       }).join('');
 
       const list = state.products.filter(p => selectedAdminCategory === 'all' || (p.category || '') === selectedAdminCategory);
@@ -2637,14 +2647,14 @@
             <div class="space-y-1.5">
               <div class="flex items-center justify-between gap-2">
                 <span class="px-2.5 py-0.5 rounded-full text-[10px] font-medium badge-sky">${escapeHtml(prod.category || 'Apps')}</span>
-                <button type="button" onclick="copySingleProductPrice('${escapeHtml(prod.id)}')" class="text-[11px] font-medium text-[#868AD7] hover:underline">Salin Harga</button>
+                <button type="button" onclick="copySingleProductPrice('${escapeJsAttr(prod.id)}')" class="text-[11px] font-medium text-[#868AD7] hover:underline">Salin Harga</button>
               </div>
               <div class="text-sm sm:text-base font-semibold text-[#312B52]">${escapeHtml(prod.name)}</div>
               <div class="space-y-1 pt-1">${planSummary}</div>
             </div>
             <div class="flex items-center justify-end gap-2 pt-2 border-t border-[#E8E5F7]">
-              <button type="button" onclick="openProductModal('${escapeHtml(prod.id)}')" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-[#FFFDF6] text-[#312B52] border border-[#868AD7]/30">Edit</button>
-              <button type="button" onclick="deleteProduct('${escapeHtml(prod.id)}')" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-rose-50 text-rose-600 border border-rose-200">Hapus</button>
+              <button type="button" onclick="openProductModal('${escapeJsAttr(prod.id)}')" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-[#FFFDF6] text-[#312B52] border border-[#868AD7]/30">Edit</button>
+              <button type="button" onclick="deleteProduct('${escapeJsAttr(prod.id)}')" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-rose-50 text-rose-600 border border-rose-200">Hapus</button>
             </div>
           </div>
         `;
@@ -2764,7 +2774,7 @@
       const catSelectHtml = catOptions.map(c => `<option value="${escapeHtml(c)}" ${(existing?.category || catOptions[0] || 'Other App') === c ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('');
 
       openModal(existing ? 'Edit Aplikasi' : 'Tambah Aplikasi Baru', `
-        <form onsubmit="handleProductFormSubmit(event, ${existing ? `'${escapeHtml(existing.id)}'` : 'null'})" class="space-y-3.5">
+        <form onsubmit="handleProductFormSubmit(event, ${existing ? `'${escapeJsAttr(existing.id)}'` : 'null'})" class="space-y-3.5">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div><label class="block text-xs font-medium text-[#312B52] mb-1">Nama Aplikasi</label><input id="prod-name" type="text" required value="${escapeHtml(existing?.name || '')}" placeholder="Contoh: CapCut Pro" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/35" /></div>
             <div><label class="block text-xs font-medium text-[#312B52] mb-1">Kategori</label><select id="prod-category" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/35">${catSelectHtml}</select></div>
@@ -2824,7 +2834,7 @@
       const headerLines = [
         `[🗒️] *${prod.name} — ${STORE_NAME}*`,
         '',
-        `Deskripi: ${descText}`,
+        `Deskripsi: ${descText}`,
         '',
         `SNK : ${snkText}`
       ];
@@ -2849,7 +2859,7 @@
     function openSupplierModal(editId = null) {
       const existing = editId ? state.suppliers.find(s => s.id === editId) : null;
       openModal(existing ? 'Edit Supplier' : 'Tambah Supplier', `
-        <form onsubmit="handleSupplierFormSubmit(event, ${existing ? `'${escapeHtml(existing.id)}'` : 'null'})" class="space-y-3.5">
+        <form onsubmit="handleSupplierFormSubmit(event, ${existing ? `'${escapeJsAttr(existing.id)}'` : 'null'})" class="space-y-3.5">
           <div><label class="block text-xs font-medium text-[#312B52] mb-1">Nama Supplier</label><input id="sup-name" type="text" required value="${escapeHtml(existing?.name || '')}" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/35" /></div>
           <div><label class="block text-xs font-medium text-[#312B52] mb-1">Kontak</label><input id="sup-contact" type="text" value="${escapeHtml(existing?.contact || '')}" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/35" /></div>
           <div><label class="block text-xs font-medium text-[#312B52] mb-1">Catatan</label><input id="sup-note" type="text" value="${escapeHtml(existing?.note || '')}" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/35" /></div>
@@ -2902,7 +2912,7 @@
           <td class="py-3 px-4 text-xs text-[#645E87]">${escapeHtml([s.contact, s.note].filter(Boolean).join(' • ') || '-')}</td>
           <td class="py-3 px-4 font-medium">${s.ordersCount}x</td>
           <td class="py-3 px-4 font-semibold text-[#312B52]">${formatRupiah(s.totalCost)}</td>
-          <td class="py-3 px-4 text-right space-x-1">${s.id ? `<button onclick="openSupplierModal('${escapeHtml(s.id)}')" class="px-2.5 py-1 rounded-xl text-xs font-medium bg-white text-[#312B52] border border-[#868AD7]/30">Edit</button><button onclick="deleteSupplier('${escapeHtml(s.id)}')" class="px-2.5 py-1 rounded-xl text-xs font-medium bg-rose-50 text-rose-600 border border-rose-200">Hapus</button>` : `<span class="text-xs text-[#645E87]">Dari Rekap</span>`}</td>
+          <td class="py-3 px-4 text-right space-x-1">${s.id ? `<button onclick="openSupplierModal('${escapeJsAttr(s.id)}')" class="px-2.5 py-1 rounded-xl text-xs font-medium bg-white text-[#312B52] border border-[#868AD7]/30">Edit</button><button onclick="deleteSupplier('${escapeJsAttr(s.id)}')" class="px-2.5 py-1 rounded-xl text-xs font-medium bg-rose-50 text-rose-600 border border-rose-200">Hapus</button>` : `<span class="text-xs text-[#645E87]">Dari Rekap</span>`}</td>
         </tr>
       `).join('') : `<tr><td colspan="5" class="py-6 px-4 text-center text-xs text-[#645E87]">Belum ada data supplier.</td></tr>`;
     }
@@ -2939,7 +2949,7 @@
             <div class="px-1 space-y-1">
               ${t.appName ? `<div class="text-[11px] font-medium text-[#868AD7] truncate">${escapeHtml(t.appName)}</div>` : ''}
               ${t.caption ? `<div class="text-xs text-[#312B52] line-clamp-2">${escapeHtml(t.caption)}</div>` : ''}
-              <button type="button" onclick="deleteTestimonial('${escapeHtml(t.id)}')" class="w-full mt-1 py-1 rounded-xl text-xs font-medium bg-rose-50 text-rose-600 border border-rose-200">Hapus</button>
+              <button type="button" onclick="deleteTestimonial('${escapeJsAttr(t.id)}')" class="w-full mt-1 py-1 rounded-xl text-xs font-medium bg-rose-50 text-rose-600 border border-rose-200">Hapus</button>
             </div>
           </div>
         `).join('') : `<div class="col-span-full aurora-glass rounded-2xl p-5 text-center text-xs text-[#645E87]">Belum ada foto testimoni.</div>`;
@@ -2950,7 +2960,7 @@
             <div class="flex items-center justify-between gap-2"><div class="text-xs sm:text-sm font-semibold text-[#312B52]">${escapeHtml(r.displayName)}</div><span class="text-amber-400 text-xs font-medium">${'★'.repeat(Number(r.rating) || 5)}</span></div>
             ${r.productName ? `<div class="inline-block px-2 py-0.5 rounded-full text-[10px] font-medium badge-lime">${escapeHtml(r.productName)}</div>` : ''}
             <p class="text-xs sm:text-sm text-[#4D3F6B]">${escapeHtml(r.comment)}</p>
-            <div class="flex justify-end pt-1"><button type="button" onclick="deleteCustomerReview('${escapeHtml(r.id)}')" class="px-2.5 py-1 rounded-xl text-xs font-medium bg-rose-50 text-rose-600 border border-rose-200">Hapus</button></div>
+            <div class="flex justify-end pt-1"><button type="button" onclick="deleteCustomerReview('${escapeJsAttr(r.id)}')" class="px-2.5 py-1 rounded-xl text-xs font-medium bg-rose-50 text-rose-600 border border-rose-200">Hapus</button></div>
           </div>
         `).join('') : `<div class="col-span-full aurora-glass rounded-2xl p-5 text-center text-xs text-[#645E87]">Belum ada ulasan dari customer.</div>`;
       }
@@ -2964,7 +2974,7 @@
       const chanOpts = Object.entries(CHANNEL_META).map(([k, v]) => `<option value="${k}" ${(existing?.channel || 'whatsapp') === k ? 'selected' : ''}>${escapeHtml(v.label)}</option>`).join('');
 
       openModal(existing ? 'Edit Order' : 'Catat Order Baru', `
-        <form onsubmit="handleOrderFormSubmit(event, ${existing ? `'${escapeHtml(existing.id)}'` : 'null'})" class="space-y-3">
+        <form onsubmit="handleOrderFormSubmit(event, ${existing ? `'${escapeJsAttr(existing.id)}'` : 'null'})" class="space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div><label class="block text-xs font-medium text-[#312B52] mb-1">Channel</label><select id="ord-channel" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-white border border-[#868AD7]/30">${chanOpts}</select></div>
             <div><label class="block text-xs font-medium text-[#312B52] mb-1">Nama Customer</label><input id="ord-name" type="text" value="${escapeHtml(existing?.customerName || '')}" class="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-white border border-[#868AD7]/30" /></div>
@@ -3100,7 +3110,7 @@
         const cost = Number(o.costPrice) || 0;
         return [o.orderDate || '', getCustomerDisplayName(o), o.productName || '', o.variantName || '', o.supplierName || '', sell, cost, sell - cost, o.expiryDate || ''].map(v => `"${String(v).replace(/"/g, '""')}"`).join(',');
       })];
-      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -3171,39 +3181,27 @@
     }
 
     function saveStoreDataBackup() {
-      const escCsv = val => `"${String(val ?? '').replace(/"/g, '""')}"`;
-      const rows = [
-        ['BAGIAN', 'KOLOM_1', 'KOLOM_2', 'KOLOM_3', 'KOLOM_4', 'KOLOM_5', 'KOLOM_6', 'KOLOM_7', 'KOLOM_8']
-      ];
-      state.orders.forEach(o => {
-        const sell = Number(o.sellPrice) || 0;
-        const cost = Number(o.costPrice) || 0;
-        rows.push(['PENJUALAN', o.orderDate || '', getCustomerDisplayName(o), o.productName || '', o.variantName || '', o.supplierName || '', sell, cost, sell - cost]);
-      });
-      state.products.forEach(p => {
-        getFlattenedProductOptions(p).forEach(opt => {
-          rows.push(['KATALOG', p.category || '', p.name || '', opt.planName || '', opt.duration || '', opt.price || 0, p.description || '', p.snk || '', '']);
-        });
-      });
-      state.suppliers.forEach(s => {
-        rows.push(['SUPPLIER', s.name || '', s.contact || '', s.note || '', '', '', '', '', '']);
-      });
-      state.reviews.forEach(r => {
-        rows.push(['ULASAN', r.date || '', r.displayName || '', r.productName || '', r.rating || 5, r.comment || '', '', '', '']);
-      });
-      state.testimonials.forEach(t => {
-        rows.push(['TESTIMONI_FOTO', t.date || '', t.appName || '', t.caption || '', t.imageUrl || '', '', '', '', '']);
-      });
-
-      const csvContent = '\uFEFF' + rows.map(r => r.map(escCsv).join(',')).join('\n');
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const backupObj = {
+        app: STORE_NAME,
+        exportedAt: new Date().toISOString(),
+        data: {
+          categories: state.categories,
+          products: state.products,
+          suppliers: state.suppliers,
+          orders: state.orders,
+          settings: state.settings,
+          reviews: state.reviews,
+          testimonials: state.testimonials
+        }
+      };
+      const blob = new Blob([JSON.stringify(backupObj, null, 2)], { type: 'application/json;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `data-toko-risaa-${SYSTEM_TODAY_STR}.csv`;
+      a.download = `backup-toko-risaa-${SYSTEM_TODAY_STR}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('File CSV spreadsheet berhasil diunduh!');
+      showToast('File backup .json berhasil diunduh!');
     }
 
     function triggerRestoreStoreData() {
@@ -3218,7 +3216,7 @@
       const file = event?.target?.files?.[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
+      reader.onload = async () => {
         try {
           const parsed = JSON.parse(String(reader.result || '{}'));
           const data = parsed.data || parsed;
@@ -3229,9 +3227,11 @@
           if (Array.isArray(data.reviews)) state.reviews = data.reviews;
           if (Array.isArray(data.testimonials)) state.testimonials = data.testimonials;
           if (data.settings && typeof data.settings === 'object') state.settings = { ...DEFAULT_SETTINGS, ...data.settings };
-          saveState();
+
+          saveLocalCacheOnly();
+          await uploadLocalDataToFirebase();
           refreshAllViews();
-          showToast('Data cadangan berhasil dimuat!');
+          showToast('Data cadangan berhasil dimuat & disinkronkan ke Firebase!');
         } catch (_) {
           showToast('File tidak valid. Gunakan file cadangan .json.');
         }
@@ -3289,7 +3289,7 @@
           <td class="py-3 px-4 text-xs">${escapeHtml(order.productName)} — ${escapeHtml(order.variantName)}</td>
           <td class="py-3 px-4 text-xs">${formatDateIndo(order.expiryDate)}</td>
           <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium ${exp.badgeClass}">${escapeHtml(exp.label)}</span></td>
-          <td class="py-3 px-4 text-right"><button onclick="sendReminderToOrder('${escapeHtml(order.id)}')" class="px-2.5 py-1 rounded-xl text-xs font-medium bg-white text-[#312B52] border border-[#868AD7]/30">Ingatkan</button></td>
+          <td class="py-3 px-4 text-right"><button onclick="sendReminderToOrder('${escapeJsAttr(order.id)}')" class="px-2.5 py-1 rounded-xl text-xs font-medium bg-white text-[#312B52] border border-[#868AD7]/30">Ingatkan</button></td>
         </tr>
       `).join('') : `<tr><td colspan="5" class="py-6 px-4 text-center text-xs text-[#645E87]">Tidak ada data langganan.</td></tr>`;
     }
@@ -3359,8 +3359,8 @@
               <div class="text-[11px] text-[#645E87]">Modal: ${formatRupiah(cost)} • Profit: <span class="font-semibold text-emerald-700">${formatRupiah(sell - cost)}</span></div>
             </td>
             <td class="py-3 px-4 text-right space-x-1 whitespace-nowrap">
-              <button onclick="openOrderModal('${escapeHtml(o.id)}')" class="px-2.5 py-1 rounded-xl text-xs font-medium bg-white text-[#312B52] border border-[#868AD7]/30">Edit</button>
-              <button onclick="deleteOrder('${escapeHtml(o.id)}')" class="px-2.5 py-1 rounded-xl text-xs font-medium bg-rose-50 text-rose-600 border border-rose-200">Hapus</button>
+              <button onclick="openOrderModal('${escapeJsAttr(o.id)}')" class="px-2.5 py-1 rounded-xl text-xs font-medium bg-white text-[#312B52] border border-[#868AD7]/30">Edit</button>
+              <button onclick="deleteOrder('${escapeJsAttr(o.id)}')" class="px-2.5 py-1 rounded-xl text-xs font-medium bg-rose-50 text-rose-600 border border-rose-200">Hapus</button>
             </td>
           </tr>
         `;
