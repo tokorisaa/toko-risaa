@@ -2129,8 +2129,20 @@ function switchCustomerTab(tab) {
       const chev = document.getElementById(`plan-chevron-${planIndex}`);
       if (!box) return;
       const opening = box.classList.contains('hidden');
-      box.classList.toggle('hidden', !opening);
-      if (chev) chev.style.transform = opening ? 'rotate(180deg)' : '';
+
+      // Tutup semua plan lain terlebih dahulu
+      document.querySelectorAll('[id^="plan-durations-"]').forEach(el => {
+        el.classList.add('hidden');
+      });
+      document.querySelectorAll('[id^="plan-chevron-"]').forEach(icon => {
+        icon.style.transform = '';
+      });
+
+      // Buka plan yang diklik jika sebelumnya tertutup
+      if (opening) {
+        box.classList.remove('hidden');
+        if (chev) chev.style.transform = 'rotate(180deg)';
+      }
     }
 
     function selectPlanDuration(productId, planIndex, durationIndex) {
