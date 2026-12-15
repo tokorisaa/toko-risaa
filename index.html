@@ -397,11 +397,12 @@
           </div>
           <div class="relative w-full sm:w-72">
             <i data-lucide="search" class="w-4 h-4 text-[#868AD7] absolute left-4 top-1/2 -translate-y-1/2"></i>
-            <input id="cust-search-input" type="text" oninput="renderCustomerCatalog()" placeholder="Cari aplikasi favoritmu..." class="w-full pl-10 pr-4 py-2.5 text-sm rounded-full bg-white border border-[#868AD7]/35 focus:outline-none focus:ring-2 focus:ring-[#79CFE4]" />
+            <input id="cust-search-input" type="text" oninput="handleCustomerSearchInput()" placeholder="Cari aplikasi favoritmu..." class="w-full pl-10 pr-4 py-2.5 text-sm rounded-full bg-white border border-[#868AD7]/35 focus:outline-none focus:ring-2 focus:ring-[#79CFE4]" />
           </div>
         </div>
         <div id="cust-category-pills" class="flex items-center gap-2 overflow-x-auto pb-1 custom-scroll"></div>
         <div id="cust-catalog-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5"></div>
+        <div id="cust-catalog-pagination" class="flex flex-wrap items-center justify-center gap-2 pt-2"></div>
       </section>
 
       <!-- TAB 2: CEK MASA AKTIF -->
@@ -627,6 +628,19 @@
           </div>
         </div>
 
+        <!-- SEARCH CEPAT DASHBOARD ADMIN -->
+        <div class="aurora-glass rounded-2xl p-4 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
+            <div class="relative flex-1">
+              <i data-lucide="search" class="w-4 h-4 text-[#868AD7] absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="dashboard-search-input" type="text" oninput="renderDashboardSearchResults()" placeholder="Cari cepat customer, @username, WA, email, aplikasi, atau supplier..." class="w-full pl-10 pr-9 py-2.5 text-xs sm:text-sm rounded-xl bg-[#FFFDF6] border border-[#868AD7]/35 focus:outline-none focus:ring-2 focus:ring-[#79CFE4]" />
+              <button id="dashboard-search-clear" type="button" onclick="clearDashboardSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[#645E87] hover:text-[#312B52]">✕</button>
+            </div>
+            <span class="text-[11px] text-[#645E87] shrink-0">Pencarian Cepat Order &amp; Katalog</span>
+          </div>
+          <div id="dashboard-search-results" class="hidden space-y-2 max-h-72 overflow-y-auto custom-scroll"></div>
+        </div>
+
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <div class="aurora-glass rounded-2xl p-4">
             <div class="text-xs font-medium text-[#645E87]">Total Omzet</div>
@@ -769,7 +783,7 @@
         </div>
       </section>
 
-      <!-- 5. KATALOG APLIKASI -->
+      <!-- 5. KATALOG APLIKASI (DENGAN SEARCH) -->
       <section id="admin-panel-catalog" class="hidden space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
@@ -786,7 +800,15 @@
             </button>
           </div>
         </div>
-        <div id="admin-category-pills" class="flex items-center gap-2 overflow-x-auto pb-1 custom-scroll"></div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div id="admin-category-pills" class="flex items-center gap-2 overflow-x-auto pb-1 custom-scroll"></div>
+          <div class="relative w-full sm:w-72 shrink-0">
+            <i data-lucide="search" class="w-4 h-4 text-[#868AD7] absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="admin-catalog-search" type="text" oninput="renderAdminCatalog()" placeholder="Cari aplikasi, kategori, atau plan..." class="w-full pl-9 pr-4 py-2 text-xs sm:text-sm rounded-xl bg-white border border-[#868AD7]/35 focus:outline-none focus:ring-2 focus:ring-[#79CFE4]" />
+          </div>
+        </div>
+
         <div id="admin-catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </section>
 
@@ -1049,6 +1071,7 @@
     const ADMIN_AUTH_SESSION_KEY = 'tokorisaa_admin_unlocked_v2';
     const CART_STORAGE_KEY = 'tokorisaa_v2_cart';
     const THEME_STORAGE_KEY = 'tokorisaa_theme_mode';
+    const CATALOG_ITEMS_PER_PAGE = 8;
     const DEFAULT_FAVICON_URI = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='18' fill='%23868AD7' stroke='%23FF92B8' stroke-width='5'/%3E%3Ccircle cx='50' cy='15' r='5' fill='%23F8DC62'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFDF6' font-family='Fredoka,cursive,sans-serif' font-weight='700' font-size='26'%3ETR%3C/text%3E%3C/svg%3E";
 
     const STORAGE_KEYS = {
@@ -1118,6 +1141,7 @@
     let activeWallSubTab = 'all';
     let selectedAdminCategory = 'all';
     let selectedCustomerCategory = 'all';
+    let customerCatalogPage = 1;
     let currentReviewRating = 5;
     let salesChartInstance = null;
     let topProductsChartInstance = null;
@@ -1986,7 +2010,20 @@ function switchCustomerTab(tab) {
 
     function setCustomerCategory(cat) {
       selectedCustomerCategory = cat;
+      customerCatalogPage = 1;
       renderCustomerCatalog();
+    }
+
+    function handleCustomerSearchInput() {
+      customerCatalogPage = 1;
+      renderCustomerCatalog();
+    }
+
+    function setCustomerCatalogPage(page) {
+      customerCatalogPage = Math.max(1, Number(page) || 1);
+      renderCustomerCatalog();
+      const panel = document.getElementById('cust-panel-catalog');
+      if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function getCategoryAccent(cat) {
@@ -2000,6 +2037,7 @@ function switchCustomerTab(tab) {
     function renderCustomerCatalog() {
       const pillsEl = document.getElementById('cust-category-pills');
       const gridEl = document.getElementById('cust-catalog-grid');
+      const pagEl = document.getElementById('cust-catalog-pagination');
       if (!pillsEl || !gridEl) return;
 
       const allCats = ['all', ...state.categories];
@@ -2013,10 +2051,19 @@ function switchCustomerTab(tab) {
 
       if (!filtered.length) {
         gridEl.innerHTML = `<div class="col-span-full aurora-glass rounded-3xl p-8 text-center text-xs sm:text-sm text-[#645E87]">Belum ada aplikasi di katalog. Admin dapat menambahkan aplikasi lewat Panel Admin → Katalog Aplikasi.</div>`;
+        if (pagEl) pagEl.innerHTML = '';
         return;
       }
 
-      gridEl.innerHTML = filtered.map(prod => {
+      const perPage = Math.max(1, Number(CATALOG_ITEMS_PER_PAGE) || 8);
+      const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+      if (customerCatalogPage > totalPages) customerCatalogPage = totalPages;
+      if (customerCatalogPage < 1) customerCatalogPage = 1;
+
+      const startIdx = (customerCatalogPage - 1) * perPage;
+      const pagedItems = filtered.slice(startIdx, startIdx + perPage);
+
+      gridEl.innerHTML = pagedItems.map(prod => {
         const acc = getCategoryAccent(prod.category);
         const prices = getFlattenedProductOptions(prod).map(o => Number(o.price) || 0).filter(n => n > 0);
         const minPrice = prices.length ? Math.min(...prices) : 0;
@@ -2038,6 +2085,29 @@ function switchCustomerTab(tab) {
           </div>
         `;
       }).join('');
+
+      if (pagEl) {
+        if (totalPages <= 1) {
+          pagEl.innerHTML = '';
+        } else {
+          const prevDisabled = customerCatalogPage <= 1;
+          const nextDisabled = customerCatalogPage >= totalPages;
+          const pageButtons = Array.from({ length: totalPages }, (_, idx) => {
+            const p = idx + 1;
+            const isActive = p === customerCatalogPage;
+            return `<button type="button" onclick="setCustomerCatalogPage(${p})" class="w-9 h-9 rounded-full text-xs font-semibold transition ${isActive ? 'aurora-btn' : 'bg-white text-[#645E87] border border-[#E8E5F7] hover:text-[#312B52]'}">${p}</button>`;
+          }).join('');
+
+          pagEl.innerHTML = `
+            <div class="flex flex-wrap items-center justify-center gap-1.5">
+              <button type="button" ${prevDisabled ? 'disabled' : `onclick="setCustomerCatalogPage(${customerCatalogPage - 1})"`} class="px-3.5 py-2 rounded-full text-xs font-medium bg-white text-[#312B52] border border-[#E8E5F7] transition ${prevDisabled ? 'opacity-40 cursor-not-allowed' : 'hover:bg-[#FFFDF6]'}">‹ Prev</button>
+              ${pageButtons}
+              <button type="button" ${nextDisabled ? 'disabled' : `onclick="setCustomerCatalogPage(${customerCatalogPage + 1})"`} class="px-3.5 py-2 rounded-full text-xs font-medium bg-white text-[#312B52] border border-[#E8E5F7] transition ${nextDisabled ? 'opacity-40 cursor-not-allowed' : 'hover:bg-[#FFFDF6]'}">Next ›</button>
+            </div>
+            <div class="w-full text-center text-[11px] text-[#645E87]">Halaman ${customerCatalogPage} dari ${totalPages} (${filtered.length} aplikasi)</div>
+          `;
+        }
+      }
     }
 
     function openProductDetailModal(productId) {
@@ -2130,7 +2200,6 @@ function switchCustomerTab(tab) {
       if (!box) return;
       const opening = box.classList.contains('hidden');
 
-      // Tutup semua plan lain terlebih dahulu
       document.querySelectorAll('[id^="plan-durations-"]').forEach(el => {
         el.classList.add('hidden');
       });
@@ -2138,7 +2207,6 @@ function switchCustomerTab(tab) {
         icon.style.transform = '';
       });
 
-      // Buka plan yang diklik jika sebelumnya tertutup
       if (opening) {
         box.classList.remove('hidden');
         if (chev) chev.style.transform = 'rotate(180deg)';
@@ -2842,7 +2910,20 @@ function switchCustomerTab(tab) {
         return `<button type="button" onclick="setAdminCategory('${escapeJsAttr(cat)}')" class="px-3.5 py-1.5 rounded-full text-xs font-medium shrink-0 transition ${active ? 'aurora-btn' : 'bg-white text-[#645E87] border border-[#E8E5F7]'}">${escapeHtml(cat === 'all' ? 'Semua' : cat)}</button>`;
       }).join('');
 
-      const list = state.products.filter(p => selectedAdminCategory === 'all' || (p.category || '') === selectedAdminCategory);
+      const q = String(document.getElementById('admin-catalog-search')?.value || '').trim().toLowerCase();
+      const list = state.products.filter(p => {
+        const matchCat = selectedAdminCategory === 'all' || (p.category || '') === selectedAdminCategory;
+        if (!matchCat) return false;
+        if (!q) return true;
+        const planText = getProductPlans(p).map(pl => `${pl.name} ${(pl.durations || []).map(d => d.duration).join(' ')}`).join(' ').toLowerCase();
+        return (
+          String(p.name || '').toLowerCase().includes(q) ||
+          String(p.category || '').toLowerCase().includes(q) ||
+          String(p.description || '').toLowerCase().includes(q) ||
+          planText.includes(q)
+        );
+      });
+
       gridEl.innerHTML = list.length ? list.map(prod => {
         const plans = getProductPlans(prod);
         const planSummary = plans.map(pl => `<div class="text-[11px] text-[#645E87]">• <strong class="font-semibold">${escapeHtml(pl.name)}</strong>: ${(pl.durations || []).map(d => `${escapeHtml(d.duration)} (${formatRupiah(d.price)})`).join(', ')}</div>`).join('');
@@ -2862,7 +2943,7 @@ function switchCustomerTab(tab) {
             </div>
           </div>
         `;
-      }).join('') : `<div class="col-span-full aurora-glass rounded-2xl p-6 text-center text-xs text-[#645E87]">Belum ada aplikasi di katalog. Klik tombol <strong class="font-semibold">+ Tambah Aplikasi</strong> di kanan atas untuk mulai mengisi katalog.</div>`;
+      }).join('') : `<div class="col-span-full aurora-glass rounded-2xl p-6 text-center text-xs text-[#645E87]">${q ? `Tidak ditemukan aplikasi yang cocok dengan "${escapeHtml(q)}".` : 'Belum ada aplikasi di katalog. Klik tombol <strong class="font-semibold">+ Tambah Aplikasi</strong> di kanan atas untuk mulai mengisi katalog.'}</div>`;
     }
 
     function openCategoryModal() {
@@ -3488,6 +3569,100 @@ function switchCustomerTab(tab) {
       reader.readAsText(file);
     }
 
+    function clearDashboardSearch() {
+      const inp = document.getElementById('dashboard-search-input');
+      if (inp) inp.value = '';
+      renderDashboardSearchResults();
+    }
+
+    function renderDashboardSearchResults() {
+      const inp = document.getElementById('dashboard-search-input');
+      const clearBtn = document.getElementById('dashboard-search-clear');
+      const resBox = document.getElementById('dashboard-search-results');
+      if (!inp || !resBox) return;
+
+      const q = String(inp.value || '').trim().toLowerCase();
+      if (clearBtn) clearBtn.classList.toggle('hidden', !q);
+
+      if (!q) {
+        resBox.classList.add('hidden');
+        resBox.innerHTML = '';
+        return;
+      }
+
+      const matchedOrders = state.orders.filter(o => {
+        return (
+          String(o.customerName || '').toLowerCase().includes(q) ||
+          String(o.customerHandle || '').toLowerCase().includes(q) ||
+          String(o.customerWa || '').toLowerCase().includes(q) ||
+          String(o.customerEmail || '').toLowerCase().includes(q) ||
+          String(o.productName || '').toLowerCase().includes(q) ||
+          String(o.variantName || '').toLowerCase().includes(q) ||
+          String(o.supplierName || '').toLowerCase().includes(q)
+        );
+      });
+
+      const matchedProducts = state.products.filter(p => {
+        return (
+          String(p.name || '').toLowerCase().includes(q) ||
+          String(p.category || '').toLowerCase().includes(q) ||
+          String(p.description || '').toLowerCase().includes(q)
+        );
+      });
+
+      resBox.classList.remove('hidden');
+
+      if (!matchedOrders.length && !matchedProducts.length) {
+        resBox.innerHTML = `<div class="p-3 rounded-xl bg-[#FFFDF6] border border-[#E8E5F7] text-xs text-[#645E87] text-center">Tidak ditemukan hasil untuk "<strong class="font-semibold text-[#312B52]">${escapeHtml(q)}</strong>".</div>`;
+        return;
+      }
+
+      const ordersHtml = matchedOrders.slice(0, 8).map(o => {
+        const exp = getExpiryInfo(o.expiryDate);
+        const contactInfo = [o.customerWa, o.customerHandle, o.customerEmail].filter(Boolean).join(' • ');
+        return `
+          <div class="p-3 rounded-xl bg-[#FFFDF6] border border-[#E8E5F7] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="min-w-0 space-y-0.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-medium badge-yellow">Order</span>
+                <span class="text-xs sm:text-sm font-semibold text-[#312B52]">${escapeHtml(getCustomerDisplayName(o))}</span>
+                ${contactInfo ? `<span class="text-[11px] text-[#645E87]">(${escapeHtml(contactInfo)})</span>` : ''}
+              </div>
+              <div class="text-xs text-[#645E87]">${escapeHtml(o.productName)} — ${escapeHtml(o.variantName)} • Exp: ${formatDateIndo(o.expiryDate)}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-medium ${exp.badgeClass}">${escapeHtml(exp.label)}</span>
+              <button type="button" onclick="sendReminderToOrder('${escapeJsAttr(o.id)}')" class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white text-[#312B52] border border-[#868AD7]/30">WA</button>
+              <button type="button" onclick="openOrderModal('${escapeJsAttr(o.id)}')" class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white text-[#312B52] border border-[#868AD7]/30">Edit</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const productsHtml = matchedProducts.slice(0, 5).map(p => {
+        const prices = getFlattenedProductOptions(p).map(o => Number(o.price) || 0).filter(n => n > 0);
+        const minPrice = prices.length ? Math.min(...prices) : 0;
+        return `
+          <div class="p-3 rounded-xl bg-[#FFFDF6] border border-[#E8E5F7] flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-medium badge-sky">Katalog</span>
+                <span class="text-xs sm:text-sm font-semibold text-[#312B52] truncate">${escapeHtml(p.name)}</span>
+              </div>
+              <div class="text-[11px] text-[#645E87]">${escapeHtml(p.category || 'Apps')} • Mulai ${formatRupiah(minPrice)}</div>
+            </div>
+            <button type="button" onclick="openProductModal('${escapeJsAttr(p.id)}')" class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white text-[#312B52] border border-[#868AD7]/30 shrink-0">Edit App</button>
+          </div>
+        `;
+      }).join('');
+
+      resBox.innerHTML = `
+        <div class="text-[11px] font-medium text-[#645E87] px-1">Ditemukan ${matchedOrders.length} order &amp; ${matchedProducts.length} aplikasi</div>
+        ${ordersHtml}
+        ${productsHtml}
+      `;
+    }
+
     function renderAdminDashboard() {
       const totalOmzet = state.orders.reduce((s, o) => s + (Number(o.sellPrice) || 0), 0);
       const totalCost = state.orders.reduce((s, o) => s + (Number(o.costPrice) || 0), 0);
@@ -3495,6 +3670,7 @@ function switchCustomerTab(tab) {
       if (document.getElementById('kpi-profit')) document.getElementById('kpi-profit').textContent = formatRupiah(totalOmzet - totalCost);
       if (document.getElementById('kpi-active')) document.getElementById('kpi-active').textContent = String(state.orders.filter(o => diffDaysFromToday(o.expiryDate) >= 0).length);
       if (document.getElementById('kpi-expiring')) document.getElementById('kpi-expiring').textContent = String(state.orders.filter(o => { const d = diffDaysFromToday(o.expiryDate); return d >= 0 && d <= 3; }).length);
+      renderDashboardSearchResults();
       renderAdminCharts();
     }
 
@@ -3831,3 +4007,5 @@ function switchCustomerTab(tab) {
   </script>
 </body>
 </html>
+
+  
