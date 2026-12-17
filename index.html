@@ -158,7 +158,6 @@
       animation: heartGlowPulse 1.8s ease-in-out infinite;
     }
 
-    /* PERAMPINGAN KARTU TESTIMONI WALL OF LOVE */
     #cust-testimonials-grid .boutique-card {
       padding: 0.4rem !important;
       border-radius: 1rem !important;
@@ -168,7 +167,6 @@
       line-height: 1.15 !important;
     }
 
-    /* SEMBUNYIKAN KOTAK NOTE DI LAYAR HP */
     @media (max-width: 767px) {
       .sticky-note-card,
       .swing-tag,
@@ -180,7 +178,6 @@
       }
     }
 
-    /* MODE GELAP */
     body.dark-mode {
       background-color: #19162B !important;
       background-image: radial-gradient(#2E294E 1.25px, transparent 1.25px) !important;
@@ -239,7 +236,6 @@
       border-color: #3D3663 !important;
     }
 
-    /* DESAIN 30: STARLIGHT DREAM PASS */
     @keyframes starTwinkle {
       0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
       50% { transform: scale(1.14) rotate(8deg); opacity: 0.85; }
@@ -272,8 +268,7 @@
   </style>
 </head>
 <body class="antialiased selection:bg-[#F8DC62] selection:text-[#312B52]">
-
-  <!-- ===================================================================== -->
+<!-- ===================================================================== -->
   <!-- HALAMAN PUBLIK: MODE CUSTOMER                                         -->
   <!-- ===================================================================== -->
   <div id="customer-view" class="min-h-screen flex flex-col pb-20 md:pb-0">
@@ -421,7 +416,7 @@
         </div>
       </section>
 
-      <!-- TAB 3: WALL OF LOVE (SAMPINGAN DI LAYAR LEBAR) -->
+      <!-- TAB 3: WALL OF LOVE -->
       <section id="cust-panel-reviews" class="hidden space-y-6">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
           <div>
@@ -628,7 +623,6 @@
           </div>
         </div>
 
-        <!-- SEARCH CEPAT DASHBOARD ADMIN -->
         <div class="aurora-glass rounded-2xl p-4 space-y-3">
           <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
             <div class="relative flex-1">
@@ -722,6 +716,9 @@
               <option value="orders">Urutkan: Order Terbanyak</option>
               <option value="spent">Urutkan: Total Belanja</option>
             </select>
+            <button type="button" onclick="openCustomerModal()" class="aurora-btn px-3.5 py-2 text-xs font-medium rounded-xl flex items-center gap-1.5">
+              <i data-lucide="user-plus" class="w-3.5 h-3.5"></i><span>Tambah Customer</span>
+            </button>
           </div>
         </div>
         <div id="top-customers-cards" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
@@ -743,8 +740,7 @@
           </div>
         </div>
       </section>
-
-      <!-- 4. REKAP PENJUALAN -->
+<!-- 4. REKAP PENJUALAN -->
       <section id="admin-panel-sales" class="hidden space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
@@ -983,48 +979,11 @@
             <div class="space-y-2">
               <label class="block text-xs font-medium text-[#312B52]">Template Pesan Pengingat Expired</label>
               <textarea id="set-reminder-template" rows="4" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/30"></textarea>
-              <details class="rounded-2xl bg-[#FFFDF6] border border-[#E8E5F7] p-3 text-xs text-[#645E87]">
-                <summary class="cursor-pointer font-semibold text-[#868AD7] select-none flex items-center justify-between">
-                  <span>✿ Panduan Kode Template Pengingat Expired (klik untuk lihat / salin kode)</span>
-                  <span class="text-[10px] px-2 py-0.5 rounded-full badge-yellow">Info</span>
-                </summary>
-                <div class="mt-2.5 pt-2.5 border-t border-dashed border-[#E8E5F7] space-y-2">
-                  <p class="text-[11px]">Bebas ubah kalimatnya, asalkan kode <strong class="text-[#312B52] font-semibold">{...}</strong> tetap huruf kecil tanpa spasi. Tanda bintang <strong class="text-[#312B52] font-semibold">*teks*</strong> membuat tulisan <strong>tebal</strong> di WhatsApp. Klik kode untuk menyalin:</p>
-                  <div class="flex flex-wrap gap-1.5">
-                    <button type="button" onclick="copyTextToClipboard('{sapaan}', 'Kode {sapaan} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-medium text-[#312B52] hover:bg-[#F8DC62]/40 transition">{sapaan}</button>
-                    <button type="button" onclick="copyTextToClipboard('{produk}', 'Kode {produk} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-medium text-[#312B52] hover:bg-[#F8DC62]/40 transition">{produk}</button>
-                    <button type="button" onclick="copyTextToClipboard('{variasi}', 'Kode {variasi} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-medium text-[#312B52] hover:bg-[#F8DC62]/40 transition">{variasi}</button>
-                    <button type="button" onclick="copyTextToClipboard('{email}', 'Kode {email} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-medium text-[#312B52] hover:bg-[#F8DC62]/40 transition">{email}</button>
-                    <button type="button" onclick="copyTextToClipboard('{toko}', 'Kode {toko} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-medium text-[#312B52] hover:bg-[#F8DC62]/40 transition">{toko}</button>
-                    <button type="button" onclick="copyTextToClipboard('{status_waktu}', 'Kode {status_waktu} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-medium text-[#312B52] hover:bg-[#F8DC62]/40 transition">{status_waktu}</button>
-                  </div>
-                </div>
-              </details>
             </div>
 
             <div class="space-y-2">
               <label class="block text-xs font-medium text-[#312B52]">Template Form Order Customer</label>
               <textarea id="set-order-template" rows="5" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/30"></textarea>
-              <details class="rounded-2xl bg-[#FFFDF6] border border-[#E8E5F7] p-3 text-xs text-[#645E87]">
-                <summary class="cursor-pointer font-semibold text-[#868AD7] select-none flex items-center justify-between">
-                  <span>✿ Panduan Kode Form Order Customer (klik untuk lihat / salin kode)</span>
-                  <span class="text-[10px] px-2 py-0.5 rounded-full badge-sky">Info</span>
-                </summary>
-                <div class="mt-2.5 pt-2.5 border-t border-dashed border-[#E8E5F7] space-y-2">
-                  <p class="text-[11px]">Klik kode di bawah untuk menyalin. Data <strong class="text-[#312B52] font-semibold">Nama, WhatsApp &amp; Pembayaran</strong> otomatis ditambahkan sistem di bagian bawah pesan:</p>
-                  <div class="flex flex-wrap gap-1.5">
-                    <button type="button" onclick="copyTextToClipboard('{toko}', 'Kode {toko} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-medium text-[#312B52] hover:bg-[#F8DC62]/40 transition">{toko}</button>
-                    <button type="button" onclick="copyTextToClipboard('{nama}', 'Kode {nama} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-medium text-[#312B52] hover:bg-[#F8DC62]/40 transition">{nama}</button>
-                    <button type="button" onclick="copyTextToClipboard('{whatsapp}', 'Kode {whatsapp} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-medium text-[#312B52] hover:bg-[#F8DC62]/40 transition">{whatsapp}</button>
-                    <button type="button" onclick="copyTextToClipboard('{produk}', 'Kode {produk} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-medium text-[#312B52] hover:bg-[#F8DC62]/40 transition">{produk}</button>
-                    <button type="button" onclick="copyTextToClipboard('{variasi}', 'Kode {variasi} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-medium text-[#312B52] hover:bg-[#F8DC62]/40 transition">{variasi}</button>
-                    <button type="button" onclick="copyTextToClipboard('{durasi}', 'Kode {durasi} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-medium text-[#312B52] hover:bg-[#F8DC62]/40 transition">{durasi}</button>
-                    <button type="button" onclick="copyTextToClipboard('{harga}', 'Kode {harga} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-medium text-[#312B52] hover:bg-[#F8DC62]/40 transition">{harga}</button>
-                    <button type="button" onclick="copyTextToClipboard('{device}', 'Kode {device} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-medium text-[#312B52] hover:bg-[#F8DC62]/40 transition">{device}</button>
-                    <button type="button" onclick="copyTextToClipboard('{domisili}', 'Kode {domisili} disalin!')" class="px-2.5 py-1 rounded-lg bg-white border border-[#868AD7]/35 text-[11px] font-medium text-[#312B52] hover:bg-[#F8DC62]/40 transition">{domisili}</button>
-                  </div>
-                </div>
-              </details>
             </div>
           </div>
 
@@ -1060,7 +1019,7 @@
   <div id="toast-container" class="fixed bottom-20 md:bottom-5 right-4 z-50 space-y-2 pointer-events-none"></div>
 
 <script>
-    // =========================================================================
+// =========================================================================
     // KONFIGURASI FIREBASE REALTIME DATABASE
     // =========================================================================
     const FIREBASE_DB_URL = 'https://toko-risaa-default-rtdb.asia-southeast1.firebasedatabase.app/';
@@ -1078,6 +1037,7 @@
       products: 'tokorisaa_v2_products',
       categories: 'tokorisaa_v2_categories',
       suppliers: 'tokorisaa_v2_suppliers',
+      customers: 'tokorisaa_v2_customers',
       orders: 'tokorisaa_v2_orders',
       settings: 'tokorisaa_v2_settings',
       reviews: 'tokorisaa_v2_reviews',
@@ -1130,6 +1090,7 @@
       products: [],
       categories: [],
       suppliers: [],
+      customers: [],
       orders: [],
       settings: { ...DEFAULT_SETTINGS },
       reviews: [],
@@ -1150,9 +1111,6 @@
     let firebaseStatusState = 'local';
     let isSavingToCloud = false;
 
-    // =========================================================================
-    // MODE TERANG / GELAP
-    // =========================================================================
     function applyThemeMode(mode) {
       const isDark = mode === 'dark';
       document.body.classList.toggle('dark-mode', isDark);
@@ -1169,9 +1127,6 @@
       applyThemeMode(next);
     }
 
-    // =========================================================================
-    // FIREBASE REAL-TIME SYNC (ANTI-TIMPA ULASAN)
-    // =========================================================================
     function getCleanFirebaseBaseUrl() {
       return String(FIREBASE_DB_URL || '').trim().replace(/\/+$/, '');
     }
@@ -1254,6 +1209,7 @@
           : [...DEFAULT_CATEGORIES];
         state.products = keyedMapOrArrayToArray(cloud.products);
         state.suppliers = keyedMapOrArrayToArray(cloud.suppliers);
+        state.customers = keyedMapOrArrayToArray(cloud.customers);
         state.orders = keyedMapOrArrayToArray(cloud.orders);
         state.testimonials = keyedMapOrArrayToArray(cloud.testimonials);
 
@@ -1288,6 +1244,7 @@
           categories: state.categories,
           products: state.products,
           suppliers: state.suppliers,
+          customers: state.customers,
           orders: state.orders,
           settings: state.settings,
           testimonials: state.testimonials,
@@ -1366,8 +1323,7 @@
       await syncFromFirebase(false);
       if (ok) showToast('Data tersinkron & semua ulasan pembeli tetap aman! ✨');
     }
-
-    // =========================================================================
+// =========================================================================
     // HELPERS
     // =========================================================================
     function addDaysToDateStr(dateStr, days) {
@@ -1505,6 +1461,7 @@
         const savedProducts = JSON.parse(localStorage.getItem(STORAGE_KEYS.products) || 'null');
         const savedCategories = JSON.parse(localStorage.getItem(STORAGE_KEYS.categories) || 'null');
         const savedSuppliers = JSON.parse(localStorage.getItem(STORAGE_KEYS.suppliers) || 'null');
+        const savedCustomers = JSON.parse(localStorage.getItem(STORAGE_KEYS.customers) || 'null');
         const savedOrders = JSON.parse(localStorage.getItem(STORAGE_KEYS.orders) || 'null');
         const savedSettings = JSON.parse(localStorage.getItem(STORAGE_KEYS.settings) || 'null');
         const savedReviews = JSON.parse(localStorage.getItem(STORAGE_KEYS.reviews) || 'null');
@@ -1513,6 +1470,7 @@
         state.categories = Array.isArray(savedCategories) && savedCategories.length ? savedCategories : [...DEFAULT_CATEGORIES];
         state.products = Array.isArray(savedProducts) ? savedProducts : [...DEFAULT_PRODUCTS];
         state.suppliers = Array.isArray(savedSuppliers) ? savedSuppliers : [];
+        state.customers = Array.isArray(savedCustomers) ? savedCustomers : [];
         state.orders = Array.isArray(savedOrders) ? savedOrders : [];
         state.settings = { ...DEFAULT_SETTINGS, ...(savedSettings || {}) };
         state.reviews = Array.isArray(savedReviews) ? savedReviews : [...DEFAULT_REVIEWS];
@@ -1521,6 +1479,7 @@
         state.categories = [...DEFAULT_CATEGORIES];
         state.products = [...DEFAULT_PRODUCTS];
         state.suppliers = [];
+        state.customers = [];
         state.orders = [];
         state.settings = { ...DEFAULT_SETTINGS };
         state.reviews = [...DEFAULT_REVIEWS];
@@ -1533,6 +1492,7 @@
         localStorage.setItem(STORAGE_KEYS.products, JSON.stringify(state.products));
         localStorage.setItem(STORAGE_KEYS.categories, JSON.stringify(state.categories));
         localStorage.setItem(STORAGE_KEYS.suppliers, JSON.stringify(state.suppliers));
+        localStorage.setItem(STORAGE_KEYS.customers, JSON.stringify(state.customers));
         localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(state.orders));
         localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(state.settings));
         localStorage.setItem(STORAGE_KEYS.reviews, JSON.stringify(state.reviews));
@@ -1844,543 +1804,7 @@
       closeModal();
       openAdminWaChat(msg);
     }
-function switchCustomerTab(tab) {
-      activeCustomerTab = tab;
-      ['catalog', 'status', 'reviews', 'faq'].forEach(t => {
-        document.getElementById(`cust-panel-${t}`)?.classList.toggle('hidden', t !== tab);
-        const navBtn = document.getElementById(`cust-nav-${t}`);
-        if (navBtn) navBtn.className = t === tab ? 'px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium aurora-pill-active transition' : 'px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium text-[#645E87] hover:text-[#312B52] transition';
-        const bNavBtn = document.getElementById(`cust-bnav-${t}`);
-        if (bNavBtn) bNavBtn.className = t === tab ? 'flex flex-col items-center py-1 rounded-xl text-[11px] font-medium text-[#312B52] bg-[#79CFE4]/25' : 'flex flex-col items-center py-1 rounded-xl text-[11px] font-medium text-[#645E87]';
-      });
-      if (tab === 'reviews') renderCustomerReviewsTab();
-      safeCreateIcons();
-    }
-
-    function buildSocialUrl(platform, rawVal) {
-      const v = String(rawVal || '').trim();
-      if (!v) return '';
-      if (/^https?:\/\//i.test(v)) return v;
-      const handle = v.replace(/^@/, '');
-      if (platform === 'ig') return `https://instagram.com/${handle}`;
-      if (platform === 'x') return `https://x.com/${handle}`;
-      if (platform === 'tele') return `https://t.me/${handle}`;
-      if (platform === 'tiktok') return `https://tiktok.com/@${handle}`;
-      return v;
-    }
-
-    function openSocialLink(platform) {
-      const map = { ig: state.settings.socialIg, x: state.settings.socialX, tele: state.settings.socialTele, tiktok: state.settings.socialTiktok };
-      const url = buildSocialUrl(platform, map[platform]);
-      if (!url) { showToast('Link media sosial belum diatur di Pengaturan Admin.'); return; }
-      window.open(url, '_blank', 'noopener,noreferrer');
-    }
-
-    function openAdminWaChat(customText = '') {
-      const digits = normalizeWaNumber(state.settings.adminWa);
-      if (!digits) {
-        if (customText) copyTextToClipboard(customText, 'Nomor WA Admin belum diatur. Format pesan disalin!');
-        else showToast('Nomor WhatsApp Admin belum diatur di Pengaturan Admin.');
-        return;
-      }
-      window.open(`https://wa.me/${digits}?text=${encodeURIComponent(customText || `Halo Admin *${STORE_NAME}* ✨`)}`, '_blank', 'noopener,noreferrer');
-    }
-
-    function switchToCustomerView() {
-      document.getElementById('admin-view')?.classList.add('hidden');
-      document.getElementById('customer-view')?.classList.remove('hidden');
-      if (window.location.hash === '#admin') history.replaceState(null, '', window.location.pathname + window.location.search);
-      refreshAllViews();
-    }
-
-    function requestAdminAccess() {
-      if (sessionStorage.getItem(ADMIN_AUTH_SESSION_KEY) === '1') { showAdminDashboard(); return; }
-      openModal('Masuk Panel Admin', `
-        <form onsubmit="handleAdminPinSubmit(event)" class="space-y-3.5">
-          <p class="text-xs text-[#645E87]">Masukkan PIN Admin Toko Risaa untuk membuka dashboard.</p>
-          <div><label class="block text-xs font-medium text-[#312B52] mb-1">PIN Admin</label><input id="admin-pin-input" type="password" required autofocus placeholder="Masukkan PIN..." class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/40" /></div>
-          <div class="flex justify-end gap-2 pt-1">
-            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-medium bg-white text-[#312B52] border border-[#868AD7]/30">Batal</button>
-            <button type="submit" class="aurora-btn px-5 py-2 rounded-xl text-xs font-medium">Buka Admin</button>
-          </div>
-        </form>
-      `, 'max-w-sm');
-    }
-
-    function handleAdminPinSubmit(e) {
-      e.preventDefault();
-      if (String(document.getElementById('admin-pin-input')?.value || '').trim() !== String(state.settings.adminPin || DEFAULT_SETTINGS.adminPin).trim()) {
-        showToast('PIN Admin salah!');
-        return;
-      }
-      sessionStorage.setItem(ADMIN_AUTH_SESSION_KEY, '1');
-      closeModal();
-      showAdminDashboard();
-    }
-
-    function showAdminDashboard() {
-      document.getElementById('customer-view')?.classList.add('hidden');
-      document.getElementById('admin-view')?.classList.remove('hidden');
-      switchAdminTab(activeAdminTab || 'dashboard');
-      refreshAllViews();
-    }
-
-    function lockAdminAndExit() {
-      sessionStorage.removeItem(ADMIN_AUTH_SESSION_KEY);
-      switchToCustomerView();
-      showToast('Panel Admin dikunci.');
-    }
-
-    function toggleMobileSidebar(forceState = null) {
-      const sidebar = document.getElementById('admin-sidebar');
-      const backdrop = document.getElementById('sidebar-backdrop');
-      if (!sidebar || !backdrop) return;
-      const isOpen = !sidebar.classList.contains('-translate-x-full');
-      const nextOpen = typeof forceState === 'boolean' ? forceState : !isOpen;
-      sidebar.classList.toggle('-translate-x-full', !nextOpen);
-      backdrop.classList.toggle('hidden', !nextOpen);
-    }
-
-    function switchAdminTab(tab) {
-      activeAdminTab = tab;
-      ['dashboard', 'expired', 'customers', 'sales', 'catalog', 'suppliers', 'reviews', 'settings'].forEach(t => {
-        document.getElementById(`admin-panel-${t}`)?.classList.toggle('hidden', t !== tab);
-      });
-      document.querySelectorAll('.admin-nav-item').forEach(btn => {
-        const isCurrent = btn.getAttribute('data-admin-tab') === tab;
-        btn.className = isCurrent ? 'admin-nav-item w-full flex items-center justify-between px-3 py-2 rounded-xl font-medium aurora-pill-active' : 'admin-nav-item w-full flex items-center justify-between px-3 py-2 rounded-xl font-medium text-[#645E87] hover:bg-[#FFFDF6]';
-      });
-      toggleMobileSidebar(false);
-      renderAdminCurrentTab();
-      safeCreateIcons();
-    }
-
-    function openResetConfirmModal() {
-      openConfirmModal('Kosongkan Data Rekap?', 'Data order & supplier akan dikosongkan. Katalog, ulasan, dan testimoni tetap aman.', () => {
-        state.orders = [];
-        state.suppliers = [];
-        saveState();
-        refreshAllViews();
-        showToast('Data order & supplier dikosongkan.');
-      });
-    }
-
-    function renderCustomerHeroAndSocials() {
-      renderStoreHeaderStatus();
-      const badgeEl = document.getElementById('hero-badge-text');
-      const titleEl = document.getElementById('hero-title-text');
-      const descEl = document.getElementById('hero-desc-text');
-      const yearEl = document.getElementById('footer-year');
-      const bannerWrap = document.getElementById('hero-banner-wrap');
-      const bannerImg = document.getElementById('hero-banner-img');
-
-      if (badgeEl) badgeEl.textContent = state.settings.heroBadge || DEFAULT_SETTINGS.heroBadge;
-      if (titleEl) titleEl.textContent = state.settings.heroTitle || DEFAULT_SETTINGS.heroTitle;
-      if (descEl) descEl.textContent = state.settings.heroDesc || DEFAULT_SETTINGS.heroDesc;
-      if (yearEl) yearEl.textContent = String(_todayDateObj.getFullYear());
-
-      const heroImgUrl = String(state.settings.heroImage || '').trim();
-      if (bannerWrap && bannerImg) {
-        if (heroImgUrl) {
-          if (bannerImg.getAttribute('src') !== heroImgUrl) bannerImg.setAttribute('src', heroImgUrl);
-          bannerWrap.classList.remove('hidden');
-        } else {
-          bannerImg.removeAttribute('src');
-          bannerWrap.classList.add('hidden');
-        }
-      }
-
-      const faqListEl = document.getElementById('cust-faq-list');
-      if (faqListEl) {
-        const rawFaq = String(state.settings.faqText || DEFAULT_SETTINGS.faqText).trim();
-        const blocks = rawFaq.split(/\r?\n\s*\r?\n/).map(b => b.trim()).filter(Boolean);
-        faqListEl.innerHTML = (blocks.length ? blocks : [rawFaq]).map(blk => {
-          const lines = blk.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-          const qText = lines[0] || 'Informasi';
-          const aText = lines.slice(1).join(' ');
-          return `
-            <div class="p-4 rounded-2xl bg-[#FFFDF6] border border-[#E8E5F7]">
-              <div class="font-semibold text-[#312B52]">${escapeHtml(qText)}</div>
-              ${aText ? `<p class="mt-1 text-[#645E87]">${escapeHtml(aText)}</p>` : ''}
-            </div>
-          `;
-        }).join('');
-      }
-    }
-
-    function setCustomerCategory(cat) {
-      selectedCustomerCategory = cat;
-      customerCatalogPage = 1;
-      renderCustomerCatalog();
-    }
-
-    function handleCustomerSearchInput() {
-      customerCatalogPage = 1;
-      renderCustomerCatalog();
-    }
-
-    function setCustomerCatalogPage(page) {
-      customerCatalogPage = Math.max(1, Number(page) || 1);
-      renderCustomerCatalog();
-      const panel = document.getElementById('cust-panel-catalog');
-      if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    function getCategoryAccent(cat) {
-      const c = String(cat || '').toLowerCase();
-      if (c.includes('stream')) return { badge: 'badge-pink', border: 'border-t-[#FF92B8]' };
-      if (c.includes('edit')) return { badge: 'badge-sky', border: 'border-t-[#79CFE4]' };
-      if (c.includes('eduk') || c.includes('ai')) return { badge: 'badge-lime', border: 'border-t-[#CACE6F]' };
-      return { badge: 'badge-yellow', border: 'border-t-[#868AD7]' };
-    }
-
-    function renderCustomerCatalog() {
-      const pillsEl = document.getElementById('cust-category-pills');
-      const gridEl = document.getElementById('cust-catalog-grid');
-      const pagEl = document.getElementById('cust-catalog-pagination');
-      if (!pillsEl || !gridEl) return;
-
-      const allCats = ['all', ...state.categories];
-      pillsEl.innerHTML = allCats.map(cat => {
-        const active = selectedCustomerCategory === cat;
-        return `<button type="button" onclick="setCustomerCategory('${escapeJsAttr(cat)}')" class="px-3.5 py-1.5 rounded-full text-xs font-medium shrink-0 transition ${active ? 'aurora-btn' : 'bg-white text-[#645E87] border border-[#E8E5F7] hover:text-[#312B52]'}">${escapeHtml(cat === 'all' ? 'Semua' : cat)}</button>`;
-      }).join('');
-
-      const q = String(document.getElementById('cust-search-input')?.value || '').trim().toLowerCase();
-      const filtered = state.products.filter(p => (selectedCustomerCategory === 'all' || (p.category || '') === selectedCustomerCategory) && (!q || String(p.name || '').toLowerCase().includes(q)));
-
-      if (!filtered.length) {
-        gridEl.innerHTML = `<div class="col-span-full aurora-glass rounded-3xl p-8 text-center text-xs sm:text-sm text-[#645E87]">Belum ada aplikasi di katalog. Admin dapat menambahkan aplikasi lewat Panel Admin → Katalog Aplikasi.</div>`;
-        if (pagEl) pagEl.innerHTML = '';
-        return;
-      }
-
-      const perPage = Math.max(1, Number(CATALOG_ITEMS_PER_PAGE) || 8);
-      const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
-      if (customerCatalogPage > totalPages) customerCatalogPage = totalPages;
-      if (customerCatalogPage < 1) customerCatalogPage = 1;
-
-      const startIdx = (customerCatalogPage - 1) * perPage;
-      const pagedItems = filtered.slice(startIdx, startIdx + perPage);
-
-      gridEl.innerHTML = pagedItems.map(prod => {
-        const acc = getCategoryAccent(prod.category);
-        const prices = getFlattenedProductOptions(prod).map(o => Number(o.price) || 0).filter(n => n > 0);
-        const minPrice = prices.length ? Math.min(...prices) : 0;
-        const prodReviews = state.reviews.filter(r => r.productId === prod.id || (r.productName && r.productName.toLowerCase() === String(prod.name || '').toLowerCase()));
-        const avgRating = prodReviews.length ? (prodReviews.reduce((s, r) => s + (Number(r.rating) || 5), 0) / prodReviews.length).toFixed(1) : '5.0';
-
-        return `
-          <div onclick="openProductDetailModal('${escapeJsAttr(prod.id)}')" class="boutique-card rounded-3xl p-3.5 sm:p-4 border-t-4 ${acc.border} cursor-pointer flex flex-col justify-between space-y-3">
-            <div class="space-y-1.5">
-              <div class="flex items-center justify-between gap-1.5">
-                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-medium ${acc.badge} truncate">${escapeHtml(prod.category || 'Apps')}</span>
-                <span class="text-[11px] font-medium text-amber-500 shrink-0">★ ${avgRating}</span>
-              </div>
-              <div class="font-semibold text-sm sm:text-base text-[#312B52] leading-snug line-clamp-1">${escapeHtml(prod.name)}</div>
-              <div class="text-[11px] text-[#645E87]">Mulai dari</div>
-              <div class="font-semibold text-sm sm:text-base text-[#312B52]">${formatRupiah(minPrice)}</div>
-            </div>
-            <button type="button" class="w-full py-2 rounded-2xl text-xs font-medium aurora-btn text-center">Pilih Paket</button>
-          </div>
-        `;
-      }).join('');
-
-      if (pagEl) {
-        if (totalPages <= 1) {
-          pagEl.innerHTML = '';
-        } else {
-          const prevDisabled = customerCatalogPage <= 1;
-          const nextDisabled = customerCatalogPage >= totalPages;
-          const pageButtons = Array.from({ length: totalPages }, (_, idx) => {
-            const p = idx + 1;
-            const isActive = p === customerCatalogPage;
-            return `<button type="button" onclick="setCustomerCatalogPage(${p})" class="w-9 h-9 rounded-full text-xs font-semibold transition ${isActive ? 'aurora-btn' : 'bg-white text-[#645E87] border border-[#E8E5F7] hover:text-[#312B52]'}">${p}</button>`;
-          }).join('');
-
-          pagEl.innerHTML = `
-            <div class="flex flex-wrap items-center justify-center gap-1.5">
-              <button type="button" ${prevDisabled ? 'disabled' : `onclick="setCustomerCatalogPage(${customerCatalogPage - 1})"`} class="px-3.5 py-2 rounded-full text-xs font-medium bg-white text-[#312B52] border border-[#E8E5F7] transition ${prevDisabled ? 'opacity-40 cursor-not-allowed' : 'hover:bg-[#FFFDF6]'}">‹ Prev</button>
-              ${pageButtons}
-              <button type="button" ${nextDisabled ? 'disabled' : `onclick="setCustomerCatalogPage(${customerCatalogPage + 1})"`} class="px-3.5 py-2 rounded-full text-xs font-medium bg-white text-[#312B52] border border-[#E8E5F7] transition ${nextDisabled ? 'opacity-40 cursor-not-allowed' : 'hover:bg-[#FFFDF6]'}">Next ›</button>
-            </div>
-            <div class="w-full text-center text-[11px] text-[#645E87]">Halaman ${customerCatalogPage} dari ${totalPages} (${filtered.length} aplikasi)</div>
-          `;
-        }
-      }
-    }
-
-    function openProductDetailModal(productId) {
-      const prod = state.products.find(p => p.id === productId);
-      if (!prod) return;
-      const plans = getProductPlans(prod);
-      const snkLines = String(prod.snk || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
-
-      const plansHtml = plans.length ? plans.map((pl, pIdx) => {
-        const durList = (pl.durations || []).map((d, dIdx) => `
-          <button type="button" id="dur-btn-${pIdx}-${dIdx}" onclick="selectPlanDuration('${escapeJsAttr(prod.id)}', ${pIdx}, ${dIdx})" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFDF6] hover:bg-[#F8DC62]/35 border border-[#E8E5F7] flex items-center justify-between gap-2 text-left transition">
-            <span class="text-xs sm:text-sm font-medium text-[#312B52]">${escapeHtml(d.duration || '-')}</span>
-            <span class="text-xs sm:text-sm font-semibold text-[#868AD7]">${formatRupiah(d.price)}</span>
-          </button>
-        `).join('');
-
-        return `
-          <div class="rounded-2xl border-2 border-[#E8E5F7] bg-white overflow-hidden">
-            <button type="button" onclick="togglePlanAccordion(${pIdx})" class="w-full px-4 py-3 flex items-center justify-between gap-2 text-left hover:bg-[#FFFDF6] transition">
-              <div>
-                <div class="text-xs sm:text-sm font-semibold text-[#312B52]">${escapeHtml(pl.name)}</div>
-                <div class="text-[11px] text-[#645E87]">${(pl.durations || []).length} pilihan durasi</div>
-              </div>
-              <i id="plan-chevron-${pIdx}" data-lucide="chevron-down" class="w-4 h-4 text-[#868AD7] transition-transform"></i>
-            </button>
-            <div id="plan-durations-${pIdx}" class="hidden px-3 pb-3 pt-1 space-y-2 border-t border-dashed border-[#E8E5F7]">
-              ${durList || `<div class="text-xs text-[#645E87] py-1">Belum ada durasi.</div>`}
-            </div>
-          </div>
-        `;
-      }).join('') : `<div class="text-xs text-[#645E87] p-3 rounded-2xl bg-[#FFFDF6] border border-[#E8E5F7]">Belum ada paket tersedia.</div>`;
-
-      const prodReviews = state.reviews.filter(r => r.productId === prod.id || (r.productName && r.productName.toLowerCase() === String(prod.name || '').toLowerCase()));
-      const reviewsHtml = prodReviews.length ? prodReviews.slice(0, 4).map(r => `
-        <div class="p-3 rounded-2xl bg-[#FFFDF6] border border-[#E8E5F7] space-y-1">
-          <div class="flex items-center justify-between text-xs"><span class="font-semibold text-[#312B52]">${escapeHtml(r.displayName)}</span><span class="text-amber-400 font-medium">${'★'.repeat(Number(r.rating) || 5)}</span></div>
-          <p class="text-xs text-[#645E87]">${escapeHtml(r.comment)}</p>
-        </div>
-      `).join('') : `<p class="text-xs text-[#645E87]">Belum ada ulasan untuk ${escapeHtml(prod.name)}.</p>`;
-
-      openModal(prod.name, `
-        <div class="space-y-4">
-          <div class="rounded-2xl bg-[#FFFDF6] border border-[#E8E5F7] overflow-hidden">
-            <button type="button" onclick="toggleInfoSnkDropdown()" class="w-full px-4 py-3 flex items-center justify-between gap-2 text-left">
-              <span class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#312B52]"><span class="px-2 py-0.5 rounded-full text-[11px] badge-yellow">✿</span><span>Info &amp; S&amp;K Aplikasi</span></span>
-              <i id="info-snk-chevron" data-lucide="chevron-down" class="w-4 h-4 text-[#868AD7] transition-transform"></i>
-            </button>
-            <div id="info-snk-body" class="hidden px-4 pb-3.5 pt-1 border-t border-dashed border-[#E8E5F7] space-y-2 text-xs text-[#645E87]">
-              ${prod.description ? `<p class="text-[#312B52] font-medium leading-relaxed">${escapeHtml(prod.description)}</p>` : ''}
-              ${snkLines.length ? `<ul class="list-disc pl-4 space-y-1">${snkLines.map(line => `<li>${escapeHtml(line)}</li>`).join('')}</ul>` : `<p>Ikuti aturan pakai sesuai instruksi admin.</p>`}
-            </div>
-          </div>
-
-          <div class="space-y-2">
-            <div class="text-xs font-semibold text-[#868AD7] uppercase tracking-wider">1. Pilih Plan &amp; Durasi</div>
-            <div class="space-y-2">${plansHtml}</div>
-          </div>
-
-          <div id="selected-package-summary" class="hidden p-4 rounded-2xl bg-[#FFFDF6] border-2 border-[#FF92B8] space-y-3">
-            <div class="flex items-start justify-between gap-2">
-              <div><div id="sum-plan-name" class="text-sm font-semibold text-[#312B52]"></div><div id="sum-dur-name" class="text-xs text-[#645E87]"></div></div>
-              <div class="text-right"><div class="text-[11px] text-[#645E87]">Total Harga</div><div id="sum-price-val" class="text-base font-semibold text-[#312B52]"></div></div>
-            </div>
-            <div class="grid grid-cols-2 gap-2">
-              <button type="button" id="btn-add-to-cart" class="py-2.5 px-3 rounded-xl text-xs font-medium bg-white hover:bg-[#F8DC62]/30 text-[#312B52] border-2 border-[#868AD7]/40 transition">+ Keranjang</button>
-              <button type="button" id="btn-buy-now" class="aurora-btn py-2.5 px-3 rounded-xl text-xs font-medium transition">Beli Sekarang</button>
-            </div>
-          </div>
-
-          <div class="space-y-2 pt-2 border-t border-[#868AD7]/20">
-            <div class="text-xs font-semibold text-[#312B52] uppercase tracking-wider">Ulasan Pembeli</div>
-            <div class="space-y-2">${reviewsHtml}</div>
-          </div>
-        </div>
-      `, 'max-w-lg');
-    }
-
-    function toggleInfoSnkDropdown() {
-      const body = document.getElementById('info-snk-body');
-      const chev = document.getElementById('info-snk-chevron');
-      if (!body) return;
-      const opening = body.classList.contains('hidden');
-      body.classList.toggle('hidden', !opening);
-      if (chev) chev.style.transform = opening ? 'rotate(180deg)' : '';
-    }
-
-    function togglePlanAccordion(planIndex) {
-      const box = document.getElementById(`plan-durations-${planIndex}`);
-      const chev = document.getElementById(`plan-chevron-${planIndex}`);
-      if (!box) return;
-      const opening = box.classList.contains('hidden');
-
-      document.querySelectorAll('[id^="plan-durations-"]').forEach(el => {
-        el.classList.add('hidden');
-      });
-      document.querySelectorAll('[id^="plan-chevron-"]').forEach(icon => {
-        icon.style.transform = '';
-      });
-
-      if (opening) {
-        box.classList.remove('hidden');
-        if (chev) chev.style.transform = 'rotate(180deg)';
-      }
-    }
-
-    function selectPlanDuration(productId, planIndex, durationIndex) {
-      const prod = state.products.find(p => p.id === productId);
-      const plan = getProductPlans(prod)[planIndex];
-      const dur = plan?.durations?.[durationIndex];
-      if (!prod || !plan || !dur) return;
-
-      document.querySelectorAll('[id^="dur-btn-"]').forEach(btn => {
-        btn.classList.remove('border-[#FF92B8]', 'bg-[#FF92B8]/15');
-        btn.classList.add('border-[#E8E5F7]', 'bg-[#FFFDF6]');
-      });
-      const activeBtn = document.getElementById(`dur-btn-${planIndex}-${durationIndex}`);
-      if (activeBtn) {
-        activeBtn.classList.remove('border-[#E8E5F7]', 'bg-[#FFFDF6]');
-        activeBtn.classList.add('border-[#FF92B8]', 'bg-[#FF92B8]/15');
-      }
-
-      document.getElementById('selected-package-summary')?.classList.remove('hidden');
-      document.getElementById('sum-plan-name').textContent = `${prod.name} — ${plan.name}`;
-      document.getElementById('sum-dur-name').textContent = `Durasi: ${dur.duration || '-'}`;
-      document.getElementById('sum-price-val').textContent = formatRupiah(dur.price);
-      document.getElementById('btn-add-to-cart').onclick = () => { addToCart(productId, planIndex, durationIndex); closeModal(); };
-      document.getElementById('btn-buy-now').onclick = () => openCustomerOrderModal(productId, planIndex, durationIndex);
-    }
-
-    function openCustomerOrderModal(productId, planIndex, durationIndex) {
-      const prod = state.products.find(p => p.id === productId);
-      const plan = getProductPlans(prod)[planIndex] || { name: 'Plan', durations: [] };
-      const dur = (plan.durations || [])[durationIndex] || { duration: '-', price: 0 };
-      if (!prod) return;
-
-      openModal('Form Order Toko Risaa', `
-        <form onsubmit="handleCustomerOrderSubmit(event, '${escapeJsAttr(productId)}', ${planIndex}, ${durationIndex})" class="space-y-3.5">
-          <div class="p-3.5 rounded-2xl bg-[#FFFDF6] border border-[#E8E5F7] space-y-1">
-            <div class="text-sm font-semibold text-[#312B52]">${escapeHtml(prod.name)}</div>
-            <div class="text-xs text-[#645E87]">${escapeHtml(plan.name)} • ${escapeHtml(dur.duration || '-')}</div>
-            <div class="text-sm font-semibold text-[#868AD7]">${formatRupiah(dur.price)}</div>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div><label class="block text-xs font-medium text-[#312B52] mb-1">Nama Pemesan</label><input id="cust-order-name" type="text" required placeholder="Contoh: Risa" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/40" /></div>
-            <div><label class="block text-xs font-medium text-[#312B52] mb-1">Nomor WhatsApp</label><input id="cust-order-wa" type="tel" required placeholder="Contoh: 081234567890" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/40" /></div>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div><label class="block text-xs font-medium text-[#312B52] mb-1">Device yang digunakan</label><input id="cust-order-device" type="text" required placeholder="Android / iPhone / Laptop" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/40" /></div>
-            <div><label class="block text-xs font-medium text-[#312B52] mb-1">Domisili</label><input id="cust-order-domisili" type="text" required placeholder="Contoh: Madiun / Jakarta" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/40" /></div>
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-[#312B52] mb-1">Metode Pembayaran</label>
-            <select id="cust-order-payment" onchange="toggleOrderPaymentPreview('cust')" class="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#868AD7]/40">
-              <option value="wa">Chat &amp; Bayar via Admin WA</option>
-              <option value="qris">Bayar pakai QRIS</option>
-            </select>
-          </div>
-          <div id="cust-qris-box" class="hidden">${buildQrisBoxHtml()}</div>
-          <div class="flex justify-end gap-2 pt-2">
-            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-medium bg-white text-[#312B52] border border-[#868AD7]/30">Batal</button>
-            <button type="submit" class="aurora-btn px-5 py-2 rounded-xl text-xs font-medium">Lanjut ke WhatsApp</button>
-          </div>
-        </form>
-      `, 'max-w-md');
-    }
-
-    function handleCustomerOrderSubmit(e, productId, planIndex, durationIndex) {
-      e.preventDefault();
-      const prod = state.products.find(p => p.id === productId);
-      const plan = getProductPlans(prod)[planIndex] || { name: 'Plan', durations: [] };
-      const dur = (plan.durations || [])[durationIndex] || { duration: '-', price: 0 };
-      const buyerName = document.getElementById('cust-order-name').value.trim();
-      const buyerWa = document.getElementById('cust-order-wa').value.trim();
-      const device = document.getElementById('cust-order-device').value.trim();
-      const domisili = document.getElementById('cust-order-domisili').value.trim();
-      const paymentLabel = document.getElementById('cust-order-payment')?.value === 'qris' ? 'QRIS' : 'Konfirmasi Admin WA';
-      const tpl = state.settings.orderTemplate || DEFAULT_SETTINGS.orderTemplate;
-      let msg = tpl
-        .replace(/\{toko\}/g, STORE_NAME)
-        .replace(/\{nama\}/g, buyerName)
-        .replace(/\{whatsapp\}/g, buyerWa)
-        .replace(/\{produk\}/g, prod.name)
-        .replace(/\{variasi\}/g, plan.name)
-        .replace(/\{durasi\}/g, dur.duration || '-')
-        .replace(/\{harga\}/g, formatRupiah(dur.price))
-        .replace(/\{device\}/g, device)
-        .replace(/\{domisili\}/g, domisili);
-
-      if (!tpl.includes('{nama}')) {
-        msg += `\n• Nama : *${buyerName}*`;
-      }
-      if (!tpl.includes('{whatsapp}')) {
-        msg += `\n• WhatsApp : *${buyerWa}*`;
-      }
-      msg += `\n• Pembayaran : *${paymentLabel}*`;
-
-      closeModal();
-      openAdminWaChat(msg);
-    }
-
-    function renderCustomerReviewsTab() {
-      const testiGrid = document.getElementById('cust-testimonials-grid');
-      const testiCount = document.getElementById('wall-testi-count');
-      const reviewsList = document.getElementById('cust-reviews-list');
-      const ulasanCount = document.getElementById('wall-ulasan-count');
-      const secTesti = document.getElementById('wall-section-testi');
-      const secUlasan = document.getElementById('wall-section-ulasan');
-      if (testiCount) testiCount.textContent = `${state.testimonials.length} foto`;
-      if (ulasanCount) ulasanCount.textContent = `${state.reviews.length} ulasan`;
-
-      if (secTesti && secUlasan) {
-        secTesti.classList.toggle('hidden', activeWallSubTab === 'ulasan');
-        secUlasan.classList.toggle('hidden', activeWallSubTab === 'testi');
-        secUlasan.className = activeWallSubTab === 'ulasan' ? 'lg:col-span-12 space-y-3' : 'lg:col-span-7 space-y-3';
-        secTesti.className = activeWallSubTab === 'testi' ? 'lg:col-span-12 space-y-3' : 'lg:col-span-5 space-y-3';
-      }
-
-      if (testiGrid) {
-        testiGrid.className = activeWallSubTab === 'testi'
-          ? 'grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3'
-          : 'grid grid-cols-2 sm:grid-cols-3 gap-2.5';
-        testiGrid.innerHTML = state.testimonials.length ? state.testimonials.map(t => `
-          <div onclick="openTestimonialLightbox('${escapeJsAttr(t.id)}')" class="boutique-card rounded-2xl p-1.5 cursor-pointer space-y-1.5">
-            <div class="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-[#FFFDF6] border border-[#E8E5F7]">
-              <img src="${escapeHtml(t.imageUrl)}" alt="${escapeHtml(t.caption || 'Testimoni')}" onerror="this.onerror=null;this.src='https://placehold.co/400x500/FFFDF6/312B52?text=Testimoni'" class="w-full h-full object-cover" />
-              ${renderTestimonialWatermarkBadge(t)}
-            </div>
-            <div class="px-1 pb-0.5">
-              ${t.appName ? `<div class="text-[10px] font-medium text-[#868AD7] truncate">${escapeHtml(t.appName)}</div>` : ''}
-              ${t.caption ? `<div class="text-xs text-[#312B52] line-clamp-2">${escapeHtml(t.caption)}</div>` : ''}
-            </div>
-          </div>
-        `).join('') : `<div class="col-span-full aurora-glass rounded-2xl p-6 text-center text-xs text-[#645E87]">Belum ada foto testimoni.</div>`;
-      }
-
-      if (reviewsList) {
-        reviewsList.innerHTML = state.reviews.length ? state.reviews.map(r => `
-          <div class="aurora-glass rounded-2xl p-4 space-y-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <div class="text-xs sm:text-sm font-semibold text-[#312B52]">${escapeHtml(r.displayName)}</div>
-              <span class="text-amber-400 text-xs font-medium">${'★'.repeat(Number(r.rating) || 5)}</span>
-            </div>
-            ${r.productName ? `<div class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-medium badge-lime">${escapeHtml(r.productName)}</div>` : ''}
-            <p class="text-xs sm:text-sm text-[#4D3F6B] leading-relaxed">${escapeHtml(r.comment)}</p>
-          </div>
-        `).join('') : `<div class="col-span-full aurora-glass rounded-2xl p-6 text-center text-xs text-[#645E87]">Belum ada ulasan pembeli.</div>`;
-      }
-    }
-
-    function switchWallSubTab(sub) {
-      activeWallSubTab = sub;
-      ['all', 'ulasan', 'testi'].forEach(key => {
-        const btn = document.getElementById(`wall-sub-${key}`);
-        if (btn) btn.className = key === sub ? 'px-3.5 py-1.5 rounded-full text-xs font-medium aurora-btn transition' : 'px-3.5 py-1.5 rounded-full text-xs font-medium text-[#645E87] hover:text-[#312B52] transition';
-      });
-      renderCustomerReviewsTab();
-    }
-
-    function openTestimonialLightbox(id) {
-      const item = state.testimonials.find(t => t.id === id);
-      if (!item) return;
-      openModal(item.appName || 'Testimoni Toko Risaa', `
-        <div class="space-y-3">
-          <div class="relative rounded-2xl overflow-hidden bg-[#FFFDF6] border border-[#E8E5F7] flex justify-center">
-            <img src="${escapeHtml(item.imageUrl)}" alt="${escapeHtml(item.caption || 'Testimoni')}" class="max-h-[65vh] object-contain" />
-            ${renderTestimonialWatermarkBadge(item)}
-          </div>
-          ${item.caption ? `<p class="text-xs sm:text-sm font-medium text-[#312B52] text-center">${escapeHtml(item.caption)}</p>` : ''}
-        </div>
-      `, 'max-w-lg');
-    }
-
-    function renderTestimonialWatermarkBadge(t) {
+function renderTestimonialWatermarkBadge(t) {
       const wmType = t?.watermarkType || 'none';
       const wmText = String(t?.watermarkText || '').trim();
       const wmImg = String(t?.watermarkImage || '').trim();
@@ -2896,8 +2320,7 @@ function switchCustomerTab(tab) {
 
       resEl.innerHTML = loyaltyCardsHtml + ordersHtml;
     }
-
-    function setAdminCategory(cat) { selectedAdminCategory = cat; renderAdminCatalog(); }
+function setAdminCategory(cat) { selectedAdminCategory = cat; renderAdminCatalog(); }
 
     function renderAdminCatalog() {
       const pillsEl = document.getElementById('admin-category-pills');
@@ -3258,7 +2681,10 @@ function switchCustomerTab(tab) {
       const supOpts = `<option value="">-- Pilih Supplier (Opsional) --</option>` + supNames.map(n => `<option value="${escapeHtml(n)}" ${existing?.supplierName === n ? 'selected' : ''}>${escapeHtml(n)}</option>`).join('') + `<option value="__new__">+ Tambah Supplier Baru...</option>`;
       const chanOpts = Object.entries(CHANNEL_META).map(([k, v]) => `<option value="${k}" ${(existing?.channel || 'whatsapp') === k ? 'selected' : ''}>${escapeHtml(v.label)}</option>`).join('');
 
-      const uniqueNames = Array.from(new Set(state.orders.map(o => String(o.customerName || '').trim()).filter(Boolean)));
+      const uniqueNames = Array.from(new Set([
+        ...state.customers.map(c => String(c.customerName || '').trim()),
+        ...state.orders.map(o => String(o.customerName || '').trim())
+      ].filter(Boolean)));
       const custDatalistOpts = uniqueNames.map(n => `<option value="${escapeHtml(n)}"></option>`).join('');
 
       openModal(existing ? 'Edit Order' : 'Catat Order Baru', `
@@ -3307,7 +2733,25 @@ function switchCustomerTab(tab) {
       syncOrderVariants(existing?.variantName || '');
     }
 
-    function syncOrderVariants(preselectVariantName = '') {
+    function autofillCustomerFromName() {
+      const typedName = String(document.getElementById('ord-name')?.value || '').trim().toLowerCase();
+      if (!typedName) return;
+      const match =
+        state.orders.find(o => String(o.customerName || '').trim().toLowerCase() === typedName) ||
+        state.customers.find(c => String(c.customerName || '').trim().toLowerCase() === typedName);
+      if (!match) return;
+
+      const chEl = document.getElementById('ord-channel');
+      const handleEl = document.getElementById('ord-handle');
+      const waEl = document.getElementById('ord-wa');
+      const emailEl = document.getElementById('ord-email');
+
+      if (chEl && match.channel) chEl.value = match.channel;
+      if (handleEl) handleEl.value = match.customerHandle || '';
+      if (waEl) waEl.value = match.customerWa || '';
+      if (emailEl) emailEl.value = match.customerEmail || '';
+    }
+function syncOrderVariants(preselectVariantName = '') {
       const prodId = document.getElementById('ord-product')?.value || '';
       const varSelect = document.getElementById('ord-variant-select');
       const prod = state.products.find(p => p.id === prodId);
@@ -3321,23 +2765,6 @@ function switchCustomerTab(tab) {
         const matchIdx = opts.findIndex(o => `${o.planName} — ${o.duration}` === preselectVariantName || o.duration === preselectVariantName);
         if (matchIdx >= 0) varSelect.value = String(matchIdx);
       }
-    }
-
-    function autofillCustomerFromName() {
-      const typedName = String(document.getElementById('ord-name')?.value || '').trim().toLowerCase();
-      if (!typedName) return;
-      const match = state.orders.find(o => String(o.customerName || '').trim().toLowerCase() === typedName);
-      if (!match) return;
-
-      const chEl = document.getElementById('ord-channel');
-      const handleEl = document.getElementById('ord-handle');
-      const waEl = document.getElementById('ord-wa');
-      const emailEl = document.getElementById('ord-email');
-
-      if (chEl && match.channel) chEl.value = match.channel;
-      if (handleEl) handleEl.value = match.customerHandle || '';
-      if (waEl) waEl.value = match.customerWa || '';
-      if (emailEl) emailEl.value = match.customerEmail || '';
     }
 
     function parseDurationToDays(durationStr) {
@@ -3518,6 +2945,7 @@ function switchCustomerTab(tab) {
           categories: state.categories,
           products: state.products,
           suppliers: state.suppliers,
+          customers: state.customers,
           orders: state.orders,
           settings: state.settings,
           reviews: state.reviews,
@@ -3553,6 +2981,7 @@ function switchCustomerTab(tab) {
           if (Array.isArray(data.categories) && data.categories.length) state.categories = data.categories;
           if (Array.isArray(data.products)) state.products = data.products;
           if (Array.isArray(data.suppliers)) state.suppliers = data.suppliers;
+          if (Array.isArray(data.customers)) state.customers = data.customers;
           if (Array.isArray(data.orders)) state.orders = data.orders;
           if (Array.isArray(data.reviews)) state.reviews = data.reviews;
           if (Array.isArray(data.testimonials)) state.testimonials = data.testimonials;
@@ -3807,6 +3236,154 @@ function switchCustomerTab(tab) {
       });
     }
 
+    // =========================================================================
+    // TAMBAH / EDIT / HAPUS DATA CUSTOMER
+    // =========================================================================
+    function openCustomerModal(customerKey = null) {
+      let existing = null;
+      let isFromOrders = false;
+      let oldKey = null;
+
+      if (customerKey) {
+        oldKey = customerKey;
+        const manualMatch = state.customers.find(c => getCustomerKey(c) === customerKey || c.id === customerKey);
+        const orderMatch = state.orders.find(o => getCustomerKey(o) === customerKey);
+        if (manualMatch) {
+          existing = { ...manualMatch };
+        }
+        if (orderMatch) {
+          isFromOrders = true;
+          if (!existing) {
+            existing = {
+              id: null,
+              channel: orderMatch.channel || 'whatsapp',
+              customerName: orderMatch.customerName || '',
+              customerHandle: orderMatch.customerHandle || '',
+              customerWa: orderMatch.customerWa || '',
+              customerEmail: orderMatch.customerEmail || '',
+              note: ''
+            };
+          } else {
+            existing.channel = existing.channel || orderMatch.channel || 'whatsapp';
+            existing.customerName = existing.customerName || orderMatch.customerName || '';
+            existing.customerHandle = existing.customerHandle || orderMatch.customerHandle || '';
+            existing.customerWa = existing.customerWa || orderMatch.customerWa || '';
+            existing.customerEmail = existing.customerEmail || orderMatch.customerEmail || '';
+          }
+        }
+      }
+
+      const chanOpts = Object.entries(CHANNEL_META)
+        .map(([k, v]) => `<option value="${k}" ${(existing?.channel || 'whatsapp') === k ? 'selected' : ''}>${escapeHtml(v.label)}</option>`)
+        .join('');
+
+      openModal(existing ? 'Edit Data Customer' : 'Tambah Data Customer', `
+        <form onsubmit="handleCustomerFormSubmit(event, ${oldKey ? `'${escapeJsAttr(oldKey)}'` : 'null'})" class="space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-[#312B52] mb-1">Channel Utama</label>
+              <select id="cust-form-channel" class="w-full px-3.5 py-2 text-xs sm:text-sm rounded-xl bg-white border border-[#868AD7]/35">${chanOpts}</select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-[#312B52] mb-1">Nama Customer</label>
+              <input id="cust-form-name" type="text" required value="${escapeHtml(existing?.customerName || '')}" placeholder="Contoh: Risa" class="w-full px-3.5 py-2 text-xs sm:text-sm rounded-xl bg-white border border-[#868AD7]/35" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-[#312B52] mb-1">No. WhatsApp</label>
+              <input id="cust-form-wa" type="text" value="${escapeHtml(existing?.customerWa || '')}" placeholder="Contoh: 081234567890" class="w-full px-3.5 py-2 text-xs sm:text-sm rounded-xl bg-white border border-[#868AD7]/35" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-[#312B52] mb-1">@Username</label>
+              <input id="cust-form-handle" type="text" value="${escapeHtml(existing?.customerHandle || '')}" placeholder="Contoh: @risaa" class="w-full px-3.5 py-2 text-xs sm:text-sm rounded-xl bg-white border border-[#868AD7]/35" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-[#312B52] mb-1">Email (Opsional)</label>
+            <input id="cust-form-email" type="email" value="${escapeHtml(existing?.customerEmail || '')}" placeholder="Contoh: risa@gmail.com" class="w-full px-3.5 py-2 text-xs sm:text-sm rounded-xl bg-white border border-[#868AD7]/35" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-[#312B52] mb-1">Catatan (Opsional)</label>
+            <input id="cust-form-note" type="text" value="${escapeHtml(existing?.note || '')}" placeholder="Contoh: Pelanggan tetap / sering order Canva" class="w-full px-3.5 py-2 text-xs sm:text-sm rounded-xl bg-white border border-[#868AD7]/35" />
+          </div>
+          ${isFromOrders ? `<p class="text-[11px] text-[#645E87] bg-[#FFFDF6] border border-[#E8E5F7] rounded-xl p-2.5">Perubahan nama &amp; kontak akan otomatis memperbarui riwayat order customer ini di Rekap Penjualan.</p>` : ''}
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-medium bg-white text-[#312B52] border border-[#868AD7]/30">Batal</button>
+            <button type="submit" class="aurora-btn px-5 py-2 rounded-xl text-xs font-medium">${existing ? 'Simpan Perubahan' : 'Simpan Customer'}</button>
+          </div>
+        </form>
+      `, 'max-w-md');
+    }
+
+    function handleCustomerFormSubmit(e, oldKey = null) {
+      e.preventDefault();
+      const payload = {
+        channel: document.getElementById('cust-form-channel')?.value || 'whatsapp',
+        customerName: String(document.getElementById('cust-form-name')?.value || '').trim(),
+        customerWa: String(document.getElementById('cust-form-wa')?.value || '').trim(),
+        customerHandle: normalizeHandle(document.getElementById('cust-form-handle')?.value || ''),
+        customerEmail: String(document.getElementById('cust-form-email')?.value || '').trim(),
+        note: String(document.getElementById('cust-form-note')?.value || '').trim()
+      };
+
+      if (!payload.customerName) {
+        showToast('Nama customer wajib diisi.');
+        return;
+      }
+
+      if (oldKey) {
+        const custIdx = state.customers.findIndex(c => getCustomerKey(c) === oldKey || c.id === oldKey);
+        if (custIdx >= 0) {
+          state.customers[custIdx] = { ...state.customers[custIdx], ...payload };
+        } else {
+          state.customers.push({ id: 'cust_' + Date.now(), ...payload });
+        }
+
+        state.orders.forEach(o => {
+          if (getCustomerKey(o) === oldKey) {
+            o.channel = payload.channel;
+            o.customerName = payload.customerName;
+            o.customerWa = payload.customerWa;
+            o.customerHandle = payload.customerHandle;
+            o.customerEmail = payload.customerEmail;
+          }
+        });
+
+        const newKey = getCustomerKey(payload);
+        if (newKey && newKey !== oldKey) {
+          const oldSafe = safeLoyaltyKey(oldKey);
+          const newSafe = safeLoyaltyKey(newKey);
+          if (state.settings.loyaltyRedeemed && state.settings.loyaltyRedeemed[oldSafe] !== undefined) {
+            state.settings.loyaltyRedeemed[newSafe] = (Number(state.settings.loyaltyRedeemed[newSafe]) || 0) + (Number(state.settings.loyaltyRedeemed[oldSafe]) || 0);
+            delete state.settings.loyaltyRedeemed[oldSafe];
+          }
+        }
+      } else {
+        const newKey = getCustomerKey(payload);
+        const dup = state.customers.find(c => getCustomerKey(c) === newKey);
+        if (dup) {
+          Object.assign(dup, payload);
+        } else {
+          state.customers.unshift({ id: 'cust_' + Date.now(), ...payload });
+        }
+      }
+
+      saveState();
+      closeModal();
+      refreshAllViews();
+      showToast(oldKey ? 'Data customer berhasil diperbarui!' : 'Customer baru berhasil ditambahkan!');
+    }
+
+    function deleteCustomerRecord(customerKey) {
+      openConfirmModal('Hapus Customer?', 'Customer manual ini akan dihapus dari daftar.', () => {
+        state.customers = state.customers.filter(c => getCustomerKey(c) !== customerKey && c.id !== customerKey);
+        saveState();
+        renderCustomersView();
+        showToast('Customer dihapus.');
+      });
+    }
+
     function renderCustomersView() {
       const tbody = document.getElementById('customers-table-body');
       const topCards = document.getElementById('top-customers-cards');
@@ -3815,13 +3392,29 @@ function switchCustomerTab(tab) {
       const sortBy = document.getElementById('customer-sort-select')?.value || 'orders';
 
       const map = {};
+      state.customers.forEach(c => {
+        const key = getCustomerKey(c);
+        map[key] = {
+          key,
+          manualId: c.id || null,
+          name: getCustomerDisplayName(c),
+          contact: [c.customerWa, c.customerHandle, c.customerEmail].filter(Boolean).join(' • ') || '-',
+          note: c.note || '',
+          channel: c.channel || 'whatsapp',
+          ordersCount: 0,
+          totalSpent: 0
+        };
+      });
+
       state.orders.forEach(o => {
         const key = getCustomerKey(o);
         if (!map[key]) {
           map[key] = {
             key,
+            manualId: null,
             name: getCustomerDisplayName(o),
             contact: [o.customerWa, o.customerHandle, o.customerEmail].filter(Boolean).join(' • ') || '-',
+            note: '',
             channel: o.channel || 'whatsapp',
             ordersCount: 0,
             totalSpent: 0
@@ -3832,7 +3425,7 @@ function switchCustomerTab(tab) {
       });
 
       const list = Object.values(map)
-        .filter(c => !q || c.name.toLowerCase().includes(q) || c.contact.toLowerCase().includes(q))
+        .filter(c => !q || c.name.toLowerCase().includes(q) || c.contact.toLowerCase().includes(q) || c.note.toLowerCase().includes(q))
         .sort((a, b) => sortBy === 'spent' ? b.totalSpent - a.totalSpent : b.ordersCount - a.ordersCount);
 
       if (topCards) {
@@ -3860,7 +3453,10 @@ function switchCustomerTab(tab) {
 
         return `
           <tr class="hover:bg-[#FFFDF6]">
-            <td class="py-3 px-4 font-semibold text-[#312B52]">${escapeHtml(c.name)}</td>
+            <td class="py-3 px-4 font-semibold text-[#312B52]">
+              <div>${escapeHtml(c.name)}</div>
+              ${c.note ? `<div class="text-[11px] font-normal text-[#645E87]">${escapeHtml(c.note)}</div>` : ''}
+            </td>
             <td class="py-3 px-4 text-xs"><span class="px-2 py-0.5 rounded-full text-[10px] font-medium ${ch.badgeClass} mr-1">${escapeHtml(ch.label)}</span>${escapeHtml(c.contact)}</td>
             <td class="py-3 px-4 font-medium">${c.ordersCount}x</td>
             <td class="py-3 px-4 font-semibold text-[#312B52]">${formatRupiah(c.totalSpent)}</td>
@@ -3880,7 +3476,13 @@ function switchCustomerTab(tab) {
                 rw
                   ? `<button type="button" onclick="sendLoyaltyFullMessage('${escapeJsAttr(c.key)}')" class="px-2.5 py-1 rounded-xl text-xs font-medium bg-[#FF92B8] hover:bg-[#F57BA6] text-[#312B52]">Kirim WA</button>
                      <button type="button" onclick="redeemLoyaltyStamp('${escapeJsAttr(c.key)}', '${escapeJsAttr(c.name)}', ${rw.tier})" class="px-2.5 py-1 rounded-xl text-xs font-medium bg-[#CACE6F] hover:bg-[#B8BC5C] text-[#312B52]">Klaim ${rw.discount}%</button>`
-                  : `<span class="text-xs text-[#645E87]">Aktif</span>`
+                  : ``
+              }
+              <button type="button" onclick="openCustomerModal('${escapeJsAttr(c.key)}')" class="px-2.5 py-1 rounded-xl text-xs font-medium bg-white text-[#312B52] border border-[#868AD7]/30">Edit</button>
+              ${
+                c.ordersCount === 0 && c.manualId
+                  ? `<button type="button" onclick="deleteCustomerRecord('${escapeJsAttr(c.key)}')" class="px-2.5 py-1 rounded-xl text-xs font-medium bg-rose-50 text-rose-600 border border-rose-200">Hapus</button>`
+                  : ``
               }
             </td>
           </tr>
@@ -4007,5 +3609,3 @@ function switchCustomerTab(tab) {
   </script>
 </body>
 </html>
-
-  
