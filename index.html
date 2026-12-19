@@ -29,6 +29,9 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/plugins/monthSelect/style.css" />
   <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
   <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/plugins/monthSelect/index.js"></script>
+  <!-- Firebase Realtime Database SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <style>
     body {
       font-family: 'Fredoka', sans-serif;
@@ -1762,6 +1765,53 @@
   </div>
 
   <script>
+    // ==================== FIREBASE REALTIME DATABASE ====================
+    const firebaseConfig = {
+      apiKey: "AIzaSyA8vAI2JQuVIqwiBcgPLSlMhXvrVLN_eTg",
+      authDomain: "toko-risaa.firebaseapp.com",
+      databaseURL: "https://toko-risaa-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "toko-risaa",
+      storageBucket: "toko-risaa.firebasestorage.app",
+      messagingSenderId: "1008338252077",
+      appId: "1:1008338252077:web:76d0c56b152ac9394263a4",
+      measurementId: "G-EZFG8X8PWM"
+    };
+    let fbDb = null;
+    try {
+      if (typeof firebase !== 'undefined') {
+        if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+        fbDb = firebase.database();
+      }
+    } catch (e) {
+      console.warn('Firebase init error:', e);
+    }
+
+    function syncStateFromFirebase() {
+      if (!fbDb) return;
+      fbDb.ref('toko_risaa_state').once('value').then(snapshot => {
+        const remote = snapshot.val();
+        if (!remote) return;
+        state = {
+          ...structuredClone(defaultState),
+          ...remote,
+          settings: { ...defaultState.settings, ...(remote.settings || {}) },
+        };
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        renderBanner();
+        renderCatalog();
+        renderReviews();
+        if (isAdminLoggedIn) {
+          renderSalesKPIs();
+          renderAdminExpired();
+          renderAdminProducts();
+          renderAdminOrders();
+          renderAdminCustomers();
+          renderAdminSuppliers();
+          renderAdminReviews();
+        }
+      }).catch(err => console.warn('Gagal memuat dari Firebase:', err));
+    }
+
     // ==================== STATE & DEFAULT DATA ====================
     const STORAGE_KEY = 'toko_risaa_state_v3';
     const FAV_KEY = 'toko_risaa_favs_v1';
@@ -1901,6 +1951,9 @@
     }
     function saveState() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      if (fbDb) {
+        fbDb.ref('toko_risaa_state').set(state).catch(err => console.warn('Gagal simpan ke Firebase:', err));
+      }
     }
     function loadFavorites() {
       try { return JSON.parse(localStorage.getItem(FAV_KEY) || '[]'); } catch (e) { return []; }
@@ -4773,6 +4826,7 @@
       navigateTo('dashboard');
       startStepAutoLoop();
       lucide.createIcons();
+      syncStateFromFirebase();
     });
   </script>
 </body>
